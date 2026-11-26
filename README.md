@@ -2,9 +2,9 @@
 
 Private meeting notes for Windows. MindCap records a call, transcribes it as people speak and writes the notes on your own PC. You can then ask questions across every meeting you have recorded. Nothing is uploaded.
 
-[![Watch the MindCap demo: a meeting is transcribed live, then summarised by a local model.](demo/film/poster.jpg)](demo/film/mindcap.mp4)
+https://github.com/user-attachments/assets/3c440411-5f24-41a0-bbbd-a56453fc129c
 
-**[Watch the demo](demo/film/mindcap.mp4)** · **[Run it from source](#quick-start)** · [Benchmarks](#model-evaluation--benchmarking-story) · [Architecture](#v2-architecture)
+**[Run it from source](#quick-start)** · [How the film was made](demo/film/README.md) · [Benchmarks](#model-evaluation--benchmarking-story) · [Architecture](#v2-architecture)
 
 > MindCap started as a commercial product at Auromind. Commercial development has ended, and the desktop app, a synthetic demo workspace and the speech and language model benchmarks are now open source. [Engineering case study](https://auromind.co.uk)
 

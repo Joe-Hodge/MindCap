@@ -1,6 +1,6 @@
 # MindCap demo film
 
-[![Play the MindCap demo](poster.jpg)](mindcap.mp4)
+https://github.com/user-attachments/assets/3c440411-5f24-41a0-bbbd-a56453fc129c
 
 The 69-second film is one continuous take of the MindCap debug build in Demo Mode, recorded from the app's own web view on Windows 11 with an RTX 4070. The meeting is synthetic. Two Windows text-to-speech voices read a short Northstar Release check-in, played through the speakers while MindCap recorded the microphone and system audio. Every transcript line, note and chat answer on screen was produced by the app during that take.
 
