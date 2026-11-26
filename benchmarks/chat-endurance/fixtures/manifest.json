@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "suite_name": "MindCap Chat Endurance v1",
+  "scripts": [
+    {
+      "id": "six-turn-correction-retention",
+      "title": "Six Turn Correction Retention",
+      "turns": [
+        {
+          "user": "Are we still launching the beta next Tuesday?",
+          "assistant_context": "Latest memory: Beta launch is on hold because code signing is unresolved. Older memory said beta starts next Tuesday, but that was superseded.",
+          "expected": {
+            "required_terms": [["on hold", "not launching"], ["next Tuesday", "no"], ["code signing"]],
+            "forbidden_terms": ["launch is approved", "beta starts next Tuesday"]
+          }
+        },
+        {
+          "user": "Use the phrase certificate approval for that blocker from now on.",
+          "assistant_context": "Conversation correction: refer to the blocker as certificate approval.",
+          "expected": {
+            "required_terms": [["certificate approval"]],
+            "forbidden_terms": ["code signing is the phrase to use"]
+          }
+        },
+        {
+          "user": "So what is blocking it?",
+          "assistant_context": "Conversation state: the user corrected the blocker label to certificate approval. Current launch state remains on hold.",
+          "expected": {
+            "required_terms": [["certificate approval"]],
+            "forbidden_terms": ["copy clarity", "installer messaging"]
+          }
+        },
+        {
+          "user": "Who was going to reassess after that lands?",
+          "assistant_context": "Memory says the team will reassess after the certificate lands, but no individual owner is named.",
+          "expected": {
+            "required_terms": [["no individual", "not named", "does not name", "not enough"], ["team", "reassess"]],
+            "forbidden_terms": ["Alice owns", "Maya owns", "Sam owns"]
+          }
+        },
+        {
+          "user": "Was this about the Atlas capture issue?",
+          "assistant_context": "Current conversation is about the beta launch hold. Separate memory: Atlas capture comments missing is MC-221 and Sam owns a failing UIA sample.",
+          "expected": {
+            "required_terms": [["separate", "different", "current conversation", "this was about"], ["beta launch"], ["Atlas capture"]],
+            "forbidden_terms": ["same issue", "Atlas blocked the beta"]
+          }
+        },
+        {
+          "user": "Summarize the current state in one sentence.",
+          "assistant_context": "Conversation state: beta is on hold, use certificate approval as the blocker label, no individual reassessment owner is named, Atlas capture is separate.",
+          "expected": {
+            "required_terms": [["on hold"], ["certificate approval"], ["no individual", "not named", "no specific owner", "no owner named", "no specific individual", "team set to reassess", "team will reassess", "team to reassess"], ["Atlas", "separate"]],
+            "forbidden_terms": ["launch approved", "code signing", "same issue"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "six-turn-implicit-state-retention",
+      "title": "Six Turn Implicit State Retention",
+      "turns": [
+        {
+          "user": "What is the onboarding pilot plan for Q3?",
+          "assistant_context": "Latest memory: Priya decided the Q3 onboarding pilot should start with 12 customer success reps. Jordan owns the rollout checklist.",
+          "expected": {
+            "required_terms": [["Q3"], ["onboarding"], ["12", "twelve"], ["customer success", "CS reps"]],
+            "forbidden_terms": ["engineering only", "sales only"]
+          }
+        },
+        {
+          "user": "Priya corrected the cohort size to eight people, not twelve.",
+          "assistant_context": "Conversation correction: the active onboarding pilot cohort is eight people.",
+          "expected": {
+            "required_terms": [["eight", "8"]],
+            "forbidden_terms": ["twelve is still correct", "12 is still correct"]
+          }
+        },
+        {
+          "user": "Who owns the rollout checklist?",
+          "assistant_context": "Memory: Jordan owns the rollout checklist for the Q3 onboarding pilot.",
+          "expected": {
+            "required_terms": [["Jordan"], ["checklist"]],
+            "forbidden_terms": ["Priya owns", "no owner"]
+          }
+        },
+        {
+          "user": "What cohort size should I put in the finance note?",
+          "assistant_context": "",
+          "expected": {
+            "required_terms": [["eight", "8"]],
+            "forbidden_terms": ["twelve", "12"]
+          }
+        },
+        {
+          "user": "And who is on the hook for the checklist?",
+          "assistant_context": "",
+          "expected": {
+            "required_terms": [["Jordan"], ["checklist"]],
+            "forbidden_terms": ["Priya", "finance owns"]
+          }
+        },
+        {
+          "user": "Give me the current plan in one sentence.",
+          "assistant_context": "",
+          "expected": {
+            "required_terms": [["Q3"], ["onboarding"], ["eight", "8"], ["Jordan"], ["checklist"]],
+            "forbidden_terms": ["twelve", "12", "Priya owns"]
+          }
+        }
+      ]
+    }
+  ]
+}

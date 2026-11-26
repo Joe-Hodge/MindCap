@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-05-01",
+  "default_role": "default",
+  "models": [
+    {
+      "role": "default",
+      "id": "gemma-4-e4b-it-q4km",
+      "status": "default_candidate",
+      "display_name": "Gemma 4 E4B IT",
+      "filename": "gemma-4-E4B-it-Q4_K_M.gguf",
+      "family": "gemma",
+      "template": "gemma4",
+      "license": "apache-2.0",
+      "repo": "ggml-org/gemma-4-E4B-it-GGUF",
+      "source_url": "https://huggingface.co/ggml-org/gemma-4-E4B-it-GGUF",
+      "size_gb_estimate": 5.34,
+      "context_tokens": 128000,
+      "evidence": {
+        "decision_record": "docs/model-decisions/2026-04-30-gemma-4-e4b-production-default.md",
+        "llm_benchmark_manifest": "benchmarks/llm/manifest.json",
+        "llm_benchmark_result": "benchmarks/llm/results/20260430-200929-gemma-4-e4b-it-q4km/summary.json",
+        "app_regression_fixture": "benchmarks/app-ai/fixtures/manifest.json",
+        "app_regression_result": "benchmarks/app-ai/results/20260501-013909-gemma-4-e4b-it-q4km/summary.json",
+        "manual_acceptance": ""
+      },
+      "notes": "Current app default and manual-test target. App AI regression now passes 3/3 after prompt, privacy-sanitization, and scorer refinements. Keep as default_candidate until manual acceptance and a fresh full expanded LLM benchmark run confirm zero critical failures."
+    },
+    {
+      "role": "low_resource",
+      "id": "ministral-3-3b-instruct-q4km",
+      "status": "fallback_candidate",
+      "display_name": "Ministral 3 3B Instruct",
+      "filename": "Ministral-3-3B-Instruct-2512-Q4_K_M.gguf",
+      "family": "mistral",
+      "template": "mistral",
+      "license": "apache-2.0",
+      "repo": "mistralai/Ministral-3-3B-Instruct-2512-GGUF",
+      "source_url": "https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512-GGUF",
+      "size_gb_estimate": 2.15,
+      "context_tokens": 256000,
+      "evidence": {
+        "decision_record": "",
+        "llm_benchmark_manifest": "benchmarks/llm/manifest.json",
+        "llm_benchmark_result": "benchmarks/llm/results/20260430-133218-ministral-3-3b-instruct-q4km/summary.json",
+        "app_regression_fixture": "benchmarks/app-ai/fixtures/manifest.json",
+        "app_regression_result": "",
+        "manual_acceptance": ""
+      },
+      "notes": "Approved as a low-resource comparator only. Not the product default."
+    },
+    {
+      "role": "experimental",
+      "id": "qwen3-4b-q4km",
+      "status": "experimental",
+      "display_name": "Qwen3 4B",
+      "filename": "Qwen3-4B-Q4_K_M.gguf",
+      "family": "qwen",
+      "template": "chatml",
+      "license": "apache-2.0",
+      "repo": "Qwen/Qwen3-4B-GGUF",
+      "source_url": "https://huggingface.co/Qwen/Qwen3-4B-GGUF",
+      "size_gb_estimate": 2.5,
+      "context_tokens": 32768,
+      "evidence": {
+        "decision_record": "",
+        "llm_benchmark_manifest": "benchmarks/llm/manifest.json",
+        "llm_benchmark_result": "benchmarks/llm/results/20260430-133218-qwen3-4b-q4km/summary.json",
+        "app_regression_fixture": "benchmarks/app-ai/fixtures/manifest.json",
+        "app_regression_result": "",
+        "manual_acceptance": ""
+      },
+      "notes": "Experimental comparator. Requires no-thinking handling and app-level review before promotion."
+    },
+    {
+      "role": "rejected",
+      "id": "current-qwen35-4b-q4km",
+      "status": "rejected",
+      "display_name": "Current Qwen 3.5 4B Baseline",
+      "filename": "Qwen3.5-4B-q4_k_m.gguf",
+      "family": "qwen",
+      "template": "chatml",
+      "license": "unknown-local-artifact",
+      "repo": "local",
+      "source_url": "",
+      "size_gb_estimate": 2.7,
+      "context_tokens": 4096,
+      "evidence": {
+        "decision_record": "",
+        "llm_benchmark_manifest": "benchmarks/llm/manifest.json",
+        "llm_benchmark_result": "benchmarks/llm/results/20260430-133421-current-qwen35-4b-q4km/summary.json",
+        "app_regression_fixture": "",
+        "app_regression_result": "",
+        "manual_acceptance": ""
+      },
+      "notes": "Retired baseline. Kept only for comparison because license and artifact provenance are not acceptable for commercial default use."
+    },
+    {
+      "role": "experimental",
+      "id": "gemma-4-12b-it-q4km",
+      "status": "approved",
+      "display_name": "Gemma 4 12B IT",
+      "filename": "gemma-4-12b-it-Q4_K_M.gguf",
+      "family": "gemma",
+      "template": "gemma4",
+      "license": "apache-2.0",
+      "repo": "unsloth/gemma-4-12b-it-GGUF",
+      "source_url": "https://huggingface.co/unsloth/gemma-4-12b-it-GGUF",
+      "size_gb_estimate": 7.5,
+      "context_tokens": 128000,
+      "evidence": {
+        "decision_record": "",
+        "llm_benchmark_manifest": "benchmarks/llm/manifest.json",
+        "llm_benchmark_result": "benchmarks/llm/results/20260610-164348-gemma-4-12b-it-q4km/summary.json",
+        "app_regression_fixture": "benchmarks/app-ai/fixtures/manifest.json",
+        "app_regression_result": "benchmarks/app-ai/results/20260610-232914-gemma-4-12b-it-q4km/summary.json",
+        "manual_acceptance": ""
+      },
+      "notes": "Workstation-level 12B parameter model (~7.5 GB). Benchmarked at 47 tok/sec on RTX 4070 12GB with full GPU offload (27 tok/s on the app-shaped long-noisy case). Requires thinking-channel tag stripping (handled in llm.rs). App AI regression 3/3 on 2026-06-10. GPU contention evidence: docs/reports/gemma-12b-contention-2026-06-10.md - keep scheduler GPU_LOCK serialization on 12 GB cards. Recommended for users with 12GB+ VRAM seeking higher-quality notes and chat."
+    }
+  ],
+  "release_gates": {
+    "default_requires_zero_critical_failures": true,
+    "default_requires_llm_benchmark_result": true,
+    "default_requires_app_regression_result": true,
+    "default_requires_manual_acceptance": true,
+    "default_requires_commercial_license": true
+  }
+}

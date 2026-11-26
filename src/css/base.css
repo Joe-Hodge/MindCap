@@ -1,0 +1,328 @@
+/* ═══════════════════════════════════════════════════════
+   MINDCAP — Base Styles
+   Design tokens, reset, typography, scrollbar, animations.
+   ═══════════════════════════════════════════════════════ */
+
+@font-face {
+    font-family: 'EB Garamond';
+    src: url('../fonts/eb-garamond-400.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'EB Garamond';
+    src: url('../fonts/eb-garamond-500.woff2') format('woff2');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'EB Garamond';
+    src: url('../fonts/eb-garamond-600.woff2') format('woff2');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'EB Garamond';
+    src: url('../fonts/eb-garamond-700.woff2') format('woff2');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'EB Garamond';
+    src: url('../fonts/eb-garamond-400-italic.woff2') format('woff2');
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'EB Garamond';
+    src: url('../fonts/eb-garamond-500-italic.woff2') format('woff2');
+    font-weight: 500;
+    font-style: italic;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Playfair Display';
+    src: url('../fonts/playfair-display-400.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Playfair Display';
+    src: url('../fonts/playfair-display-600.woff2') format('woff2');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Playfair Display';
+    src: url('../fonts/playfair-display-700.woff2') format('woff2');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Playfair Display';
+    src: url('../fonts/playfair-display-400-italic.woff2') format('woff2');
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'IBM Plex Mono';
+    src: url('../fonts/ibm-plex-mono-400.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'IBM Plex Mono';
+    src: url('../fonts/ibm-plex-mono-500.woff2') format('woff2');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* ─── Design Tokens ──────────────────────────────────── */
+:root {
+    /* ─── Core Colors (Light) ─── */
+    --am-void: #F7F0E6;
+    --am-card: #FFFDF7;
+    --am-surface: #E9DFCF;
+    --am-surface-soft: #F2E9DC;
+
+    --am-ink: #2C2418;
+    --am-text: #2C2418;
+    --am-muted: #7F7160;
+    --am-subtle: #A8957D;
+
+    --am-gold: #D8AA2E;
+    --am-gold-soft: #F0D98C;
+    --am-gold-dark: #A87A16;
+
+    --am-fez: #96372D;
+    --am-fez-soft: #C75E4F;
+    --am-fez-dark: #651B16;
+    --am-forest: #415F4B;
+    --am-forest-soft: #DDE8D9;
+    --am-indigo: #384C66;
+    --am-indigo-soft: #DCE4EC;
+    --am-copper: #A45F32;
+    --am-copper-soft: #F1D9C7;
+
+    --am-border: rgba(44, 36, 24, 0.14);
+    --am-border-soft: rgba(44, 36, 24, 0.085);
+
+    --am-success: var(--am-forest);
+    --am-warning: #B47A1F;
+    --am-danger: var(--am-fez);
+    --am-info: var(--am-indigo);
+
+    /* ─── Typography Scales ─── */
+    --text-xs: 0.75rem;
+    --text-sm: 0.875rem;
+    --text-base: 1rem;
+    --text-lg: 1.125rem;
+    --text-xl: 1.25rem;
+    --text-2xl: 1.5rem;
+    --text-3xl: 2rem;
+    --text-4xl: 2.5rem;
+
+    --font-serif: 'EB Garamond', Georgia, serif;
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-ui: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: var(--font-ui); /* Eliminated IBM Plex Mono to permanently remove slashed zeros */
+    --font-sans: var(--font-serif);
+
+    /* ─── Motion Physics ─── */
+    --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-magnetic: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+    --duration-fast: 120ms;
+    --duration-base: 180ms;
+    --duration-slow: 280ms;
+    --duration-view: 360ms;
+
+    /* ─── Legacy aliases (kept for compat until full component refactor) ─── */
+    --am-bg: var(--am-void);
+    --am-bg-subtle: var(--am-surface);
+    --am-text-dim: var(--am-muted);
+    --am-gold-subtle: var(--am-gold-soft);
+    --am-gold-glow: rgba(216, 170, 46, 0.1);
+    --am-fez-glow: rgba(150, 55, 45, 0.1);
+    --am-forest-glow: rgba(65, 95, 75, 0.1);
+    --am-indigo-glow: rgba(56, 76, 102, 0.1);
+    --am-record: var(--am-fez);
+    --am-record-dim: rgba(150, 55, 45, 0.13);
+    --radius-card: 0.75rem;
+    --radius-pill: 9999px;
+    --shadow-card: 0 1px 3px rgba(44, 36, 24, 0.06), 0 1px 2px rgba(44, 36, 24, 0.04);
+    --shadow-card-hover: 0 4px 12px rgba(44, 36, 24, 0.08), 0 2px 4px rgba(44, 36, 24, 0.04);
+    --shadow-elevated: 0 8px 24px rgba(44, 36, 24, 0.10);
+    --shadow-sm: var(--shadow-card);
+    --shadow-inset-line: inset 0 1px 0 rgba(255, 253, 248, 0.72);
+}
+
+/* ─── Scrollbar ──────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--am-void); }
+::-webkit-scrollbar-thumb { background: var(--am-muted); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--am-gold); }
+* { scrollbar-width: thin; scrollbar-color: var(--am-muted) var(--am-void); }
+
+/* ─── Base Reset ─────────────────────────────────────── */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-feature-settings: 'zero' 0; /* No slashed zeros anywhere */
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--am-void);
+    color: var(--am-text);
+    font-family: var(--font-serif);
+    font-size: 17px;
+    line-height: 1.7;
+    font-variant-ligatures: common-ligatures;
+    overflow-x: hidden;
+    transition: background-color 0.4s var(--ease-smooth), color 0.4s var(--ease-smooth);
+    text-rendering: auto;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 10000;
+    opacity: 0.03;
+    background-image:
+        radial-gradient(circle at 1px 1px, rgba(44, 36, 24, 0.24) 1px, transparent 0);
+    background-size: 18px 18px;
+    mix-blend-mode: multiply;
+}
+
+::selection {
+    background: var(--am-gold);
+    color: var(--am-card);
+}
+
+/* ─── Noise Overlay ──────────────────────────────────── */
+/* ─── Theme Overrides ────────────────────────────────── */
+[data-theme="dark"] {
+    --am-void: #1C1916;
+    --am-card: #26221E;
+    --am-surface: #141210;
+    --am-surface-soft: #211D19;
+
+    --am-ink: #E8E1D3;
+    --am-text: #E8E1D3;
+    --am-muted: #9E9384;
+    --am-subtle: #74695D;
+
+    --am-gold: #D4AF37;
+    --am-gold-soft: rgba(212, 175, 55, 0.16);
+    --am-gold-dark: #A98218;
+
+    --am-fez: #B0443E;
+    --am-fez-soft: #C85B52;
+    --am-fez-dark: #6E1818;
+    --am-forest: #8FAE7B;
+    --am-forest-soft: rgba(143, 174, 123, 0.18);
+    --am-indigo: #8EA4BE;
+    --am-indigo-soft: rgba(142, 164, 190, 0.18);
+    --am-copper: #D08A55;
+    --am-copper-soft: rgba(208, 138, 85, 0.16);
+
+    --am-border: rgba(232, 225, 211, 0.12);
+    --am-border-soft: rgba(232, 225, 211, 0.07);
+
+    /* ─── Legacy aliases (kept for compat) ─── */
+    --am-bg: var(--am-void);
+    --am-bg-subtle: var(--am-surface);
+    --am-text-dim: var(--am-muted);
+    --am-gold-subtle: var(--am-gold-soft);
+    --am-gold-glow: rgba(212, 175, 55, 0.13);
+    --am-fez-glow: rgba(176, 68, 62, 0.14);
+    --am-forest-glow: rgba(143, 174, 123, 0.13);
+    --am-indigo-glow: rgba(142, 164, 190, 0.13);
+    --am-record: var(--am-fez);
+    --am-record-dim: rgba(176, 68, 62, 0.16);
+    --shadow-card: 0 1px 4px rgba(0, 0, 0, 0.20), 0 1px 2px rgba(0, 0, 0, 0.15);
+    --shadow-card-hover: 0 4px 16px rgba(0, 0, 0, 0.25), 0 2px 4px rgba(0, 0, 0, 0.15);
+    --shadow-elevated: 0 8px 24px rgba(0, 0, 0, 0.50);
+    --shadow-inset-line: inset 0 1px 0 rgba(232, 225, 211, 0.06);
+}
+
+[data-theme="dark"] body::after {
+    opacity: 0.025;
+    background-image:
+        radial-gradient(circle at 1px 1px, rgba(232, 225, 211, 0.18) 1px, transparent 0);
+    mix-blend-mode: screen;
+}
+
+/* ─── Animations ─────────────────────────────────────── */
+.fade-up {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUpIn 0.6s var(--ease-smooth) forwards;
+}
+
+@keyframes fadeUpIn {
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.stagger > * {
+    opacity: 0;
+    transform: translateY(16px);
+    animation: fadeUpIn 0.5s var(--ease-smooth) forwards;
+}
+.stagger > *:nth-child(1) { animation-delay: 0.05s; }
+.stagger > *:nth-child(2) { animation-delay: 0.10s; }
+.stagger > *:nth-child(3) { animation-delay: 0.15s; }
+.stagger > *:nth-child(4) { animation-delay: 0.20s; }
+.stagger > *:nth-child(5) { animation-delay: 0.25s; }
+.stagger > *:nth-child(6) { animation-delay: 0.30s; }
+.stagger > *:nth-child(7) { animation-delay: 0.35s; }
+.stagger > *:nth-child(8) { animation-delay: 0.40s; }
+.stagger > *:nth-child(9) { animation-delay: 0.45s; }
+.stagger > *:nth-child(10) { animation-delay: 0.50s; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── Consistent Focus Ring ──────────────────────────── */
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+button:focus-visible {
+    outline: none;
+    border-color: var(--am-gold);
+    box-shadow: 0 0 0 3px var(--am-gold-glow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fade-up, .stagger > * {
+        animation: none;
+        opacity: 1;
+        transform: none;
+    }
+}

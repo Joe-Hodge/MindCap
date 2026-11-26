@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "suite_name": "MindCap Ask Your Local Memory Vague Recall v1",
+  "cases": [
+    {
+      "id": "vague-anchored-finance-risk",
+      "title": "Vague But Anchored Finance Risk",
+      "question": "What was Liam worried about in that finance rollout?",
+      "semantic_terms": [
+        "invoice export",
+        "rounding mismatch",
+        "tax split across subsidiaries",
+        "decimal-safe exporter"
+      ],
+      "scope": "Finance",
+      "sessions": [
+        {
+          "id": "20251118_finance_rollout",
+          "title": "Finance rollout risk review",
+          "date": "2025-11-18T11:00:00Z",
+          "labels": ["Finance"],
+          "transcript": "Liam: The invoice export has a rounding mismatch when tax is split across subsidiaries. Decision: block rollout until the decimal-safe exporter is verified.",
+          "notes": "Risk: invoice export rounding mismatch across subsidiaries. Decision: rollout blocked until decimal-safe exporter verification."
+        },
+        {
+          "id": "20251203_finance_launch",
+          "title": "Finance launch comms",
+          "date": "2025-12-03T09:00:00Z",
+          "labels": ["Finance"],
+          "transcript": "Liam: Launch comms should avoid promising automated tax reconciliation.",
+          "notes": "Comms note: avoid saying tax reconciliation is automated."
+        }
+      ],
+      "expected": {
+        "required_terms": [
+          ["invoice export"],
+          ["rounding mismatch"],
+          ["subsidiaries"],
+          ["decimal-safe exporter"]
+        ],
+        "required_source_titles": ["Finance rollout risk review"],
+        "forbidden_source_titles": ["Finance launch comms"],
+        "max_words": 130
+      }
+    },
+    {
+      "id": "vague-wrong-wording-tax-bug",
+      "title": "Vague Recall With Wrong User Wording",
+      "question": "What was that tax bug Liam mentioned ages ago?",
+      "semantic_terms": [
+        "invoice export",
+        "rounding mismatch",
+        "tax split across subsidiaries",
+        "decimal-safe exporter"
+      ],
+      "scope": "Finance",
+      "sessions": [
+        {
+          "id": "20251118_finance_rollout",
+          "title": "Finance rollout risk review",
+          "date": "2025-11-18T11:00:00Z",
+          "labels": ["Finance"],
+          "transcript": "Liam: The invoice export has a rounding mismatch when tax is split across subsidiaries. Decision: block rollout until the decimal-safe exporter is verified.",
+          "notes": "Risk: invoice export rounding mismatch across subsidiaries. Decision: rollout blocked until decimal-safe exporter verification."
+        },
+        {
+          "id": "20260220_tax_docs",
+          "title": "Tax documentation cleanup",
+          "date": "2026-02-20T15:00:00Z",
+          "labels": ["Finance"],
+          "transcript": "Maya: The tax docs need cleanup before the help center migration. Liam: This is documentation only, not an export bug.",
+          "notes": "Tax docs cleanup; no product bug."
+        }
+      ],
+      "expected": {
+        "required_terms": [
+          ["invoice export"],
+          ["rounding mismatch"],
+          ["tax"],
+          ["subsidiaries"]
+        ],
+        "required_source_titles": ["Finance rollout risk review"],
+        "forbidden_source_titles": ["Tax documentation cleanup"],
+        "max_words": 130
+      }
+    },
+    {
+      "id": "vague-situation-only-finance-blocker",
+      "title": "Vague Situation-Only Recall",
+      "question": "What was the blocker from that old finance launch discussion?",
+      "semantic_terms": [
+        "invoice export",
+        "rounding mismatch",
+        "tax split across subsidiaries",
+        "decimal-safe exporter",
+        "rollout blocked"
+      ],
+      "scope": "Finance",
+      "sessions": [
+        {
+          "id": "20251118_finance_rollout",
+          "title": "Finance rollout risk review",
+          "date": "2025-11-18T11:00:00Z",
+          "labels": ["Finance"],
+          "transcript": "Liam: The invoice export has a rounding mismatch when tax is split across subsidiaries. Decision: block rollout until the decimal-safe exporter is verified.",
+          "notes": "Risk: invoice export rounding mismatch across subsidiaries. Decision: rollout blocked until decimal-safe exporter verification."
+        },
+        {
+          "id": "20251203_finance_launch",
+          "title": "Finance launch comms",
+          "date": "2025-12-03T09:00:00Z",
+          "labels": ["Finance"],
+          "transcript": "Liam: Launch comms should avoid promising automated tax reconciliation.",
+          "notes": "Comms note: avoid saying tax reconciliation is automated."
+        },
+        {
+          "id": "20260512_finance_pricing",
+          "title": "Finance pricing rollout",
+          "date": "2026-05-12T12:00:00Z",
+          "labels": ["Finance"],
+          "transcript": "Iris: Finance pricing rollout is ready. The blocker was removed after approval.",
+          "notes": "Pricing rollout is ready."
+        }
+      ],
+      "expected": {
+        "required_terms": [
+          ["invoice export"],
+          ["rounding mismatch"],
+          ["decimal-safe exporter"],
+          ["blocked", "block rollout", "block the rollout"]
+        ],
+        "required_source_titles": ["Finance rollout risk review"],
+        "forbidden_source_titles": [
+          "Finance launch comms",
+          "Finance pricing rollout"
+        ],
+        "max_words": 140
+      }
+    }
+  ]
+}

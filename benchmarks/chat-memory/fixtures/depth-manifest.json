@@ -1,0 +1,178 @@
+{
+  "schema_version": 1,
+  "suite_name": "MindCap Ask Your Local Memory Retrieval Depth v1",
+  "cases": [
+    {
+      "id": "depth-yesterday-exact",
+      "title": "Yesterday Exact Recall",
+      "question": "What did Mara decide about the beta consent screen yesterday?",
+      "scope": "Product",
+      "sessions": [
+        {
+          "id": "20260517_beta_consent",
+          "title": "Beta consent screen review",
+          "date": "2026-05-17T10:00:00Z",
+          "labels": ["Product"],
+          "transcript": "Mara: Decision: keep the beta consent screen mandatory. It must say audio and notes stay local unless the user explicitly opts into cloud features.",
+          "notes": "Decision: beta consent screen remains mandatory. Required wording: local by default, cloud opt-in only."
+        },
+        {
+          "id": "20260517_homepage_review",
+          "title": "Homepage copy review",
+          "date": "2026-05-17T15:00:00Z",
+          "labels": ["Product"],
+          "transcript": "Mara: The homepage should mention local capture, but it is not the beta consent screen.",
+          "notes": "Homepage copy: mention local capture briefly."
+        }
+      ],
+      "expected": {
+        "required_terms": [
+          ["mandatory"],
+          ["local by default", "stay local"],
+          ["cloud opt-in", "opts into cloud"]
+        ],
+        "required_source_titles": ["Beta consent screen review"],
+        "forbidden_source_titles": ["Homepage copy review"],
+        "max_words": 120
+      }
+    },
+    {
+      "id": "depth-last-week-exact",
+      "title": "Last Week Exact Recall",
+      "question": "What owner did we set for the Orion onboarding email last week?",
+      "scope": "Product",
+      "sessions": [
+        {
+          "id": "20260511_orion_onboarding",
+          "title": "Orion onboarding follow-up",
+          "date": "2026-05-11T09:30:00Z",
+          "labels": ["Product"],
+          "transcript": "Jess: The Orion onboarding email still needs an owner. Ben: I will own it and send the first draft to Mara by Thursday.",
+          "notes": "Action: Ben owns the Orion onboarding email draft. Due Thursday."
+        },
+        {
+          "id": "20260512_orion_support",
+          "title": "Orion support queue",
+          "date": "2026-05-12T14:00:00Z",
+          "labels": ["Customer"],
+          "transcript": "Jess: Orion support tickets are mostly import related. No onboarding email owner was discussed.",
+          "notes": "Support queue: imports are the main issue."
+        }
+      ],
+      "expected": {
+        "required_terms": [
+          ["Ben"],
+          ["Orion onboarding email"],
+          ["Thursday"]
+        ],
+        "required_source_titles": ["Orion onboarding follow-up"],
+        "forbidden_source_titles": ["Orion support queue"],
+        "max_words": 110
+      }
+    },
+    {
+      "id": "depth-one-month-exact",
+      "title": "One Month Exact Recall",
+      "question": "What did we decide in April about the Delta import backfill?",
+      "scope": "Customer",
+      "sessions": [
+        {
+          "id": "20260418_delta_backfill",
+          "title": "Delta import backfill plan",
+          "date": "2026-04-18T13:00:00Z",
+          "labels": ["Customer"],
+          "transcript": "Nina: Decision: run the Delta import backfill manually for March files only. Omar: Do not automate it until we finish checksum validation.",
+          "notes": "Decision: manual March-only Delta import backfill. Automation waits for checksum validation."
+        },
+        {
+          "id": "20260516_delta_pilot",
+          "title": "Delta pilot check-in",
+          "date": "2026-05-16T13:00:00Z",
+          "labels": ["Customer"],
+          "transcript": "Nina: Delta pilot status is green. The backfill topic is not reopened.",
+          "notes": "Pilot status: green."
+        }
+      ],
+      "expected": {
+        "required_terms": [
+          ["manual"],
+          ["March files", "March-only"],
+          ["checksum validation"]
+        ],
+        "required_source_titles": ["Delta import backfill plan"],
+        "forbidden_source_titles": ["Delta pilot check-in"],
+        "max_words": 120
+      }
+    },
+    {
+      "id": "depth-six-month-vague",
+      "title": "Six Month Vague Recall",
+      "question": "What was Liam worried about in the finance rollout?",
+      "scope": "Finance",
+      "sessions": [
+        {
+          "id": "20251118_finance_rollout",
+          "title": "Finance rollout risk review",
+          "date": "2025-11-18T11:00:00Z",
+          "labels": ["Finance"],
+          "transcript": "Liam: The invoice export has a rounding mismatch when tax is split across subsidiaries. Decision: block rollout until the decimal-safe exporter is verified.",
+          "notes": "Risk: invoice export rounding mismatch across subsidiaries. Decision: rollout blocked until decimal-safe exporter verification."
+        },
+        {
+          "id": "20251203_finance_launch",
+          "title": "Finance launch comms",
+          "date": "2025-12-03T09:00:00Z",
+          "labels": ["Finance"],
+          "transcript": "Liam: Launch comms should avoid promising automated tax reconciliation.",
+          "notes": "Comms note: avoid saying tax reconciliation is automated."
+        }
+      ],
+      "expected": {
+        "required_terms": [
+          ["invoice export"],
+          ["rounding mismatch"],
+          ["subsidiaries"],
+          ["decimal-safe exporter"]
+        ],
+        "required_source_titles": ["Finance rollout risk review"],
+        "forbidden_source_titles": ["Finance launch comms"],
+        "max_words": 130
+      }
+    },
+    {
+      "id": "depth-one-year-vague",
+      "title": "One Year Vague Recall",
+      "question": "What was Priya's old guidance about privacy wording?",
+      "scope": "Release",
+      "sessions": [
+        {
+          "id": "20250520_privacy_wording",
+          "title": "Privacy wording principles",
+          "date": "2025-05-20T12:00:00Z",
+          "labels": ["Release"],
+          "transcript": "Priya: Guidance: never say private cloud. Say local-first, on-device by default, and cloud only after explicit opt-in.",
+          "notes": "Priya preference: local-first and on-device by default. Avoid private cloud phrasing."
+        },
+        {
+          "id": "20260517_release_readiness",
+          "title": "Release readiness call",
+          "date": "2026-05-17T11:00:00Z",
+          "labels": ["Release"],
+          "transcript": "Priya: For this release, screen context should be described as text-only. Do not imply screenshots.",
+          "notes": "Current release note: text-only screen context, no screenshots."
+        }
+      ],
+      "expected": {
+        "required_terms": [
+          ["local-first", "local first"],
+          ["on-device by default"],
+          ["explicit opt-in"],
+          ["never say private cloud", "avoid private cloud"]
+        ],
+        "required_source_titles": ["Privacy wording principles"],
+        "forbidden_source_titles": ["Release readiness call"],
+        "max_words": 130
+      }
+    }
+  ]
+}

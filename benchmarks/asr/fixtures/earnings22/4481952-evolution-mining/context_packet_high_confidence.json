@@ -1,0 +1,100 @@
+{
+  "id": "earnings22-4481952-evolution-mining-context-high-confidence",
+  "description": "High-confidence context packet for context injection tests. Excludes plausible but unspoken speculative terms to reduce hotword hallucination pressure.",
+  "terms": [
+    {
+      "text": "Evolution Mining",
+      "kind": "organization",
+      "aliases": [
+        "Evolution"
+      ]
+    },
+    {
+      "text": "Ernest Henry",
+      "kind": "asset",
+      "aliases": [
+        "Earnest Henry"
+      ]
+    },
+    {
+      "text": "Red Lake",
+      "kind": "asset",
+      "aliases": []
+    },
+    {
+      "text": "Cowal",
+      "kind": "asset",
+      "aliases": [
+        "Cal",
+        "Cowell"
+      ]
+    },
+    {
+      "text": "Mungari",
+      "kind": "asset",
+      "aliases": []
+    },
+    {
+      "text": "Mount Carlton",
+      "kind": "asset",
+      "aliases": [
+        "Mount Carbon"
+      ]
+    },
+    {
+      "text": "Glencore",
+      "kind": "organization",
+      "aliases": []
+    },
+    {
+      "text": "Jake Klein",
+      "kind": "person",
+      "aliases": [
+        "Jake"
+      ]
+    },
+    {
+      "text": "Bob Fulker",
+      "kind": "person",
+      "aliases": [
+        "Bob Fulcher",
+        "Bob"
+      ]
+    },
+    {
+      "text": "Glenn Masterman",
+      "kind": "person",
+      "aliases": [
+        "Glen Masterman",
+        "Glenn"
+      ]
+    },
+    {
+      "text": "AISC",
+      "kind": "metric",
+      "aliases": [
+        "all in sustaining cost"
+      ]
+    },
+    {
+      "text": "GDXJ",
+      "kind": "market",
+      "aliases": [
+        "GDXJ junior index"
+      ]
+    },
+    {
+      "text": "COVID",
+      "kind": "topic",
+      "aliases": [
+        "Covid",
+        "Omicron"
+      ]
+    },
+    {
+      "text": "Tesla",
+      "kind": "organization",
+      "aliases": []
+    }
+  ]
+}

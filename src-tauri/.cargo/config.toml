@@ -1,0 +1,18 @@
+[env]
+# Windows uses the shared sherpa-onnx release. To use a custom build,
+# set SHERPA_ONNX_LIB_DIR and SHERPA_ONNX_BIN_DIR to its library and DLL directories.
+
+# Force llama-cpp-sys-2 to use dynamic CRT (/MD) to match sherpa-onnx.
+LLAMA_STATIC_CRT = "0"
+
+# Force ALL cc::Build invocations to use /MD (dynamic CRT).
+# esaxx-rs (a transitive dep via tokenizers) hardcodes static_crt(true) which
+# emits /MT. MSVC uses last-flag-wins, so appending /MD via CFLAGS overrides it.
+CFLAGS = "/MD"
+CXXFLAGS = "/MD"
+
+[target.x86_64-pc-windows-msvc]
+# Tell the linker to ignore the static CRT library (libcmt) entirely.
+# This prevents LNK4098 "defaultlib 'LIBCMT' conflicts with use of other libs"
+# warnings from becoming fatal errors.
+rustflags = ["-C", "link-args=/NODEFAULTLIB:libcmt"]

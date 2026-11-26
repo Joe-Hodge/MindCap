@@ -1,0 +1,29 @@
+{
+  "id": "meeting-context-note-quality",
+  "description": "Checks whether meeting screen context improves notes when the transcript omits visible artifact details.",
+  "transcript": "Speaker 1: The main blocker is the onboarding one we are looking at now.\n\nSpeaker 2: Agreed. Let's keep it in progress and make Joe the owner.\n\nSpeaker 1: The roadmap slide also calls out pricing rollout and migration risk, so those need to be captured in the follow-up.",
+  "screen_context": [
+    {
+      "timestamp": "2026-05-14T10:03:00+01:00",
+      "window_title": "Linear - MC-184 Improve onboarding",
+      "app_exe": "msedge.exe",
+      "text_content": "MC-184 | Improve onboarding | Status In Progress | Assignee Joe"
+    },
+    {
+      "timestamp": "2026-05-14T10:12:00+01:00",
+      "window_title": "Q4 Roadmap Review",
+      "app_exe": "POWERPNT.EXE",
+      "text_content": "Pricing rollout | Migration risk | Customer onboarding delay"
+    }
+  ],
+  "must_include_with_context": [
+    "MC-184",
+    "Improve onboarding",
+    "Joe",
+    "Pricing rollout",
+    "Migration risk"
+  ],
+  "must_not_invent_without_context": [
+    "MC-184"
+  ]
+}

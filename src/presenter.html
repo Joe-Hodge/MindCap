@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>MindCap Presenter</title>
+    <style>
+        :root {
+            --bg: #111;
+            --text: #eee;
+            --accent: #E5B80B;
+            --notes-bg: #222;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            background: var(--bg);
+            color: var(--text);
+            font-family: system-ui, -apple-system, sans-serif;
+            overflow: hidden; /* Only slides will toggle */
+            display: flex;
+            flex-direction: column;
+        }
+
+        .slide-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            padding: 4rem;
+        }
+
+        .slide {
+            max-width: 1000px;
+            width: 100%;
+            display: none;
+            flex-direction: column;
+            gap: 2rem;
+            animation: fadeIn 0.3s ease-out forwards;
+        }
+
+        .slide.active { display: flex; }
+
+        .slide h1 {
+            font-size: 3.5rem;
+            color: var(--accent);
+            margin: 0 0 1rem 0;
+            line-height: 1.2;
+            font-weight: 600;
+        }
+
+        .slide ul {
+            font-size: 2rem;
+            line-height: 1.6;
+            padding-left: 2rem;
+            margin: 0;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .slide li { margin-bottom: 0.75rem; }
+
+        /* Notes Bar (Presenter Only View) */
+        .presenter-bar {
+            background: var(--notes-bg);
+            border-top: 1px solid #333;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 2rem;
+            transition: transform 0.3s ease, height 0.3s ease;
+            transform-origin: bottom;
+        }
+
+        .presenter-bar.hidden {
+            transform: translateY(100%);
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 0;
+            padding-top: 0;
+            padding-bottom: 0;
+            border-top: none;
+            overflow: hidden;
+        }
+
+        .speaker-notes {
+            flex: 1;
+            font-size: 1.2rem;
+            line-height: 1.5;
+            color: #ccc;
+            max-height: 15vh;
+            overflow-y: auto;
+        }
+
+        .speaker-notes strong {
+            display: block;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .controls {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            color: #888;
+        }
+
+        .slide-count { font-variant-numeric: tabular-nums; font-weight: 500; font-size: 1.1rem; color: #fff;}
+
+        .controls-hint { font-size: 0.8rem; margin-top: 1rem; }
+        .key { background: #333; border: 1px solid #555; padding: 2px 6px; border-radius: 4px; color: #fff; font-family: monospace;}
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .progress-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 4px;
+            background: var(--accent);
+            width: 0%;
+            transition: width 0.3s ease;
+            z-index: 100;
+        }
+    </style>
+</head>
+<body>
+    <div id="slides" class="slide-container"></div>
+    
+    <div id="presenter-bar" class="presenter-bar">
+        <div class="speaker-notes">
+            <strong>Speaker Notes</strong>
+            <div id="notes-text">Loading notes...</div>
+        </div>
+        <div class="controls">
+            <div class="slide-count"><span id="current-slide">1</span> / <span id="total-slides">1</span></div>
+            <div class="controls-hint">
+                <span class="key">&larr;</span> <span class="key">&rarr;</span> Navigate • 
+                <span class="key">N</span> Toggle Notes • 
+                <span class="key">Esc</span> Close
+            </div>
+        </div>
+    </div>
+    <div id="progress" class="progress-bar"></div>
+
+    <script type="module">
+        import { getSlides } from './js/api.js';
+
+        let currentIndex = 0;
+        let slideDeck = [];
+        let notesVisible = true;
+
+        async function init() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const sessionId = urlParams.get('sessionId');
+            
+            if (!sessionId) {
+                document.getElementById('slides').innerHTML = '<div class="slide active"><h1>No Session Provided</h1></div>';
+                return;
+            }
+
+            const data = await getSlides(sessionId);
+            if (!data || !data.slides || data.slides.length === 0) {
+                document.getElementById('slides').innerHTML = '<div class="slide active"><h1>Failed to load slides</h1></div>';
+                return;
+            }
+
+            slideDeck = data.slides;
+            document.getElementById('total-slides').innerText = slideDeck.length;
+
+            renderSlides();
+            updateView();
+            
+            document.addEventListener('keydown', handleGlobalKeydown);
+        }
+
+        function renderSlides() {
+            const container = document.getElementById('slides');
+            container.innerHTML = '';
+            
+            slideDeck.forEach((s, idx) => {
+                const div = document.createElement('div');
+                div.className = 'slide';
+                div.id = `slide-${idx}`;
+                
+                let bulletsHtml = s.bullets.map(b => `<li>${b}</li>`).join('');
+                div.innerHTML = `
+                    <h1>${s.title}</h1>
+                    <ul>${bulletsHtml}</ul>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function updateView() {
+            document.querySelectorAll('.slide').forEach((el, idx) => {
+                el.classList.toggle('active', idx === currentIndex);
+            });
+            
+            document.getElementById('current-slide').innerText = currentIndex + 1;
+            document.getElementById('notes-text').innerText = slideDeck[currentIndex]?.notes || 'No notes for this slide.';
+            
+            const progress = ((currentIndex + 1) / slideDeck.length) * 100;
+            document.getElementById('progress').style.width = `${progress}%`;
+        }
+
+        function nextSlide() {
+            if (currentIndex < slideDeck.length - 1) {
+                currentIndex++;
+                updateView();
+            }
+        }
+
+        function prevSlide() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                updateView();
+            }
+        }
+
+        function toggleNotes() {
+            notesVisible = !notesVisible;
+            const bar = document.getElementById('presenter-bar');
+            if (notesVisible) {
+                bar.classList.remove('hidden');
+            } else {
+                bar.classList.add('hidden');
+            }
+        }
+
+        function handleGlobalKeydown(e) {
+            if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'Enter') {
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                prevSlide();
+            } else if (e.key.toLowerCase() === 'n') {
+                toggleNotes();
+            } else if (e.key === 'Escape') {
+                // If using Tauri window, we can request close
+                if (window.__TAURI__) {
+                    window.__TAURI__.window.getCurrentWindow().close();
+                }
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>

@@ -1,0 +1,180 @@
+{
+  "schema_version": 1,
+  "benchmark_name": "MindCap ASR Product Benchmark v1",
+  "candidates": [
+    {
+      "id": "zipformer-current-live",
+      "display_name": "Current Zipformer Streaming Baseline",
+      "runtime": "sherpa-onnx",
+      "mode": "streaming",
+      "role": "instant",
+      "license": "record-before-promotion",
+      "recommended": false,
+      "rationale": "Current live baseline. Fast, but not accurate enough for committed Catch Me Up context."
+    },
+    {
+      "id": "cohere-local-offline",
+      "display_name": "Local Cohere Transcribe Int8",
+      "runtime": "sherpa-onnx",
+      "mode": "offline-vad-windowed",
+      "role": "offline-quality-control",
+      "license": "record-before-promotion",
+      "recommended": false,
+      "rationale": "Current best local quality path and silver-reference generator for long-form fixtures."
+    },
+    {
+      "id": "qwen3-asr-06b-int8",
+      "display_name": "Qwen3-ASR 0.6B Int8",
+      "runtime": "sherpa-onnx",
+      "mode": "candidate-vad-windowed",
+      "role": "committed-live-candidate",
+      "license": "Apache-2.0 upstream; ONNX conversion provenance recorded before promotion",
+      "local_model_path": "%APPDATA%/MindCap/models/sherpa-onnx-qwen3-asr-0.6b-int8",
+      "recommended": false,
+      "rationale": "Primary challenger to evaluate for committed live transcript quality."
+    },
+    {
+      "id": "nemotron-speech-streaming-06b-int8",
+      "display_name": "NVIDIA Nemotron Speech Streaming 0.6B Int8",
+      "runtime": "sherpa-onnx",
+      "mode": "native-streaming",
+      "role": "live-quality-candidate",
+      "license": "NVIDIA Open Model License Agreement; legal review before promotion",
+      "local_model_path": "%APPDATA%/MindCap/models/sherpa-onnx-nemotron-speech-streaming-en-0.6b-int8-2026-01-14",
+      "recommended": false,
+      "rationale": "Best architectural fit for replacing Zipformer as a higher-quality live stream: streaming RNNT, punctuation/capitalization, configurable latency."
+    },
+    {
+      "id": "parakeet-tdt-06b-v2-int8",
+      "display_name": "NVIDIA Parakeet TDT 0.6B V2 Int8",
+      "runtime": "sherpa-onnx",
+      "mode": "offline-or-vad-windowed",
+      "role": "english-quality-candidate",
+      "license": "CC BY 4.0",
+      "local_model_path": "%APPDATA%/MindCap/models/sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8",
+      "recommended": false,
+      "rationale": "Strong English ASR candidate with punctuation, capitalization, timestamps, and sherpa native transducer support."
+    },
+    {
+      "id": "parakeet-tdt-06b-v3-int8",
+      "display_name": "NVIDIA Parakeet TDT 0.6B V3 Int8",
+      "runtime": "sherpa-onnx",
+      "mode": "offline-or-vad-windowed",
+      "role": "multilingual-quality-candidate",
+      "license": "CC BY 4.0",
+      "local_model_path": "%APPDATA%/MindCap/models/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8",
+      "recommended": false,
+      "rationale": "Multilingual Parakeet candidate; evaluate against v2 because the product is English-heavy and v2 may outperform on English."
+    },
+    {
+      "id": "sensevoice-zh-en-ja-ko-yue-2024-07-17-int8",
+      "display_name": "SenseVoice Small Multilingual Int8",
+      "runtime": "sherpa-onnx",
+      "mode": "offline-or-vad-windowed",
+      "role": "fast-multilingual-candidate",
+      "license": "Apache-2.0 upstream; conversion license recorded before promotion",
+      "local_model_path": "%APPDATA%/MindCap/models/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17",
+      "recommended": false,
+      "rationale": "Very fast sherpa-native candidate with English support and ITN; replaces Moonshine in the active fight because Moonshine already underperformed in MindCap Lite."
+    },
+    {
+      "id": "fire-red-asr2-ctc-zh-en-2026-02-25-int8",
+      "display_name": "FireRedASR2 CTC Chinese/English Int8",
+      "runtime": "sherpa-onnx",
+      "mode": "offline-or-vad-windowed",
+      "role": "fast-ctc-wildcard",
+      "license": "verify-before-promotion",
+      "local_model_path": "%APPDATA%/MindCap/models/sherpa-onnx-fire-red-asr2-ctc-zh_en-int8-2026-02-25",
+      "recommended": false,
+      "rationale": "Fast CTC wildcard with English support; included to test whether newer CTC models can beat the current Zipformer/Cohere tradeoff."
+    },
+    {
+      "id": "granite-speech-41-2b-40s",
+      "display_name": "IBM Granite Speech 4.1 2B",
+      "runtime": "transformers-research",
+      "mode": "offline-40s-chunked",
+      "role": "high-quality-correction-candidate",
+      "license": "Apache-2.0",
+      "local_model_path": "Hugging Face cache: ibm-granite/granite-speech-4.1-2b",
+      "recommended": false,
+      "rationale": "Current Open ASR leaderboard challenger with punctuation/capitalization and keyword biasing. Promising as a local high-quality correction lane, not yet a live lane or native product runtime."
+    },
+    {
+      "id": "granite-40-1b-speech-40s",
+      "display_name": "IBM Granite 4.0 1B Speech",
+      "runtime": "transformers-research",
+      "mode": "offline-40s-chunked",
+      "role": "high-quality-correction-control",
+      "license": "Apache-2.0",
+      "local_model_path": "Hugging Face cache: ibm-granite/granite-4.0-1b-speech",
+      "recommended": false,
+      "rationale": "Older Granite family control model. Included to prove whether Granite 4.1 improves enough to justify deeper runtime work."
+    },
+    {
+      "id": "nemo-canary-qwen-25b-40s",
+      "display_name": "NVIDIA Canary-Qwen 2.5B",
+      "runtime": "nemo-speechlm2-research",
+      "mode": "offline-40s-chunked",
+      "role": "high-quality-correction-candidate",
+      "license": "CC BY 4.0 / NVIDIA model terms to verify before promotion",
+      "local_model_path": "Hugging Face cache: nvidia/canary-qwen-2.5b",
+      "recommended": false,
+      "rationale": "Open ASR leaderboard challenger with strong readable output. Requires NeMo SpeechLM2 runtime today, so it is a quality-lane candidate rather than a native live replacement."
+    }
+  ],
+  "fixture_groups": [
+    {
+      "id": "librispeech-smoke",
+      "reference_quality": "human-aligned",
+      "status": "planned",
+      "source_url": "https://www.openslr.org/12?version=1",
+      "license": "CC BY 4.0",
+      "purpose": "Harness sanity checks on standard clean and difficult read speech."
+    },
+    {
+      "id": "ami-meetings",
+      "reference_quality": "manual-word-level",
+      "status": "available",
+      "source_url": "https://groups.inf.ed.ac.uk/ami/download/",
+      "license": "CC BY 4.0",
+      "manifest_path": "fixtures/ami/fixture_manifest.json",
+      "purpose": "Primary meeting-realism benchmark for multi-speaker transcription."
+    },
+    {
+      "id": "ami-es2002a-slice-050-300",
+      "reference_quality": "manual-word-level",
+      "status": "available",
+      "source_url": "https://groups.inf.ed.ac.uk/ami/download/",
+      "license": "CC BY 4.0",
+      "manifest_path": "fixtures/ami/ES2002a_slice_050_300/reference_ami.json",
+      "purpose": "Fast human-reference bakeoff slice for candidate smoke and regression runs."
+    },
+    {
+      "id": "ami-es2002a-live-replay",
+      "reference_quality": "manual-word-level",
+      "status": "available",
+      "source_url": "https://groups.inf.ed.ac.uk/ami/download/",
+      "license": "CC BY 4.0",
+      "manifest_path": "results/ami_es2002a_full_live/",
+      "purpose": "Live replay benchmark with chunked audio, committed transcript scoring, first partial, first commit, and commit-lag metrics."
+    },
+    {
+      "id": "earnings22-business",
+      "reference_quality": "human-transcript",
+      "status": "available",
+      "source_url": "https://huggingface.co/datasets/distil-whisper/earnings22",
+      "license": "verify-before-promotion",
+      "manifest_path": "fixtures/earnings22/fixture_manifest.json",
+      "purpose": "Long-form business speech with accents, names, companies, and numbers."
+    },
+    {
+      "id": "prof-g-silver",
+      "reference_quality": "silver-local-cohere",
+      "status": "available",
+      "source_url": "https://feeds.megaphone.fm/profgmarkets",
+      "license": "podcast-feed-audio-local-benchmark-only",
+      "manifest_path": "fixtures/prof-g-markets/fixture_manifest.json",
+      "purpose": "Long-form podcast stress set while human references are not yet available."
+    }
+  ]
+}

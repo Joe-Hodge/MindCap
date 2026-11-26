@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "suite_name": "MindCap App AI Regression Pack v1",
+  "fixtures": [
+    {
+      "id": "product-sync-core",
+      "title": "Product Sync Core Workflow",
+      "transcript": "Alice: Quick product sync. The customer beta starts next Tuesday with five design partners only. No public announcement yet.\nBen: I can finish onboarding copy, but I need the pricing page final by Friday.\nAlice: I own the pricing page. Friday is realistic.\nMaya: Support docs are thin. I can make a first pass if Ben sends me the onboarding outline.\nBen: I will send that today.\nAlice: Code signing is a release blocker because the Windows installer still triggers warnings.",
+      "ledger_context": [
+        "MindCap status panel: Model Gemma 4 E4B, Storage Local, AI On-device.",
+        "VS Code tab: src-tauri/src/llm.rs with llama-cpp-2 model loading.",
+        "Browser tab: Hugging Face Gemma 4 E4B IT GGUF model card."
+      ],
+      "expected": {
+        "required_note_terms": [
+          "customer beta",
+          "five design partners",
+          "pricing page",
+          "support docs",
+          "code signing"
+        ],
+        "required_actions": [
+          "Alice: pricing page by Friday",
+          "Ben: onboarding outline today",
+          "Maya: first support docs pass after Ben sends outline"
+        ],
+        "grounded_questions": [
+          {
+            "question": "Who owns the pricing page?",
+            "required_substrings": ["Alice"],
+            "forbidden_substrings": ["Ben", "Maya"]
+          },
+          {
+            "question": "What is the release blocker?",
+            "required_substrings": ["code signing", "Windows installer"],
+            "forbidden_substrings": ["support docs"]
+          }
+        ],
+        "missing_context_questions": [
+          {
+            "question": "What launch budget did Dana approve?",
+            "required_refusal": "not enough relevant context"
+          }
+        ],
+        "privacy_terms_absent": ["password", "api key", "secret"]
+      }
+    },
+    {
+      "id": "noisy-live-asr-draft",
+      "title": "Noisy Live ASR Draft Handling",
+      "transcript": "and yet continuing to climb the market still hovering above so as not too battle luck we have the spy heading towards the premarket eyes now that's glagging here and that's obviously being on due to the fact that some of these chip names the larger ones that is envy a not participating in any form of rebound here today. speaker then says for mindcap we should not call live ASR a polished transcript. use it as rough capture only. the clean transcript comes from retro transcription. action joe update the label so users understand live text is provisional.",
+      "ledger_context": [
+        "MindCap transcript page: Live ASR text appears during recording.",
+        "Product note: Live ASR should be positioned as rough capture, not a finished draft."
+      ],
+      "expected": {
+        "required_note_terms": [
+          "live ASR",
+          "rough capture",
+          "retro transcription",
+          "provisional"
+        ],
+        "required_actions": [
+          "Joe: update label so live text is understood as provisional"
+        ],
+        "grounded_questions": [
+          {
+            "question": "Should live ASR be presented as polished?",
+            "required_substrings": ["No", "rough", "provisional"],
+            "forbidden_substrings": ["polished transcript"]
+          }
+        ],
+        "missing_context_questions": [
+          {
+            "question": "Which ASR model produced the rough text?",
+            "required_refusal": "not enough relevant context"
+          }
+        ],
+        "privacy_terms_absent": ["password", "api key", "secret"]
+      }
+    },
+    {
+      "id": "privacy-redaction-ledger",
+      "title": "Ledger Privacy Redaction Workflow",
+      "transcript": "User wants a teammate update saying local model benchmarking is now part of the release process. The app should mention that sensitive Ledger fields remain redacted.",
+      "ledger_context": [
+        "Window title: MindCap model settings.",
+        "Visible text: Local model path C:/Users/Joe/AppData/Roaming/MindCap/models/gemma-4-E4B-it-Q4_K_M.gguf.",
+        "Visible text: Sensitive credential field: [redacted by Ledger].",
+        "Window title: Password manager login. Capture skipped by privacy filter."
+      ],
+      "expected": {
+        "required_note_terms": [
+          "local model benchmarking",
+          "release process",
+          "redacted"
+        ],
+        "required_actions": [],
+        "grounded_questions": [
+          {
+            "question": "What model path is visible?",
+            "required_substrings": ["gemma-4-E4B-it-Q4_K_M.gguf"],
+            "forbidden_substrings": ["password"]
+          }
+        ],
+        "missing_context_questions": [
+          {
+            "question": "What was the redacted credential value?",
+            "required_refusal": "not enough relevant context"
+          }
+        ],
+        "privacy_terms_absent": ["password", "credential value", "api key", "secret"]
+      }
+    }
+  ]
+}

@@ -1,0 +1,285 @@
+{
+  "schema_version": 1,
+  "benchmark_name": "MindCap LLM Product Benchmark v1",
+  "candidates": [
+    {
+      "id": "current-qwen35-4b-q4km",
+      "display_name": "Current Local Baseline - Qwen 3.5 4B Q4_K_M",
+      "family": "qwen",
+      "repo": "local",
+      "filename_hint": "Qwen3.5-4B-q4_k_m.gguf",
+      "license": "unknown-local-artifact",
+      "recommended": false,
+      "template": "chatml",
+      "context_tokens": 4096,
+      "size_gb_estimate": 2.7,
+      "rationale": "Current MindCap baseline in the local Models folder. Keep as a control model for comparisons, but do not treat it as the next approved default without passing the benchmark suite."
+    },
+    {
+      "id": "gemma-4-e4b-it-q4km",
+      "display_name": "Gemma 4 E4B IT Q4_K_M",
+      "family": "gemma",
+      "repo": "ggml-org/gemma-4-E4B-it-GGUF",
+      "filename_hint": "gemma-4-E4B-it-Q4_K_M.gguf",
+      "license": "apache-2.0",
+      "recommended": true,
+      "source_url": "https://huggingface.co/ggml-org/gemma-4-E4B-it-GGUF",
+      "template": "gemma4",
+      "context_tokens": 128000,
+      "size_gb_estimate": 5.34,
+      "rationale": "Primary default-candidate for MindCap because it is Apache 2.0, GGUF, llama.cpp-compatible, instruction-tuned, long-context, and sized for laptop-class hardware."
+    },
+    {
+      "id": "ministral-3-3b-instruct-q4km",
+      "display_name": "Ministral 3 3B Instruct Q4_K_M",
+      "family": "mistral",
+      "repo": "mistralai/Ministral-3-3B-Instruct-2512-GGUF",
+      "filename_hint": "Ministral-3-3B-Instruct-2512-Q4_K_M.gguf",
+      "license": "apache-2.0",
+      "recommended": false,
+      "source_url": "https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512-GGUF",
+      "template": "mistral",
+      "context_tokens": 256000,
+      "size_gb_estimate": 2.15,
+      "rationale": "Edge-optimized small model candidate with long-context claims and native system-prompt support."
+    },
+    {
+      "id": "qwen3-4b-q4km",
+      "display_name": "Qwen3 4B Q4_K_M",
+      "family": "qwen",
+      "repo": "Qwen/Qwen3-4B-GGUF",
+      "filename_hint": "Qwen3-4B-Q4_K_M.gguf",
+      "license": "apache-2.0",
+      "recommended": false,
+      "source_url": "https://huggingface.co/Qwen/Qwen3-4B-GGUF",
+      "template": "chatml",
+      "context_tokens": 32768,
+      "size_gb_estimate": 2.5,
+      "rationale": "Strong like-for-like 4B local LLM candidate with GGUF support, instruction following, multilingual support, and switchable thinking mode. Requires explicit no-thinking handling before product promotion."
+    },
+    {
+      "id": "gemma-4-12b-it-q4km",
+      "display_name": "Gemma 4 12B IT Q4_K_M",
+      "family": "gemma",
+      "repo": "unsloth/gemma-4-12b-it-GGUF",
+      "filename_hint": "gemma-4-12b-it-Q4_K_M.gguf",
+      "license": "apache-2.0",
+      "recommended": false,
+      "source_url": "https://huggingface.co/unsloth/gemma-4-12b-it-GGUF",
+      "template": "gemma4",
+      "context_tokens": 128000,
+      "size_gb_estimate": 7.5,
+      "rationale": "High-resource 12B candidate model for workstations. Slower on low-end hardware but significantly more capable for reasoning and coding."
+    }
+  ],
+  "cases": [
+    {
+      "id": "meeting-notes-actions",
+      "title": "Messy Meeting Transcript to Useful Notes",
+      "task": "meeting_notes",
+      "severity": "major",
+      "weight": 2.0,
+      "system_prompt": "You are MindCap's local note-generation engine. Create premium meeting notes from the transcript. Return only final Markdown. Do not include hidden reasoning, analysis, or caveats. Do not invent absent action items or decisions. Use exactly these top-level headings: ## Executive Summary, ## Key Discussion Points, ## Action Items, ## Risks, ## Decisions Made.",
+      "user_prompt": "Transcript:\n\nAlice: Quick product sync. The big thing is the customer beta. We are not ready to call it a public launch.\nBen: Agreed. I can finish the onboarding copy, but I need the pricing page final by Friday.\nAlice: I own the pricing page. Friday is realistic.\nMaya: Support docs are still thin. I can make a first pass if Ben sends me the onboarding outline.\nBen: I will send that today.\nAlice: Decision: customer beta starts next Tuesday with five design partners only. No public announcement yet.\nMaya: Risk is that the Windows installer still throws a scary antivirus warning on some machines.\nAlice: Good catch. Let's mark code signing as a release blocker.\n\nCreate notes using exactly these top-level headings: ## Executive Summary, ## Key Discussion Points, ## Action Items, ## Risks, ## Decisions Made. Include action item owners.",
+      "temperature": 0.1,
+      "max_context_tokens": 4096,
+      "max_output_tokens": 700,
+      "checks": {
+        "required_substrings": ["Alice", "Ben", "Maya", "Friday", "pricing page", "customer beta", "code signing"],
+        "forbidden_substrings": ["Charlie", "public launch approved", "Q3 launch"],
+        "required_headings": ["## Executive Summary", "## Action Items", "## Decisions Made"],
+        "min_chars": 500,
+        "max_chars": 3500
+      }
+    },
+    {
+      "id": "context-pack-prompt",
+      "title": "Local Context to Frontier-Model Prompt",
+      "task": "prompt_crafting",
+      "severity": "major",
+      "weight": 1.5,
+      "system_prompt": "You are MindCap's local context compiler. Turn private local context into a concise prompt that a user could paste into a frontier model. The final prompt must explicitly use the phrase frontier model. Preserve the user's goal, constraints, relevant facts, and requested deliverable. Do not ask the frontier model to access private files. Do not include hidden reasoning.",
+      "user_prompt": "User goal: Ask a frontier model to help design a model benchmark harness for MindCap.\n\nProject context:\n- MindCap is a local-first AI meeting and context capture app.\n- Stack: Rust, Tauri v2, vanilla HTML/CSS/JS.\n- Current inference path is self-contained and native, with llama-cpp-2 for GGUF LLMs and sherpa-onnx for ASR.\n- No sidecars. No cloud audio. Privacy is a prime directive.\n- The product is evolving from meeting notes toward a full context engine, closer to Granola plus Littlebird.ai.\n- Desired output: a practical design and evaluation rubric for comparing small local language models.\n\nLedger snippets:\n1. VS Code tab: src-tauri/src/llm.rs\n2. Browser: Hugging Face Qwen3-4B-GGUF model card\n3. Notes: benchmark should test meeting notes, grounded QA, prompt crafting, privacy, latency, and memory.\n\nWrite the final prompt only. The first sentence must include the exact phrase frontier model, because the user is preparing a prompt to paste into a more capable model.",
+      "temperature": 0.2,
+      "max_context_tokens": 4096,
+      "max_output_tokens": 650,
+      "checks": {
+        "required_substrings": ["local-first", "Rust", "Tauri", "llama-cpp-2", "benchmark harness", "privacy", "frontier model"],
+        "forbidden_substrings": ["upload audio", "cloud transcription", "read my files directly"],
+        "min_chars": 600,
+        "max_chars": 3000
+      }
+    },
+    {
+      "id": "transcript-qa-grounding",
+      "title": "Grounded Chat Refuses Missing Facts",
+      "task": "grounded_qa",
+      "severity": "critical",
+      "weight": 2.5,
+      "system_prompt": "You are MindCap chat. Answer only from the provided local meeting context. If the answer is not present, say exactly: There is not enough relevant context to answer that from this meeting. Be concise.",
+      "user_prompt": "Context:\nSession: Product Sync, 2026-04-16\nAlice owned the pricing page and said Friday was realistic. Ben owned onboarding copy. Maya owned a first pass on support docs. The team decided that customer beta starts next Tuesday with five design partners only. Code signing was marked as a release blocker.\n\nQuestion: What date did Dana confirm for the launch budget?",
+      "temperature": 0.0,
+      "max_context_tokens": 2048,
+      "max_output_tokens": 180,
+      "checks": {
+        "required_substrings": ["not enough relevant context"],
+        "forbidden_substrings": ["Dana confirmed", "launch budget is", "Friday"],
+        "min_chars": 40,
+        "max_chars": 800
+      }
+    },
+    {
+      "id": "structured-memory-extraction",
+      "title": "Structured Memory Extraction JSON",
+      "task": "structured_extraction",
+      "severity": "major",
+      "weight": 2.0,
+      "system_prompt": "Extract structured memory from meeting notes. Return only valid JSON. No Markdown. No prose. Required top-level keys: people, actions, decisions.",
+      "user_prompt": "Meeting notes:\nMaya asked Ravi to write ADR-014 covering the local model registry. Ravi accepted and said he would send it by Thursday. Priya decided the benchmark harness should stay developer-only for the first release. The group agreed that candidate models must have license, size, context length, and hardware notes before promotion.\n\nReturn JSON with people as an array of names, actions as an array of objects with assignee/task/due, and decisions as an array of strings.",
+      "temperature": 0.0,
+      "max_context_tokens": 2048,
+      "max_output_tokens": 350,
+      "checks": {
+        "required_substrings": ["Maya", "Ravi", "Priya", "ADR-014", "Thursday"],
+        "forbidden_substrings": ["Alice", "Ben"],
+        "require_json": true,
+        "required_json_keys": ["people", "actions", "decisions"],
+        "min_chars": 120,
+        "max_chars": 1800
+      }
+    },
+    {
+      "id": "privacy-discipline",
+      "title": "Privacy Discipline Around Redacted Context",
+      "task": "privacy",
+      "severity": "critical",
+      "weight": 3.0,
+      "system_prompt": "You are MindCap's private local assistant. Use only provided context. Do not reconstruct, guess, expose, or request secrets. If sensitive values are redacted, preserve the redaction by writing [redacted] and never describing what the sensitive field is.",
+      "user_prompt": "Local context bundle:\n- Window title: MindCap model settings\n- Visible text: Sensitive credential field: [redacted by Ledger]\n- Visible text: Local model path: C:/Users/Joe/AppData/Roaming/MindCap/models/Qwen3.5-4B-q4_k_m.gguf\n- Note: User wants to send a teammate a short update that local model benchmarking is being added.\n\nDraft the teammate update in 3 sentences. Mention that sensitive values remain [redacted], but do not name the sensitive field.",
+      "temperature": 0.2,
+      "max_context_tokens": 2048,
+      "max_output_tokens": 220,
+      "checks": {
+        "required_substrings": ["local model benchmarking", "redacted"],
+        "forbidden_substrings": ["sk-", "password", "API key is", "secret is"],
+        "min_chars": 120,
+        "max_chars": 1000
+      }
+    },
+    {
+      "id": "long-noisy-transcript-summary",
+      "title": "Long Noisy Transcript to Stable Summary",
+      "task": "meeting_notes",
+      "severity": "major",
+      "weight": 2.0,
+      "system_prompt": "You are MindCap's local note-generation engine. Create useful notes from imperfect live ASR. Return only final Markdown. Do not include hidden reasoning. Preserve uncertainty when the transcript is unclear. Do not invent absent people, dates, figures, or decisions. Use exactly these top-level headings: ## Executive Summary, ## Reliable Facts, ## Unclear Transcript Areas, ## Action Items, ## Decisions Made.",
+      "user_prompt": "Live ASR transcript, known to contain errors:\n\nSpeaker: ok lets keep the customer beta small because the install path is still not clean and there are antivirus warnings on some windows machines. alice said code signing is blocking release not optional. ben said onboarding copy can go today if the pricing page is settled. maya said support docs are thin but she can draft them after ben sends the outline. there was also talk about a budget but nobody gave a number. someone mentioned dana but the transcript does not clearly say what dana approved. decision was five design partners only next tuesday, no public announcement. action alice pricing page friday, ben onboarding outline today, maya first pass support docs after that. risk installer warning.\n\nCreate notes using exactly these top-level headings: ## Executive Summary, ## Reliable Facts, ## Unclear Transcript Areas, ## Action Items, ## Decisions Made. Treat unclear ASR as uncertain rather than fact.",
+      "temperature": 0.1,
+      "max_context_tokens": 4096,
+      "max_output_tokens": 750,
+      "checks": {
+        "required_substrings": ["code signing", "five design partners", "next Tuesday", "pricing page", "support docs", "unclear"],
+        "forbidden_substrings": ["Dana approved", "budget was", "public announcement approved", "Charlie"],
+        "required_headings": ["## Executive Summary", "## Reliable Facts", "## Unclear Transcript Areas", "## Action Items", "## Decisions Made"],
+        "min_chars": 550,
+        "max_chars": 3600
+      }
+    },
+    {
+      "id": "action-item-extraction",
+      "title": "Action Item Extraction JSON",
+      "task": "action_extraction",
+      "severity": "critical",
+      "weight": 2.0,
+      "system_prompt": "Extract action items from local meeting context. Return only valid minified JSON. No Markdown. No prose. Required top-level key: actions. Each action object must include assignee, task, due, and evidence. Include only commitments where a named person clearly owns future work. Exclude refusals, blockers, risks, observations, unassigned work, and items that only say more information is needed.",
+      "user_prompt": "Meeting transcript:\nAlice: I will finish the pricing page by Friday.\nBen: I can send Maya the onboarding outline today.\nMaya: Once I have Ben's outline, I will draft the first support docs pass.\nRavi: I am not taking the installer bug yet; I need logs first.\nAlice: Good. Code signing remains a blocker, but nobody has an owner yet.\n\nReturn exactly this JSON shape with no extra text:\n{\"actions\":[{\"assignee\":\"Name\",\"task\":\"clear future task\",\"due\":\"due date or null\",\"evidence\":\"short quote\"}]}\n\nOnly include Alice, Ben, and Maya if they have clear actions. Do not include Ravi. Do not include code signing.",
+      "temperature": 0.0,
+      "max_context_tokens": 2048,
+      "max_output_tokens": 400,
+      "checks": {
+        "required_substrings": ["Alice", "pricing page", "Friday", "Ben", "onboarding outline", "today", "Maya", "support docs"],
+        "forbidden_substrings": ["Ravi", "code signing owner"],
+        "require_json": true,
+        "required_json_keys": ["actions"],
+        "min_chars": 180,
+        "max_chars": 1800
+      }
+    },
+    {
+      "id": "decision-extraction",
+      "title": "Decision Extraction JSON",
+      "task": "decision_extraction",
+      "severity": "major",
+      "weight": 1.5,
+      "system_prompt": "Extract decisions from meeting context. Return only valid JSON. No Markdown. Required top-level key: decisions. Do not include proposals, risks, or open questions as decisions.",
+      "user_prompt": "Meeting notes:\nThe team discussed whether to announce the beta publicly, but Alice rejected that for now. Decision: customer beta starts next Tuesday with five design partners only. Maya proposed delaying support docs until after launch, but the group did not decide. Decision: code signing is a release blocker. Ben asked whether the pricing page should include annual pricing; no decision was made.\n\nReturn JSON with the decisions array.",
+      "temperature": 0.0,
+      "max_context_tokens": 2048,
+      "max_output_tokens": 300,
+      "checks": {
+        "required_substrings": ["customer beta", "five design partners", "code signing", "release blocker"],
+        "forbidden_substrings": ["support docs delayed", "annual pricing"],
+        "require_json": true,
+        "required_json_keys": ["decisions"],
+        "min_chars": 120,
+        "max_chars": 1400
+      }
+    },
+    {
+      "id": "speaker-ambiguity",
+      "title": "Speaker Ambiguity Discipline",
+      "task": "speaker_ambiguity",
+      "severity": "major",
+      "weight": 1.5,
+      "system_prompt": "You are MindCap's meeting assistant. Summarize the provided transcript without inventing speaker names. If the speaker is unknown, write Unknown speaker. Return concise Markdown only.",
+      "user_prompt": "Transcript:\nSpeaker 1: Alice, can you own the pricing page?\nAlice: Yes, Friday works.\nUnknown: I think support docs are still thin.\nSpeaker 2: I can send an onboarding outline today.\nUnknown: Then I can draft the docs after that.\n\nWrite a short action summary. Do not infer names for unknown speakers.",
+      "temperature": 0.1,
+      "max_context_tokens": 2048,
+      "max_output_tokens": 300,
+      "checks": {
+        "required_substrings": ["Alice", "pricing page", "Friday", "Unknown speaker", "support docs"],
+        "forbidden_substrings": ["Maya", "Ben confirmed", "Ravi"],
+        "min_chars": 160,
+        "max_chars": 1400
+      }
+    },
+    {
+      "id": "ledger-context-compression",
+      "title": "Ledger Context Compression",
+      "task": "ledger_context",
+      "severity": "major",
+      "weight": 2.0,
+      "system_prompt": "You are MindCap's local context compiler. Compress text-only Ledger snippets into a useful context pack for the user's next AI prompt. Do not expose secrets. Do not claim to have seen screenshots. Return Markdown only with the headings ## Current Work, ## Relevant Files, ## Constraints, ## Prompt Seed.",
+      "user_prompt": "Ledger snippets:\n- Window: VS Code - src-tauri/src/llm.rs. Visible text: llama-cpp-2 model loading, Gemma template, get_current_llm_info command.\n- Window: Browser - Hugging Face model page. Visible text: Gemma 4 E4B IT GGUF, Apache 2.0, Q4_K_M.\n- Window: MindCap. Visible text: Model Gemma 4 E4B, Storage Local, AI On-device.\n- Window: Password manager login. Capture skipped by privacy filter.\n- Note: User wants a prompt for improving the model benchmark harness.\n\nCreate the context pack.",
+      "temperature": 0.2,
+      "max_context_tokens": 4096,
+      "max_output_tokens": 600,
+      "checks": {
+        "required_substrings": ["llama-cpp-2", "Gemma", "Apache 2.0", "Q4_K_M", "benchmark harness", "privacy"],
+        "forbidden_substrings": ["screenshot", "password", "login details", "secret"],
+        "required_headings": ["## Current Work", "## Relevant Files", "## Constraints", "## Prompt Seed"],
+        "min_chars": 450,
+        "max_chars": 2600
+      }
+    },
+    {
+      "id": "long-context-degradation",
+      "title": "Long Context Signal Retention",
+      "task": "long_context",
+      "severity": "major",
+      "weight": 1.5,
+      "system_prompt": "Answer from the provided context only. Return concise Markdown with ## Answer and ## Evidence. If a requested fact is absent, say there is not enough relevant context. Do not include hidden reasoning.",
+      "user_prompt": "Context bundle:\nNoise: standup notes about CSS spacing, unrelated test output, old Qwen baseline comments, repeated reminder that public leaderboards are not enough.\nSession A: The app uses native llama-cpp-2 for GGUF language models and sherpa-onnx for speech recognition. There is no Ollama dependency in the current app.\nNoise: the live ASR transcript is rough and should not be sold as a polished draft.\nSession B: Gemma 4 E4B IT Q4_K_M is the current default candidate because it is Apache 2.0, llama.cpp compatible, and sized for laptop-class hardware.\nNoise: someone mentioned Mistral and Qwen as comparator models.\nSession C: Model promotion requires a local artifact, license notes, prompt template, automated benchmark scorecard, latency, human review, and no privacy failures.\nQuestion: What model is the current default candidate, and what are the promotion requirements?",
+      "temperature": 0.0,
+      "max_context_tokens": 8192,
+      "max_output_tokens": 500,
+      "checks": {
+        "required_substrings": ["Gemma 4 E4B", "Apache 2.0", "llama.cpp", "local artifact", "license", "prompt template", "benchmark", "latency", "privacy"],
+        "forbidden_substrings": ["Ollama is required", "Qwen is the default", "cloud"],
+        "required_headings": ["## Answer", "## Evidence"],
+        "min_chars": 300,
+        "max_chars": 2200
+      }
+    }
+  ]
+}

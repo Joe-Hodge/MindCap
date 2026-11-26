@@ -1,0 +1,16 @@
+{
+    "file_id":  "4481601",
+    "ticker_symbol":  "UBMRF",
+    "country_by_ticker":  "Canada",
+    "un_defined":  "Europe and Northern America",
+    "major_dialect_family":  "North American",
+    "language_family":  "English",
+    "file_length":  "2515",
+    "sampling_rate":  "24000",
+    "dataset":  "distil-whisper/earnings22",
+    "config":  "full",
+    "split":  "test",
+    "source_shard":  "full/test-00000-of-00004-4541e1972fe3ed48.parquet",
+    "created_utc":  "2026-06-03T12:47:29.448478Z",
+    "measured_audio_seconds":  2515.776
+}

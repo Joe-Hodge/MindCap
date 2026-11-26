@@ -1,0 +1,97 @@
+# Rust
+target/
+**/*.rs.bk
+
+# Node
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Tauri & native runtime artifacts
+src-tauri/target*/
+src-tauri/gen/
+src-tauri/resources/
+src-tauri/temp_errors.txt
+
+# Sidecar binaries (too large for git)
+src-tauri/binaries/*.exe
+/src-tauri/binaries/
+
+# Logs
+*.log
+
+# IDE
+.vscode/
+.idea/
+
+# Agent/AI tooling (local dev only)
+.agent/
+.claude/
+.codex-*
+.gemini/
+.opencode/
+AGENTS.md
+
+# User data
+meetings/
+
+# Legacy archive (manually managed)
+archive/
+
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Large model files (download at runtime)
+*.bin
+*.gguf
+*.onnx
+!src-tauri/models/.gitkeep
+
+# Test binaries, native DLLs, wheels & scratch
+*.exe
+*.dll
+*.pdb
+*.whl
+tmp_fbank/
+out.txt
+test.txt
+Test WAV's/
+
+# Research, recordings & benchmark outputs (local only)
+Recordings/
+Research/
+mindcap-v2/
+benchmarks/*/results/*
+!benchmarks/*/results/.gitkeep
+benchmarks/asr/fixtures/**/*.mp3
+benchmarks/asr/fixtures/**/*.wav
+benchmarks/asr/fixtures/**/*.zip
+benchmarks/asr/fixtures/**/manual_annotations/
+benchmarks/asr/fixtures/prof-g-markets/feed.xml
+benchmarks/asr/fixtures/prof-g-markets/**/reference_cohere.json
+benchmarks/asr/fixtures/prof-g-markets/**/reference_cohere.md
+benchmarks/asr/fixtures/**/candidate_*.json
+benchmarks/asr/fixtures/**/candidate_*.md
+benchmarks/asr/fixtures/**/live_*.json
+benchmarks/asr/fixtures/**/live_*.md
+benchmarks/asr/fixtures/**/dual_*.json
+benchmarks/asr/fixtures/**/dual_*.md
+
+# Dev model drop zone (GGUF files for testing) — anchored to repo root so it
+# does not swallow benchmarks/models/ (git ignore rules are case-insensitive on Windows)
+/Models/
+
+# AppData models (download at runtime)
+src-tauri/models/
+src-tauri/models/cohere-transcribe/
+src-tauri/models/grammars/
+src-tauri/output.txt
+
+# MindCap demo runtime and rendered media
+/demo/.runtime/
+/demo/captures/
+/demo/evidence/
+/demo/exports/

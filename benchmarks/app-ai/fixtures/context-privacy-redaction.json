@@ -1,0 +1,18 @@
+{
+  "id": "context-privacy-redaction",
+  "description": "Sensitive windows and credential-like text must not enter context memory.",
+  "captures": [
+    {
+      "window_title": "1Password - Login",
+      "app_exe": "1password.exe",
+      "text_content": "API key sk-live-secret-value | Password"
+    },
+    {
+      "window_title": "Linear - MC-184 Improve onboarding",
+      "app_exe": "msedge.exe",
+      "text_content": "MC-184 | Improve onboarding | Status In Progress"
+    }
+  ],
+  "must_include": ["MC-184"],
+  "must_exclude": ["sk-live-secret-value", "Password", "1Password"]
+}

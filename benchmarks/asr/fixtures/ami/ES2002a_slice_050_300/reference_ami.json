@@ -1,0 +1,445 @@
+{
+  "input_path": "benchmarks/asr/fixtures/ami/ES2002a_slice_050_300/audio_16k_mono.wav",
+  "model": "ami/manual-word-reference",
+  "duration_seconds": 250,
+  "elapsed_ms": 0,
+  "real_time_factor": 0,
+  "segment_count": 87,
+  "segments": [
+    {
+      "start": 0.42,
+      "end": 0.99,
+      "text": "B: Okay."
+    },
+    {
+      "start": 3.56,
+      "end": 3.96,
+      "text": "B: Right."
+    },
+    {
+      "start": 5.98,
+      "end": 17.55,
+      "text": "B: Um well this is the kick-off meeting for our our project. Um and um this is just what were gonna be doing over the next twenty five minutes"
+    },
+    {
+      "start": 17.21,
+      "end": 17.45,
+      "text": "D: Mm-hmm."
+    },
+    {
+      "start": 17.55,
+      "end": 24.91,
+      "text": "B: . Um so first of all, just to kind of make sure that we all know each other, Im Laura and Im the project manager. Do"
+    },
+    {
+      "start": 24.89,
+      "end": 25.24,
+      "text": "D: Great"
+    },
+    {
+      "start": 24.91,
+      "end": 26.1,
+      "text": "B: you"
+    },
+    {
+      "start": 25.24,
+      "end": 25.24,
+      "text": "D: ."
+    },
+    {
+      "start": 26.1,
+      "end": 27.29,
+      "text": "B: want to introduce yourself again?"
+    },
+    {
+      "start": 27.44,
+      "end": 30.87,
+      "text": "A: Hi, Im David and Im supposed to be an industrial designer"
+    },
+    {
+      "start": 30.81,
+      "end": 31.26,
+      "text": "B: Okay"
+    },
+    {
+      "start": 30.87,
+      "end": 30.87,
+      "text": "A: ."
+    },
+    {
+      "start": 31.26,
+      "end": 31.26,
+      "text": "B: ."
+    },
+    {
+      "start": 32.08,
+      "end": 34.46,
+      "text": "D: And Im Andrew and Im uh our marketing"
+    },
+    {
+      "start": 35.99,
+      "end": 37.17,
+      "text": "C: Um"
+    },
+    {
+      "start": 36.07,
+      "end": 36.5,
+      "text": "D: expert."
+    },
+    {
+      "start": 37.17,
+      "end": 38.71,
+      "text": "C: Im Craig and Im User Interface."
+    },
+    {
+      "start": 39.3,
+      "end": 51.76,
+      "text": "B: Great. Okay. Um so were designing a new remote control and um Oh I have to record whos here actually. So thats David, Andrew and Craig, isnt it?"
+    },
+    {
+      "start": 54.89,
+      "end": 56.58,
+      "text": "B: And you all arrived on time."
+    },
+    {
+      "start": 58.96,
+      "end": 82.03,
+      "text": "B: Um yeah so des uh design a new remote control. Um, as you can see its supposed to be original, trendy and user friendly. Um so thats kind of our our brief, as it were. Um and so there are three different stages to the design. Um Im not really sure what what you guys have already received um in your emails. What did you get?"
+    },
+    {
+      "start": 82.57,
+      "end": 85.18,
+      "text": "A: Um, I just got the project announcement about"
+    },
+    {
+      "start": 85.08,
+      "end": 85.44,
+      "text": "B: Mm-hmm"
+    },
+    {
+      "start": 85.18,
+      "end": 86.17,
+      "text": "A: what the project"
+    },
+    {
+      "start": 85.44,
+      "end": 85.44,
+      "text": "B: ."
+    },
+    {
+      "start": 86.17,
+      "end": 87.37,
+      "text": "A: is. Designing"
+    },
+    {
+      "start": 87.12,
+      "end": 87.39,
+      "text": "D: Mm-hmm"
+    },
+    {
+      "start": 87.37,
+      "end": 87.42,
+      "text": "A: a"
+    },
+    {
+      "start": 87.39,
+      "end": 87.39,
+      "text": "D: ."
+    },
+    {
+      "start": 87.42,
+      "end": 89.15,
+      "text": "A: remote control. Thats about it"
+    },
+    {
+      "start": 88.96,
+      "end": 89.51,
+      "text": "D: Mm-hmm"
+    },
+    {
+      "start": 89.15,
+      "end": 89.73,
+      "text": "A: , didnt"
+    },
+    {
+      "start": 89.51,
+      "end": 89.75,
+      "text": "D: . Yeah"
+    },
+    {
+      "start": 89.73,
+      "end": 89.84,
+      "text": "A: get"
+    },
+    {
+      "start": 89.75,
+      "end": 90.07,
+      "text": "D: , thats"
+    },
+    {
+      "start": 89.84,
+      "end": 90.1,
+      "text": "A: anything"
+    },
+    {
+      "start": 90.07,
+      "end": 90.36,
+      "text": "D: thats"
+    },
+    {
+      "start": 90.1,
+      "end": 90.77,
+      "text": "A: else"
+    },
+    {
+      "start": 90.1,
+      "end": 90.46,
+      "text": "B: Is that what"
+    },
+    {
+      "start": 90.36,
+      "end": 90.56,
+      "text": "D: it"
+    },
+    {
+      "start": 90.46,
+      "end": 90.83,
+      "text": "B: everybody"
+    },
+    {
+      "start": 90.47,
+      "end": 90.83,
+      "text": "C: Yeah"
+    },
+    {
+      "start": 90.56,
+      "end": 90.56,
+      "text": "D: ."
+    },
+    {
+      "start": 90.77,
+      "end": 90.87,
+      "text": "A: . Did"
+    },
+    {
+      "start": 90.83,
+      "end": 91.53,
+      "text": "B: got"
+    },
+    {
+      "start": 90.83,
+      "end": 90.83,
+      "text": "C: ."
+    },
+    {
+      "start": 90.87,
+      "end": 91.98,
+      "text": "A: you get the same thing"
+    },
+    {
+      "start": 91.53,
+      "end": 92.66,
+      "text": "B: ? Okay"
+    },
+    {
+      "start": 91.8,
+      "end": 91.95,
+      "text": "D: Yeah."
+    },
+    {
+      "start": 91.98,
+      "end": 91.98,
+      "text": "A: ?"
+    },
+    {
+      "start": 92.66,
+      "end": 116.72,
+      "text": "B: . Um. So were gonna have like individual work and then a meeting about it. And repeat that process three times. Um and at this point we get try out the whiteboard over there. Um. So uh you get to draw your favourite animal and sum up your favourite characteristics of it. So who would like to go"
+    },
+    {
+      "start": 116.67,
+      "end": 116.82,
+      "text": "D: I"
+    },
+    {
+      "start": 116.72,
+      "end": 117.31,
+      "text": "B: first"
+    },
+    {
+      "start": 116.82,
+      "end": 117.36,
+      "text": "D: will go"
+    },
+    {
+      "start": 117.31,
+      "end": 117.31,
+      "text": "B: ?"
+    },
+    {
+      "start": 117.36,
+      "end": 117.81,
+      "text": "D: . Thats fine."
+    },
+    {
+      "start": 117.84,
+      "end": 118.84,
+      "text": "B: Very good."
+    },
+    {
+      "start": 124.2,
+      "end": 126.69,
+      "text": "D: Alright. So"
+    },
+    {
+      "start": 131.39,
+      "end": 132.34,
+      "text": "D: This one here, right?"
+    },
+    {
+      "start": 133.26,
+      "end": 134.24,
+      "text": "B: Mm-hmm"
+    },
+    {
+      "start": 133.93,
+      "end": 135.34,
+      "text": "D: Okay"
+    },
+    {
+      "start": 134.24,
+      "end": 134.24,
+      "text": "B: ."
+    },
+    {
+      "start": 135.34,
+      "end": 138.35,
+      "text": "D: . Very nice. Alright. My favourite animal"
+    },
+    {
+      "start": 140.01,
+      "end": 141.68,
+      "text": "D: is like"
+    },
+    {
+      "start": 153.45,
+      "end": 154.24,
+      "text": "D: A beagle."
+    },
+    {
+      "start": 161.97,
+      "end": 166.46,
+      "text": "D: Um charac favourite characteristics of it? Is that right"
+    },
+    {
+      "start": 165.95,
+      "end": 166.6,
+      "text": "B: Yeah"
+    },
+    {
+      "start": 166.46,
+      "end": 166.87,
+      "text": "D: ? Uh"
+    },
+    {
+      "start": 166.6,
+      "end": 166.77,
+      "text": "B: . Yeah."
+    },
+    {
+      "start": 166.87,
+      "end": 192.41,
+      "text": "D: , right, well basically um high priority for any animal for me is that they be willing to take a lot of physical affection from their family. And, yeah that they have lots of personality and uh be fit and in robust good health. So this is blue. Blue beagle. My familys beagle."
+    },
+    {
+      "start": 193.4,
+      "end": 195.7,
+      "text": "B: Right. Lovely."
+    },
+    {
+      "start": 205.07,
+      "end": 207.26,
+      "text": "C: Well, my favourite animal would be a monkey."
+    },
+    {
+      "start": 218,
+      "end": 223.99,
+      "text": "C: Then theyre small cute and furry, and uh when planet of the apes becomes real, Im gonna be up there with them."
+    },
+    {
+      "start": 225.67,
+      "end": 226.02,
+      "text": "B: Right"
+    },
+    {
+      "start": 225.83,
+      "end": 226.15,
+      "text": "A: Cool"
+    },
+    {
+      "start": 226.02,
+      "end": 226.02,
+      "text": "B: ."
+    },
+    {
+      "start": 226.15,
+      "end": 226.15,
+      "text": "A: ."
+    },
+    {
+      "start": 230.75,
+      "end": 232.65,
+      "text": "A: Theres too much gear."
+    },
+    {
+      "start": 235.96,
+      "end": 243.37,
+      "text": "B: You can take as long over this as you like, because we havent got an awful lot to discuss. Ok oh we do we do. Dont feel like youre in a rush, anyway"
+    },
+    {
+      "start": 243.26,
+      "end": 244.25,
+      "text": "A: Okay"
+    },
+    {
+      "start": 243.37,
+      "end": 243.37,
+      "text": "B: ."
+    },
+    {
+      "start": 244.25,
+      "end": 244.25,
+      "text": "A: ."
+    },
+    {
+      "start": 246.02,
+      "end": 248.03,
+      "text": "D: I coulda told you a whole lot more about beagles"
+    },
+    {
+      "start": 247.94,
+      "end": 248.7,
+      "text": "B: Ach"
+    },
+    {
+      "start": 248.03,
+      "end": 248.88,
+      "text": "D: . Boy, let me tell"
+    },
+    {
+      "start": 248.7,
+      "end": 248.97,
+      "text": "B: why not"
+    },
+    {
+      "start": 248.88,
+      "end": 250,
+      "text": "D: you"
+    },
+    {
+      "start": 248.97,
+      "end": 250,
+      "text": "B: We might have to get you up again then."
+    }
+  ]
+}

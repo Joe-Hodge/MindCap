@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindCap</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/chat.css">
+    <link rel="stylesheet" href="css/activity.css">
+    <link rel="stylesheet" href="css/live.css">
+    <link rel="stylesheet" href="css/journal.css">
+    <link rel="stylesheet" href="css/home.css">
+    <link rel="stylesheet" href="css/prep.css">
+    <link rel="stylesheet" href="css/people.css">
+</head>
+<body>
+    <div class="app">
+
+        <!-- ═══ Onboarding Wizard ═══ -->
+        <div id="onboarding-wizard" class="onboarding-wizard" style="display: none;">
+            <div class="onboarding-content">
+
+                <!-- Step 1: Welcome -->
+                <div id="ob-step-1" class="ob-step fade-up active">
+                    <h1 class="ob-title">Private AI Meeting Notes.<br>Entirely on your machine.</h1>
+                    <p class="ob-subtitle">MindCap transcribes and summarizes your meetings locally. No cloud. No subscriptions. Absolute privacy.</p>
+                    <button class="btn btn-gold ob-next-btn" onclick="obStartHardwareScan()">Set Up My Machine</button>
+                </div>
+
+                <!-- Step 2: Hardware Scan -->
+                <div id="ob-step-2" class="ob-step fade-up" style="display: none;">
+                    <div id="ob-scanning" class="ob-scanning">
+                        <div class="ob-spinner"></div>
+                        <h2 class="ob-title-sm">Analyzing Hardware...</h2>
+                    </div>
+
+                    <div id="ob-results" style="display: none;">
+                        <h2 class="ob-title-sm">Hardware Detected</h2>
+                        <p class="ob-subtitle" id="ob-hardware-desc">We found an M-Max machine with 32GB RAM.</p>
+                        
+                        <div class="ob-cards">
+                            <!-- Local Mode Card -->
+                            <div class="ob-card ob-card-gold" onclick="obSelectMode('local')">
+                                <h3 class="ob-card-title">Local AI Mode (Recommended)</h3>
+                                <p class="ob-card-desc">Run everything on-device for maximum privacy.</p>
+                                <div class="ob-model-rec">
+                                    <span class="ob-model-label">Recommended Model:</span>
+                                    <span class="ob-model-val" id="ob-rec-llm">Qwen 3.5 2B (1.3GB)</span>
+                                </div>
+                                <div class="ob-model-rec">
+                                    <span class="ob-model-label">Transcription:</span>
+                                    <span class="ob-model-val" id="ob-rec-stt">Sherpa-ONNX (Cohere Transcribe)</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Cloud Mode Card -->
+                            <div class="ob-card" onclick="obSelectMode('cloud')">
+                                <h3 class="ob-card-title">Cloud Mode (BYOK)</h3>
+                                <p class="ob-card-desc">Transcripts are sent at your discretion to a provider you choose, for more powerful model selections. (power users)</p>
+                                <div class="ob-model-rec">
+                                    <span class="ob-model-label">Requires:</span>
+                                    <span class="ob-model-val">OpenRouter or Custom API Key</span>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="ob-skip-link" style="margin-top: 1.5rem; text-align: center;">
+                            <a href="#" onclick="event.preventDefault(); obFinish();" style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--am-muted); text-decoration: underline; cursor: pointer;">I already have models — skip setup</a>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Step 3: Downloading / Tutorial -->
+                <div id="ob-step-3" class="ob-step fade-up" style="display: none;">
+                    <div id="ob-downloading-view" style="display: none;">
+                        <h2 class="ob-title-sm">Downloading Models...</h2>
+                        <div class="ob-progress-container">
+                            <div class="usage-bar-track">
+                                <div id="ob-progress-fill" class="usage-bar-fill" style="width: 0%"></div>
+                            </div>
+                            <div id="ob-progress-text" class="ob-progress-text">0% (0.0MB / 0.0MB)</div>
+                        </div>
+                    </div>
+                    <div id="ob-cloud-view" style="display: none;">
+                        <h2 class="ob-title-sm">Cloud Mode Selected</h2>
+                        <p class="ob-subtitle">You can configure your API keys in the Settings menu later.</p>
+                    </div>
+
+                    <div class="ob-tutorial">
+                        <div class="ob-tut-step">
+                            <div class="ob-tut-num">1</div>
+                            <p>Click the <b>Live</b> tab to start dual-recording (Mic + System Audio).</p>
+                        </div>
+                        <div class="ob-tut-step">
+                            <div class="ob-tut-num">2</div>
+                            <p>MindCap transcribes in real-time. When finished, click <b>Generate Notes</b>.</p>
+                        </div>
+                    </div>
+
+                    <button class="btn ob-next-btn" onclick="obFinish()">Exit to Dashboard →</button>
+                    <p class="ob-hint" id="ob-skip-hint">Downloads will continue seamlessly in the background.</p>
+                </div>
+                
+            </div>
+        </div>
+        <!-- ═══ Sidebar Navigation ═══ -->
+        <aside class="app-sidebar" id="app-sidebar">
+            <div class="sidebar-brand">
+                <img src="img/logo-isolated.jpg" alt="MindCap" class="app-logo">
+                <div class="sidebar-brand-text">
+                    <div class="app-title">Mind<span>Cap</span></div>
+                </div>
+                <button class="sidebar-collapse-btn" id="sidebar-collapse-btn" onclick="toggleSidebar()" title="Collapse sidebar">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17-5-5 5-5"/><path d="m18 17-5-5 5-5"/></svg>
+                </button>
+            </div>
+
+            <!-- Quick Record -->
+            <button id="quick-record-toggle-btn" class="sidebar-record-btn" title="Start Recording">
+                <span class="qr-inner"></span>
+                <span class="sidebar-record-label">Quick Record</span>
+                <span class="qr-wave" aria-hidden="true">
+                    <svg class="qr-wave-svg" viewBox="0 0 240 34" preserveAspectRatio="none" focusable="false">
+                        <path class="qr-wave-line qr-wave-line-a" d="M0 17 C12 17 12 17 24 17 S36 17 48 17 S60 17 72 17 S84 17 96 17 S108 17 120 17 S132 17 144 17 S156 17 168 17 S180 17 192 17 S204 17 216 17 S228 17 240 17" />
+                        <path id="qr-wave-live" class="qr-wave-line qr-wave-line-b" d="M0 17 C12 17 12 17 24 17 S36 17 48 17 S60 17 72 17 S84 17 96 17 S108 17 120 17 S132 17 144 17 S156 17 168 17 S180 17 192 17 S204 17 216 17 S228 17 240 17" />
+                        <path id="qr-wave-peak" class="qr-wave-line qr-wave-line-c" d="M0 17 C12 17 12 17 24 17 S36 17 48 17 S60 17 72 17 S84 17 96 17 S108 17 120 17 S132 17 144 17 S156 17 168 17 S180 17 192 17 S204 17 216 17 S228 17 240 17" />
+                    </svg>
+                </span>
+            </button>
+
+            <div class="sidebar-search">
+                <svg class="icon icon-sm" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <input id="sidebar-search-input" type="text" placeholder="Search" onkeydown="if(event.key==='Enter') runHomeSearch(this.value)">
+                <span>Ctrl+K</span>
+            </div>
+
+            <!-- Primary Navigation -->
+            <nav class="sidebar-nav-primary" role="tablist">
+                <div class="sidebar-nav-section">
+                <div class="nav-group">
+                    <button class="nav-btn active" data-view="journal" role="tab" aria-selected="true" aria-controls="view-journal" title="Home">
+                        <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9Z"/><path d="M3 9V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4"/><path d="M12 3v6"/></svg>
+                        <span class="nav-label">Home</span>
+                    </button>
+                    <!-- Journal Context Submenu -->
+                    <div class="nav-submenu active" id="journal-subnav" style="display: none; flex-direction: column;">
+                    </div>
+                </div>
+                </div>
+
+                <div class="sidebar-nav-section">
+                    <div class="sidebar-section-label nav-label">Library</div>
+                <div class="nav-group">
+                    <button class="nav-btn" data-view="sessions" role="tab" aria-selected="false" aria-controls="view-sessions" title="My Notes">
+                        <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2" /></svg>
+                        <span class="nav-label">My Notes</span>
+                    </button>
+                    <!-- Sessions Context Submenu -->
+                    <div class="nav-submenu" id="sessions-subnav" style="display: none; flex-direction: column;">
+                        <nav class="sessions-sidebar-nav" id="sessions-sidebar-nav">
+                            <a class="sidebar-nav-item active" data-filter-type="all" onclick="setSidebarFilter('all')">
+                                <svg class="icon icon-sm" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2" /></svg>
+                                All sessions
+                                <span class="sidebar-count" id="sidebar-count-all"></span>
+                            </a>
+                        </nav>
+                        <div class="sidebar-section-label">By Type</div>
+                        <nav class="sessions-sidebar-nav" id="sessions-sidebar-types"></nav>
+                        <div class="sidebar-section-label">Labels</div>
+                        <nav class="sessions-sidebar-nav" id="sessions-sidebar-labels"></nav>
+                        <div class="sidebar-section-label">Participants</div>
+                        <nav class="sessions-sidebar-nav" id="sessions-sidebar-participants"></nav>
+                    </div>
+                </div>
+
+                <button class="nav-btn" data-view="people" role="tab" aria-selected="false" aria-controls="view-people" title="People">
+                        <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    <span class="nav-label">People</span>
+                </button>
+                <button class="nav-btn" data-view="chat" role="tab" aria-selected="false" aria-controls="view-chat" title="Chat">
+                        <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></svg>
+                    <span class="nav-label">Chat</span>
+                </button>
+                <div class="nav-submenu" id="chat-subnav" style="display: none; flex-direction: column;">
+                    <button class="sidebar-nav-item active" type="button" onclick="startNewChat()" title="New conversation">
+                        <svg class="icon icon-sm" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+                        <span>New chat</span>
+                    </button>
+                    <div class="sidebar-section-label">Conversations</div>
+                    <div class="chat-history-list" id="chat-history-list">
+                        <div class="chat-history-empty">
+                            <p>No conversations yet.</p>
+                        </div>
+                    </div>
+                </div>
+                <button class="nav-btn" data-view="ledger" role="tab" aria-selected="false" aria-controls="view-ledger" title="Activity">
+                        <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg>
+                    <span class="nav-label">Activity</span>
+                </button>
+                </div>
+            </nav>
+
+            <!-- Sidebar Footer -->
+            <div class="sidebar-footer">
+                <button class="nav-btn" data-view="settings" role="tab" aria-selected="false" aria-controls="view-settings" title="Settings">
+                        <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /><circle cx="12" cy="12" r="3" /></svg>
+                    <span class="nav-label">Settings</span>
+                </button>
+                <div class="sidebar-utils">
+                    <button id="theme-toggle-btn" class="sidebar-util-btn" onclick="toggleTheme()" title="Toggle Dark/Light Mode">
+                        <svg class="icon icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+                    </button>
+                    <button id="import-file-btn" class="sidebar-util-btn" onclick="importMediaFile()" title="Import Audio/Video File">
+                        <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></svg>
+                    </button>
+                </div>
+                <!-- Import progress status -->
+                <div id="sidebar-import-status" class="sidebar-import-status" style="display: none;">
+                    <div class="sidebar-import-status-header">
+                        <span class="spinner-sm"></span>
+                        <span id="sidebar-import-message">Importing...</span>
+                    </div>
+                    <div class="sidebar-import-progress-track">
+                        <div id="sidebar-import-progress-fill" class="sidebar-import-progress-fill" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <!-- Model status (compact) -->
+                <div class="sidebar-local-status" aria-label="Local status">
+                    <div>
+                        <span>Model</span>
+                        <strong id="sidebar-model-summary">Checking...</strong>
+                    </div>
+                    <div>
+                        <span>Storage</span>
+                        <strong id="sidebar-storage-summary">Local</strong>
+                    </div>
+                    <div>
+                        <span>AI</span>
+                        <strong id="sidebar-ai-summary">On-device</strong>
+                    </div>
+                </div>
+                <div id="usage-counter" class="sidebar-model-status" style="display: none;">
+                    <span id="usage-model-name" class="usage-model-name">Model</span>
+                    <span id="usage-text" class="usage-text"></span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Recording Status Island — REMOVED (replaced by compact Live header + tray icon) -->
+        <div id="recording-banner" style="display: none;"></div>
+
+        <!-- Content -->
+        <main class="app-content">
+
+            <!-- ═══ Journal / Daily Canvas View (Phase 2: 3-Column Layout) ═══ -->
+            <div id="view-journal" class="view active home-3col-layout">
+                <section class="context-column home-rail">
+                    <div class="home-rail-date" id="calendar-rolodex"></div>
+                    <div class="context-list home-rail-list"></div>
+                </section>
+
+                <section class="main-canvas home-command-sheet">
+                    <div class="canvas-header">
+                        <div>
+                            <div class="home-kicker">Home</div>
+                            <h1 class="page-title">Today</h1>
+                        </div>
+                        <div class="canvas-actions">
+                            <div class="home-status-line">
+                                <span class="home-status-dot"></span>
+                                Local memory is ready
+                            </div>
+                            <span class="journal-save-indicator">
+                                <span class="journal-save-dot" id="journal-save-dot"></span>
+                                <span id="journal-save-text">Saved</span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <section class="home-command-panel">
+                        <div class="home-command-copy">
+                            <div class="home-kicker">Private Command Center</div>
+                            <h2>What should MindCap help you remember?</h2>
+                            <p>Ask across meetings, screen context, people, and today's work&mdash;without sending audio or notes off-device.</p>
+                        </div>
+                        <div class="home-ask-row">
+                            <input id="home-ask-input" type="text" placeholder="Ask about today, decisions, blockers, or what changed..." class="home-ask-input" onkeydown="if(event.key==='Enter') homeAsk()">
+                            <button class="btn btn-gold" onclick="homeAsk()">
+                                <svg class="icon icon-sm" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4Z"/></svg>
+                                Ask
+                            </button>
+                        </div>
+                        <div id="home-prompt-chips" class="home-prompt-chips"></div>
+                    </section>
+
+                    <div id="home-brief" class="home-brief"></div>
+
+                    <section id="home-day-planner" class="home-panel home-planner-panel"></section>
+
+                    <section class="home-panel home-context-panel">
+                        <div class="home-panel-header">
+                            <div>
+                                <div class="home-kicker">Current focus signals</div>
+                            </div>
+                            <button class="btn btn-secondary btn-sm" onclick="window.__mindcap.captureLedgerNow && window.__mindcap.captureLedgerNow().then(() => window.__mindcap.refreshHomeDashboard && window.__mindcap.refreshHomeDashboard())">
+                                Capture now
+                            </button>
+                        </div>
+                        <div id="home-context-feed" class="home-context-feed"></div>
+                    </section>
+
+                    <div id="editorjs-container" class="home-editor-card" hidden></div>
+                </section>
+            </div>
+
+            <!-- ═══ Sessions List View ═══ -->
+            <div id="view-sessions" class="view sessions-content-layout">
+                <div class="sessions-main">
+                    <header class="sessions-page-header">
+                        <div>
+                            <h1>My Notes</h1>
+                            <p>Browse, search, and revisit your local meeting memory.</p>
+                        </div>
+                        <div class="sessions-page-actions">
+                            <button class="btn" onclick="importMediaFile()">
+                                <svg class="icon icon-sm" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></svg>
+                                Import file
+                            </button>
+                            <button class="btn btn-gold" onclick="showView('journal')">
+                                <svg class="icon icon-sm" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+                                New note
+                            </button>
+                        </div>
+                    </header>
+                    <div class="sessions-toolbar">
+                        <div class="search-bar" style="flex:1">
+                            <input type="text" id="search-input" class="search-input" 
+                                   placeholder="Search transcripts and notes…" 
+                                   oninput="debounceSearch(this.value)">
+                            <div id="search-results-count" class="search-results-count" style="display: none;"></div>
+                        </div>
+                        <div class="sessions-sort-strip" aria-label="Session filters">
+                            <span class="mc-chip active">All <strong id="sessions-count-all">0</strong></span>
+                            <span class="mc-chip">Meetings</span>
+                            <span class="mc-chip">Calls</span>
+                            <span class="mc-chip">Interviews</span>
+                            <span class="mc-chip">Notes</span>
+                        </div>
+                    </div>
+                    <div id="label-filter-bar" class="label-filter-bar" style="display: none;">
+                        <span class="filter-label">Filter:</span>
+                        <div id="label-filter-pills" class="label-filter-pills"></div>
+                        <button class="filter-clear-btn" id="clear-filters-btn" onclick="clearLabelFilters()" style="display: none;">Clear</button>
+                    </div>
+                    <div id="session-list" class="session-list stagger">
+                        <div class="session-card skeleton-card"><div class="skeleton-line wide"></div><div class="skeleton-line narrow"></div></div>
+                        <div class="session-card skeleton-card"><div class="skeleton-line wide"></div><div class="skeleton-line narrow"></div></div>
+                        <div class="session-card skeleton-card"><div class="skeleton-line wide"></div><div class="skeleton-line narrow"></div></div>
+                    </div>
+                    <div id="empty-state" class="empty-state" style="display: none;">
+                        <h2>No recordings yet</h2>
+                        <p>Start a recording from the system tray icon to begin.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ═══ People View ═══ -->
+            <div id="view-people" class="view people-content-layout">
+                <div class="people-main">
+                    <div class="people-header">
+                    <div class="people-title-row">
+                        <div>
+                            <h1 class="people-title">Relationship Intelligence</h1>
+                            <p class="people-subtitle">Auto-extracted people and action items from your meetings</p>
+                        </div>
+                    </div>
+                    <div id="people-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem;">
+                        <!-- JS injected -->
+                    </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ═══ Person Detail View ═══ -->
+            <div id="view-person-detail" class="view">
+                <div class="people-header">
+                    <div class="detail-header fade-up" style="margin-bottom: 2rem;">
+                        <button class="back-btn" onclick="showView('people')">
+                            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7" /><path d="M19 12H5" /></svg>
+                            Back to people
+                        </button>
+                        <h1 id="person-detail-name" class="detail-title" style="margin-top: 1rem;"></h1>
+                        <p class="people-subtitle" id="person-detail-meta"></p>
+                    </div>
+
+                    <div class="person-detail-grid">
+                        <div>
+                            <h3 style="margin-bottom: 1rem; font-family: var(--font-display, var(--font-serif));">Action Items</h3>
+                            <div id="person-action-items"></div>
+                            
+                            <h3 style="margin-top: 2rem; margin-bottom: 1rem; font-family: var(--font-display, var(--font-serif));">Shared Sessions</h3>
+                            <div id="person-sessions"></div>
+                        </div>
+                        <div>
+                            <h3 style="margin-bottom: 1rem; font-family: var(--font-display, var(--font-serif));">Personal Notes</h3>
+                            <textarea id="person-notes-input" class="ledger-search-input" style="height: 200px; resize: vertical;"></textarea>
+                            <button class="btn btn-gold" onclick="savePersonNotes()" style="margin-top: 1rem; width: 100%;">Save Notes</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ═══ Session Detail View ═══ -->
+            <div id="view-detail" class="view">
+                <div class="detail-header fade-up">
+                    <button class="back-btn" onclick="showView('sessions')">
+                        <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7" /><path d="M19 12H5" /></svg>
+                        Back to sessions
+                    </button>
+                    <h1 id="detail-title" class="detail-title"></h1>
+                    <div id="detail-meta" class="detail-meta"></div>
+                    <div id="detail-labels" class="detail-labels">
+                        <div id="detail-label-pills" class="detail-label-pills"></div>
+                        <div class="label-add-inline">
+                            <input type="text" id="add-label-input" class="label-input" placeholder="Add label…" onkeydown="if(event.key==='Enter') addLabelFromInput()">
+                            <button class="btn label-add-btn" onclick="addLabelFromInput()">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="delete-session-bar" style="display: flex; justify-content: flex-end; margin-bottom: 1rem;">
+                    <button class="btn btn-danger-subtle" onclick="confirmDeleteSession()" id="delete-session-btn" title="Delete this session">
+                        <svg class="icon icon-sm" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 11v6" /><path d="M14 11v6" /><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /><path d="M3 6h18" /><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg>
+                        Delete
+                    </button>
+                </div>
+
+                <div class="unified-document">
+                    <div id="live-debug-panel" class="live-debug-panel" style="display: none;"></div>
+
+                    <!-- Your Thoughts -->
+                    <section class="document-section user-notes-section">
+                        <div class="document-section-header">
+                            <div>
+                                <div class="section-kicker">Private margin</div>
+                                <h2 class="document-section-title">Your thoughts</h2>
+                            </div>
+                            <span id="user-note-status" class="user-note-status"></span>
+                        </div>
+                        <textarea id="user-note-input" class="user-note-input" placeholder="Add private notes, questions, or follow-ups..." oninput="autoSaveUserNote()"></textarea>
+                    </section>
+
+                    <!-- AI Notes -->
+                    <section class="document-section ai-notes-section">
+                        <div class="document-section-header">
+                            <div>
+                                <div class="section-kicker">Prepared draft</div>
+                                <h2 class="document-section-title">AI notes</h2>
+                            </div>
+                            <div class="document-actions">
+                                <button id="copy-btn" class="btn btn-sm" onclick="copyNotes()" style="display: none;">Copy</button>
+                                <button id="export-md-btn" class="btn btn-sm" onclick="exportNotes('md')" style="display: none;">Markdown</button>
+                                <button id="export-txt-btn" class="btn btn-sm" onclick="exportNotes('txt')" style="display: none;">Text</button>
+                                <button id="generate-notes-btn" class="btn btn-gold btn-sm" onclick="generateNotes()" style="display: none;">Generate Notes</button>
+                                <button id="regenerate-notes-btn" class="btn btn-sm" onclick="generateNotes()" style="display: none;">Regenerate</button>
+                            </div>
+                        </div>
+                        <div id="empty-notes-state" class="empty-notes-state" style="display: none;"></div>
+                        <div id="notes-content" class="notes-paper"></div>
+                        <div class="refine-section">
+                            <input id="refine-input" class="refine-input" type="text" placeholder="Ask MindCap to adjust the notes..." disabled>
+                            <button id="refine-btn" class="btn" onclick="refineNotes()" disabled>Refine</button>
+                        </div>
+                    </section>
+
+                    <!-- Transcript -->
+                    <section class="document-section transcript-section">
+                        <div class="document-section-header">
+                            <div>
+                                <div class="section-kicker">Source material</div>
+                                <h2 class="document-section-title">Transcript</h2>
+                            </div>
+                            <div class="document-actions">
+                                <button id="copy-transcript-btn" class="btn btn-sm" onclick="copyTranscript()" style="display: none;">Copy</button>
+                                <button id="retro-transcribe-btn" class="btn btn-gold btn-sm" onclick="retroTranscribe()" style="display: none;">Transcribe</button>
+                            </div>
+                        </div>
+                        <div id="speaker-confirmation-bar" class="speaker-confirmation-bar" style="display: none;">
+                            <div class="sc-header">
+                                <svg class="icon icon-sm" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                                <strong id="sc-title">Speaker names suggested by AI</strong>
+                            </div>
+                            <div id="sc-list" class="sc-list"></div>
+                            <button class="btn btn-gold btn-sm" onclick="confirmSpeakers()">Confirm speakers</button>
+                        </div>
+                        <div id="transcription-progress" class="transcription-progress" style="display: none;">
+                            <div class="transcription-progress-row">
+                                <span id="transcription-status">Preparing transcript...</span>
+                                <span id="transcription-percent"></span>
+                            </div>
+                            <div class="transcription-bar"><div id="transcription-bar-fill" class="transcription-bar-fill"></div></div>
+                        </div>
+                        <div class="volume-strip" aria-hidden="true">
+                            <span id="volume-mic" class="volume-meter"></span>
+                            <span id="volume-sys" class="volume-meter"></span>
+                        </div>
+                        <div class="transcript-live-stage">
+                            <div id="transcript-content" class="transcript-paper"></div>
+                            <div id="live-catch-me-up-panel" class="live-catch-me-up-panel fade-up" style="display: none;" role="dialog" aria-modal="false" aria-labelledby="live-catch-me-up-title">
+                                <div class="live-catch-me-up-header">
+                                    <span id="live-catch-me-up-title" class="live-catch-me-up-title">
+                                        <svg class="icon icon-sm" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                                        Catch-up
+                                    </span>
+                                    <button class="btn btn-icon subtle-close-btn" type="button" onclick="closeCatchUpPopup()" title="Close catch-up">
+                                        <svg class="icon icon-sm" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                                    </button>
+                                </div>
+                                <div id="live-catch-me-up-content" class="live-catch-me-up-content">Loading summary...</div>
+                            </div>
+                        </div>
+                        <div class="live-control-bar live-transcript-action-rail" id="live-control-bar" style="display: none;">
+                            <div class="live-rec-info" id="live-rec-info">
+                                <div class="live-action-buttons">
+                                    <button id="live-catch-me-up-btn" class="btn btn-sm btn-gold live-catch-me-up-btn pro-feature" onclick="catchMeUp()" style="display: none;">
+                                        <svg class="icon icon-sm" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v6h6"/><path d="M21 12A9 9 0 0 0 6 5.3L3 8"/><path d="M21 22v-6h-6"/><path d="M3 12a9 9 0 0 0 15 6.7l3-2.7"/></svg>
+                                        Catch Me Up
+                                    </button>
+                                    <button id="live-copy-btn" class="btn btn-sm" onclick="copyLiveTranscript()" style="display: none;">Copy Live</button>
+                                    <label class="debug-toggle-label" title="Capture visible screen text for this recording's AI notes">
+                                        <input type="checkbox" id="live-meeting-context-toggle" onclick="toggleMeetingContextCapture()" disabled>
+                                        <span id="live-meeting-context-label">Screen context off</span>
+                                    </label>
+                                    <label class="debug-toggle-label" title="Show timing debug info">
+                                        <input type="checkbox" id="live-debug-toggle" onclick="toggleDebugMode()">
+                                        Debug
+                                    </label>
+                                </div>
+                                <span id="live-preview-status" class="live-preview-status"></span>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+            <!-- ═══ Pre-Meeting Prep View ═══ -->
+            <div id="view-prep" class="view prep-layout">
+                <div class="prep-hero stagger">
+                    <h1 class="prep-title">Prepare for your next presentation</h1>
+                    <p class="prep-subtitle">Dictate your thoughts, and the AI will structure them into a presentation with speaker notes.</p>
+                    
+                    <button class="btn btn-gold btn-lg prep-record-btn" id="prep-record-btn" onclick="startPrepRecording()">
+                        <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>
+                        Start Dictation
+                    </button>
+                    
+                    <div id="prep-recording-ui" class="prep-recording-ui" style="display: none;">
+                        <div class="prep-waveform">
+                            <div class="prep-bounce"></div><div class="prep-bounce"></div><div class="prep-bounce"></div>
+                        </div>
+                        <div class="prep-timer" id="prep-timer">00:00</div>
+                        <button class="btn btn-danger-subtle btn-lg" id="prep-stop-btn" onclick="stopPrepRecording()">
+                            <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2" ry="2"/></svg>
+                            Stop Recording
+                        </button>
+                    </div>
+
+                    <div id="prep-action-ui" class="prep-action-ui fade-up" style="display: none;">
+                        <button class="btn btn-gold btn-lg prep-generate-btn" id="prep-generate-btn" onclick="generatePrepSlides()">
+                            Generate Slides
+                        </button>
+                    </div>
+                    
+                    <div id="prep-generating-ui" class="prep-generating fade-up" style="display: none;">
+                        <div class="ob-spinner"></div>
+                        <p>Structuring your thoughts into slides...</p>
+                    </div>
+                </div>
+
+                <div id="prep-preview-area" class="prep-preview-area fade-up" style="display: none;">
+                    <div class="prep-preview-header">
+                        <h2>Slide Deck Preview</h2>
+                        <div class="prep-actions">
+                            <button class="btn" onclick="exportSlidesHTML()" id="prep-export-btn">Export HTML</button>
+                            <button class="btn btn-header-import" onclick="generatePrepSlides()" id="prep-regenerate-btn" title="Regenerate Slides">
+                                <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                            </button>
+                            <button class="btn btn-gold" onclick="launchPresenter()" id="prep-present-btn">
+                                <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                                Present Full-Screen
+                            </button>
+                        </div>
+                    </div>
+                    <div class="prep-carousel-container">
+                        <button class="prep-carousel-btn prev" onclick="scrollPrepCarousel(-1)" aria-label="Previous Slide">&lsaquo;</button>
+                        <div class="prep-carousel" id="prep-carousel"></div>
+                        <button class="prep-carousel-btn next" onclick="scrollPrepCarousel(1)" aria-label="Next Slide">&rsaquo;</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ═══ Settings View ═══ -->
+            <div id="view-settings" class="view settings-layout">
+                <aside class="settings-sidebar fade-up">
+                    <div class="settings-sidebar-header">
+                        <div class="section-label">Configuration</div>
+                        <button class="btn btn-gold save-settings-btn" onclick="saveSettings()">Save Settings</button>
+                    </div>
+                    <nav class="settings-nav" id="settings-nav">
+                        <a href="#set-sec-ai" class="settings-nav-item active">AI & Models</a>
+                        <a href="#set-sec-lenses" class="settings-nav-item">Lenses</a>
+                        <a href="#set-sec-capture" class="settings-nav-item">Capture</a>
+                        <a href="#set-sec-templates" class="settings-nav-item">Templates</a>
+                        <a href="#set-sec-integrations" class="settings-nav-item">Integrations</a>
+                        <a href="#settings-ledger" class="settings-nav-item"><i class="lucide-database"></i> Screen Context</a>
+                    </nav>
+                </aside>
+                
+                <div class="settings-content fade-up" id="settings-content">
+                    <section id="set-sec-ai" class="settings-section">
+                        <div class="settings-section-header">
+                            <h2 class="settings-section-title">AI & Models</h2>
+                        </div>
+                        <div class="settings-grid">
+                            <div class="settings-group">
+                                <div class="settings-group-title">AI Mode</div>
+                                <div class="field">
+                                    <label>How do you want to access AI features?</label>
+                                    <select id="set-llm-mode" onchange="toggleLlmMode()">
+                                        <option value="managed">Local model on this PC</option>
+                                        <option value="custom">Custom API Key (Bring Your Own)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div id="managed-section" class="settings-group">
+                                <div class="settings-group-title">On-device AI</div>
+                                <div class="settings-group-subtitle">Notes and chat use the local model selected below. Meeting audio and text stay on this PC.</div>
+                            </div>
+
+                            <div id="custom-section" class="settings-group" style="display: none;">
+                                <div class="settings-group-title">Custom AI Provider</div>
+                                <div class="settings-group-subtitle">Configure your own OpenAI-compatible endpoint (e.g. OpenRouter, LM Studio).</div>
+                                <div class="field">
+                                    <label>OpenRouter API Key</label>
+                                    <input type="password" id="set-api-key" placeholder="sk-or-v1-...">
+                                    <div class="field-hint">Add your own key for unlimited usage on any model.</div>
+                                </div>
+                                <div class="field">
+                                    <label>Model Override</label>
+                                    <input type="text" id="set-model" placeholder="google/gemini-2.5-flash">
+                                    <div class="field-hint">Only used when you have your own API key.</div>
+                                </div>
+                                <div class="field">
+                                    <label>Base URL</label>
+                                    <input type="text" id="set-base-url" placeholder="https://openrouter.ai/api/v1">
+                                </div>
+                            </div>
+
+                            <div class="settings-group">
+                                <div class="settings-group-title">Local AI Models</div>
+                                <div class="settings-group-subtitle">Select which models to use for processing. If not downloaded, MindCap will download them automatically.</div>
+
+                                <div class="field">
+                                    <label>AI Model</label>
+                                    <select id="set-llm-local-model" onchange="handleModelSwap('llm', this.value)">
+                                        <option value="">Loading local models...</option>
+                                    </select>
+                                    <div class="field-hint" style="margin-top: 6px;">Models are loaded from <code>%APPDATA%\MindCap\models</code>. Drop <code>.gguf</code> files there and restart MindCap to see them here.</div>
+                                </div>
+                                <div id="model-download-bar" class="usage-bar-track" style="display:none; margin-top: 10px;">
+                                    <div id="model-download-fill" class="usage-bar-fill byok" style="width: 0%"></div>
+                                </div>
+                                <div id="model-download-text" class="field-hint" style="display:none; margin-top: 5px; color: var(--am-gold-warm);">Downloading... 0%</div>
+                                <div class="field" style="margin-top: 1.5rem;">
+                                    <label>Transcription Language</label>
+                                    <select id="set-language">
+                                        <option value="auto">Auto-detect</option>
+                                        <option value="en">English</option>
+                                        <option value="es">Spanish</option>
+                                        <option value="fr">French</option>
+                                        <option value="de">German</option>
+                                        <option value="it">Italian</option>
+                                    </select>
+                                    <div class="field-hint">Leave on Auto-detect for mixed-language meetings.</div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="set-sec-lenses" class="settings-section pro-feature">
+                        <div class="settings-section-header">
+                            <h2 class="settings-section-title">Lenses</h2>
+                        </div>
+                        <div class="settings-grid">
+                            <div class="settings-group">
+                                <div class="settings-group-title">Active Lens</div>
+                                <div class="settings-group-subtitle">Specialise your AI with domain-specific LoRA adapters. Notes, chat, and refinements will use the active lens.</div>
+                                <div id="lenses-panel"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="set-sec-capture" class="settings-section">
+                        <div class="settings-section-header">
+                            <h2 class="settings-section-title">Capture & Engine</h2>
+                        </div>
+                        <div class="settings-grid">
+                            <div class="settings-group">
+                                <div class="settings-group-title">Recording</div>
+                                <div class="field">
+                                    <label>Screen Capture FPS</label>
+                                    <input type="number" id="set-fps" value="30" min="10" max="60">
+                                </div>
+                            </div>
+                            
+                            <!-- Dev Tuning Removed (Was Whisper Config) -->
+                        </div>
+                    </section>
+
+                    <section id="set-sec-templates" class="settings-section">
+                        <div class="settings-section-header">
+                            <h2 class="settings-section-title">Note Templates</h2>
+                        </div>
+                        <div class="settings-grid">
+                            <div class="settings-group">
+                                <div class="settings-group-subtitle" style="margin-top: -5px; margin-bottom: 1.5rem;">Customise what the AI generates for each meeting type.</div>
+                                <div class="field">
+                                    <label>General Meeting</label>
+                                    <textarea id="set-template-general" class="template-textarea" rows="4"></textarea>
+                                </div>
+                                <div class="field">
+                                    <label>Client Call</label>
+                                    <textarea id="set-template-client" class="template-textarea" rows="4"></textarea>
+                                </div>
+                                <div class="field">
+                                    <label>Standup</label>
+                                    <textarea id="set-template-standup" class="template-textarea" rows="4"></textarea>
+                                </div>
+                                <div class="field">
+                                    <label>Interview</label>
+                                    <textarea id="set-template-interview" class="template-textarea" rows="4"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="set-sec-integrations" class="settings-section">
+                        <div class="settings-section-header">
+                            <h2 class="settings-section-title">Integrations</h2>
+                        </div>
+                        <div class="settings-grid">
+                            <div class="settings-group">
+                                <div class="settings-group-title">Ko-Lab Integration</div>
+                                <div class="field">
+                                    <label class="toggle-label">
+                                        <input type="checkbox" id="set-kolab-enabled">
+                                        <span>Push sessions to Ko-Lab workspace</span>
+                                    </label>
+                                </div>
+                                <div class="field">
+                                    <label>Webhook URL</label>
+                                    <input type="text" id="set-kolab-url" placeholder="https://your-kolab.example.com/api/mindcap/push">
+                                </div>
+                                <div class="field">
+                                    <label>API Key</label>
+                                    <input type="password" id="set-kolab-key" placeholder="kolab-api-key-...">
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="settings-ledger" class="settings-section pro-feature">
+                        <h3><i class="lucide-database"></i> Screen Context (The Ledger)</h3>
+                        <div class="settings-group">
+                            <label class="setting-item">
+                                <div class="setting-text">
+                                    <span class="setting-name">Enable Screen Context</span>
+                                    <span class="setting-desc">Permit MindCap to securely read background window text to build comprehensive work history for the AI.</span>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" id="set-ledger-enabled" onchange="handleLedgerToggle()">
+                                    <span class="slider"></span>
+                                </label>
+                            </label>
+                            
+                            <div class="setting-item" style="flex-direction: column; align-items: flex-start;">
+                                <div class="setting-text">
+                                    <span class="setting-name">Retention Window (Hours)</span>
+                                    <span class="setting-desc">How long to maintain screen context on disk (e.g., 24, 168 (1 week), 720 (1 month)).</span>
+                                </div>
+                                <input type="number" id="set-ledger-retention" value="168" min="24" max="720">
+                            </div>
+
+                            <div class="setting-item danger-setting">
+                                <div class="setting-text">
+                                    <span class="setting-name">Danger Zone</span>
+                                    <span class="setting-desc">Purge all recorded background screen text from your local machine. This is irreversible.</span>
+                                </div>
+                                <button onclick="window.__mindcap.clearLedgerData()" class="btn btn-secondary">
+                                    Clear All Context
+                                </button>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+            <!-- ═══ Chat View ═══ -->
+            <div id="view-chat" class="view chat-content-layout">
+                <div class="chat-main">
+                    <div id="chat-container" class="chat-container">
+
+                        <!-- Empty state: Branded hero -->
+                        <div id="chat-empty-state" class="chat-empty-state">
+                            <div class="chat-hero-status">
+                                <span class="chat-status-dot"></span>
+                                Gemma on-device
+                            </div>
+                            <h2 class="chat-hero-title">Ask your local memory.</h2>
+                            <p class="chat-hero-subtitle">Meetings, screen context, people, and notes stay on this machine.</p>
+
+                            <!-- Omni-input card -->
+                            <div class="chat-omni-card">
+                                <div class="chat-omni-top">
+                                    <span class="chat-omni-scope-label">Scope</span>
+                                    <select id="chat-scope-select" class="chat-omni-scope-select">
+                                        <option value="">All local memory</option>
+                                    </select>
+                                </div>
+                                <div class="chat-omni-input-row">
+                                    <input type="text" id="chat-input" class="chat-omni-input"
+                                           placeholder="What changed today?"
+                                           onkeydown="if(event.key==='Enter' && !event.shiftKey) { event.preventDefault(); sendChatMessage(); }">
+                                    <button class="chat-omni-send" id="chat-send-btn" onclick="sendChatMessage()" title="Send">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Recipe suggestions with Lucide icons -->
+                            <div class="chat-recipes">
+                                <span class="chat-recipes-label">Recipes</span>
+                                <div class="chat-recipe-pills">
+                                    <button class="chat-recipe" onclick="askSuggestion(this)"><svg class="recipe-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--am-gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg> Show action items</button>
+                                    <button class="chat-recipe" onclick="askSuggestion(this)"><svg class="recipe-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--am-success)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg> List recent decisions</button>
+                                    <button class="chat-recipe" onclick="askSuggestion(this)"><svg class="recipe-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--am-blue)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg> Catch me up</button>
+                                    <button class="chat-recipe" onclick="askSuggestion(this)"><svg class="recipe-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--am-gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg> Write weekly recap</button>
+                                    <button class="chat-recipe" onclick="askSuggestion(this)"><svg class="recipe-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--am-info)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="14" x="3" y="4" rx="2"/><path d="M8 21h8"/><path d="M12 18v3"/></svg> Use screen context from today</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Message list -->
+                        <div id="chat-messages" class="chat-messages"></div>
+
+                        <!-- Bottom-docked input bar -->
+                        <div id="chat-input-bar" class="chat-input-bar">
+                            <select id="chat-scope-select-docked" class="chat-scope-docked">
+                                <option value="">All local memory</option>
+                            </select>
+                            <input type="text" id="chat-input-docked" class="chat-input-docked"
+                                   placeholder="Ask a follow-up…"
+                                   onkeydown="if(event.key==='Enter' && !event.shiftKey) { event.preventDefault(); sendChatMessage(); }">
+                            <button class="chat-omni-send" id="chat-send-btn-docked" onclick="sendChatMessage()" title="Send">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ═══ Activity Hub View ═══ -->
+            <div id="view-ledger" class="view activity-view">
+                <div class="activity-shell">
+                    <section class="activity-topbar">
+                        <div>
+                            <div class="activity-kicker">Local context engine</div>
+                            <h1 class="activity-title">Activity</h1>
+                            <p class="activity-subtitle">Search and capture the window text MindCap can use for local recall.</p>
+                        </div>
+                        <div class="activity-controls">
+                            <label class="activity-toggle">
+                                <input id="ledger-enable-toggle" type="checkbox" onchange="window.__mindcap.toggleLedgerFromActivity()">
+                                <span class="activity-toggle-track"></span>
+                            </label>
+                            <div id="ledger-status-pill" class="activity-status-pill">
+                                <span class="activity-status-dot"></span>
+                                Screen Context Off
+                            </div>
+                            <input type="date" id="ledger-date-picker" class="activity-date-picker" onchange="window.__mindcap.loadLedgerTimeline()">
+                            <button id="ledger-capture-btn" class="btn btn-secondary" onclick="window.__mindcap.captureLedgerNow()">
+                                <svg class="icon icon-sm" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5-5 5 5"/><path d="M12 15V5"/></svg>
+                                <span>Capture now</span>
+                            </button>
+                        </div>
+                    </section>
+
+                    <section class="activity-command-row">
+                        <div class="ledger-search-bar">
+                            <svg class="icon search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                            <input type="text" id="ledger-search-input" class="ledger-search-input" placeholder="Search meetings, people, apps, screen context..." 
+                                   onkeydown="if(event.key==='Enter') window.__mindcap.runLedgerSearch()">
+                            <button class="btn btn-gold ledger-search-btn" onclick="window.__mindcap.runLedgerSearch()">Search</button>
+                        </div>
+                        <div class="activity-gemma-card">
+                            <div>
+                                <span class="activity-card-label">Gemma context</span>
+                                <strong>Ask with today's captures</strong>
+                            </div>
+                            <button class="btn btn-secondary" onclick="window.__mindcap.askActivityPrompt('Summarize what I worked on today')">Ask</button>
+                        </div>
+                    </section>
+
+                    <div id="activity-stats-container" class="activity-stats" style="display:none;"></div>
+
+                    <section class="activity-prompt-panel">
+                        <span class="activity-card-label">Useful prompts</span>
+                        <div id="ledger-prompt-chips" class="activity-prompt-chips"></div>
+                    </section>
+                    
+                    <section id="ledger-timeline-container" class="activity-timeline">
+                        <div class="activity-empty-panel">
+                            <h3>Select a date</h3>
+                            <p>MindCap will show local screen context and meeting memory for that day.</p>
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="toast"></div>
+
+    <div id="confirm-modal" class="confirm-modal" style="display:none">
+        <div class="confirm-modal-body">
+            <h3>Delete this session?</h3>
+            <p>This will permanently remove the recording, transcript, and notes.</p>
+            <div class="confirm-modal-actions">
+                <button class="btn" onclick="window.__mindcap.closeConfirm()">Cancel</button>
+                <button class="btn btn-danger" onclick="window.__mindcap.executeDeleteSession()">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Speaker Floating Dropdown -->
+    <div id="speaker-dropdown" class="speaker-dropdown" style="display: none;">
+        <div class="sd-header">Assign Name</div>
+        <input type="hidden" id="sd-speaker-id" />
+        <input type="text" id="sd-name-input" class="sc-input" placeholder="e.g. Sarah" onkeydown="if(event.key==='Enter') window.__mindcap.saveSpeakerDropdown()" />
+        <div id="sd-suggestions" class="sd-suggestions" style="display:none"></div>
+        <div class="sd-actions">
+            <button class="btn btn-sm btn-gold" onclick="window.__mindcap.saveSpeakerDropdown()">Save</button>
+            <button class="btn btn-sm" onclick="window.__mindcap.closeSpeakerDropdown()">Cancel</button>
+        </div>
+    </div>
+
+    <!-- Editor.js vendor (offline-safe, no CDN) -->
+    <script src="js/vendor/editorjs.umd.js"></script>
+    <script src="js/vendor/header.umd.js"></script>
+    <script src="js/vendor/nested-list.mjs"></script>
+    <script src="js/vendor/checklist.umd.js"></script>
+    <script src="js/vendor/delimiter.umd.js"></script>
+    <script src="js/vendor/quote.umd.js"></script>
+
+    <script type="module" src="js/main.js"></script>
+    <script type="module" src="js/onboarding.js"></script>
+</body>
+</html>

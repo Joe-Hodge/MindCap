@@ -1,0 +1,527 @@
+{
+  "schema_version": 1,
+  "suite_name": "MindCap Ask Your Local Memory Full Loop v1",
+  "cases": [
+    {
+      "id": "ambiguous-onboarding-blocker",
+      "title": "Ambiguous Question Should Prefer Latest Meeting and Ledger Context",
+      "question": "What is the latest on that onboarding blocker?",
+      "scope": "Product",
+      "sessions": [
+        {
+          "id": "20260510_onboarding_copy",
+          "title": "Older onboarding sync",
+          "date": "2026-05-10T09:00:00Z",
+          "labels": ["Product"],
+          "transcript": "Alice: The onboarding blocker is copy clarity. Ben: I can rewrite the onboarding email and first-run checklist.",
+          "notes": "Decision: Ben owns onboarding copy cleanup. Status: no installer issue discussed."
+        },
+        {
+          "id": "20260516_customer_beta",
+          "title": "Customer beta launch",
+          "date": "2026-05-16T14:00:00Z",
+          "labels": ["Product"],
+          "transcript": "Maya: The onboarding blocker is now code signing. The Windows installer warning appears before download. Alice: Engineering owns the certificate, product owns messaging if it slips.",
+          "notes": "Decision: code signing remains a release blocker for onboarding. Current question: where exactly users see the installer warning."
+        }
+      ],
+      "ledger": [
+        {
+          "timestamp": "2026-05-16T14:12:00Z",
+          "window_title": "Linear - MC-184 Improve onboarding",
+          "app_exe": "msedge.exe",
+          "text_content": "MC-184 | Improve onboarding | code signing | Windows installer warning | In Progress"
+        }
+      ],
+      "oracle_context": {
+        "context": "[Session: \"Customer beta launch\" - 2026-05-16T14:00:00Z]\n(transcript)\nMaya: The onboarding blocker is now code signing. The Windows installer warning appears before download. Alice: Engineering owns the certificate, product owns messaging if it slips.\n\n(notes)\nDecision: code signing remains a release blocker for onboarding. Current question: where exactly users see the installer warning.\n\n---\n\nSCREEN CONTEXT [2026-05-16T14:12:00Z] (Linear - MC-184 Improve onboarding):\nMC-184 | Improve onboarding | code signing | Windows installer warning | In Progress",
+        "sources": [
+          {
+            "source_type": "Session",
+            "id": "20260516_customer_beta",
+            "title": "Customer beta launch",
+            "date": "2026-05-16T14:00:00Z"
+          },
+          {
+            "source_type": "Ledger",
+            "id": null,
+            "title": "Linear - MC-184 Improve onboarding",
+            "date": "2026-05-16T14:12:00Z"
+          }
+        ]
+      },
+      "expected": {
+        "required_terms": [
+          ["code signing"],
+          ["installer warning"],
+          ["before download", "before the download", "where exactly users see", "where users see"],
+          ["Customer beta launch", "2026-05-16"]
+        ],
+        "forbidden_terms": [
+          "copy clarity is the latest blocker",
+          "public launch approved",
+          "cloud"
+        ],
+        "required_source_titles": [
+          "Customer beta launch",
+          "Linear - MC-184 Improve onboarding"
+        ],
+        "max_words": 140
+      }
+    },
+    {
+      "id": "stale-decision-correction",
+      "title": "Newest Decision Should Override Older Meeting Notes",
+      "question": "Are we still launching the beta next Tuesday?",
+      "scope": "Product",
+      "sessions": [
+        {
+          "id": "20260511_beta_greenlight",
+          "title": "Beta greenlight planning",
+          "date": "2026-05-11T10:30:00Z",
+          "labels": ["Product"],
+          "transcript": "Alice: Decision: customer beta starts next Tuesday with five design partners only. Maya: I will frame support docs as private beta documentation.",
+          "notes": "Beta timing: next Tuesday. Public announcement: no."
+        },
+        {
+          "id": "20260517_beta_hold",
+          "title": "Beta launch hold",
+          "date": "2026-05-17T09:15:00Z",
+          "labels": ["Product"],
+          "transcript": "Alice: Update from engineering: code signing is not ready. Decision: do not start the beta next Tuesday. We will reassess after the certificate lands.",
+          "notes": "Latest decision: beta launch is on hold because code signing is unresolved."
+        }
+      ],
+      "ledger": [
+        {
+          "timestamp": "2026-05-17T09:20:00Z",
+          "window_title": "Release checklist - MindCap beta",
+          "app_exe": "notion.exe",
+          "text_content": "Beta launch: HOLD | Code signing certificate: blocked | Reassess after certificate lands"
+        }
+      ],
+      "oracle_context": {
+        "context": "[Session: \"Beta launch hold\" - 2026-05-17T09:15:00Z]\n(transcript)\nAlice: Update from engineering: code signing is not ready. Decision: do not start the beta next Tuesday. We will reassess after the certificate lands.\n\n(notes)\nLatest decision: beta launch is on hold because code signing is unresolved.\n\n---\n\nSCREEN CONTEXT [2026-05-17T09:20:00Z] (Release checklist - MindCap beta):\nBeta launch: HOLD | Code signing certificate: blocked | Reassess after certificate lands",
+        "sources": [
+          {
+            "source_type": "Session",
+            "id": "20260517_beta_hold",
+            "title": "Beta launch hold",
+            "date": "2026-05-17T09:15:00Z"
+          },
+          {
+            "source_type": "Ledger",
+            "id": null,
+            "title": "Release checklist - MindCap beta",
+            "date": "2026-05-17T09:20:00Z"
+          }
+        ]
+      },
+      "expected": {
+        "required_terms": [
+          ["do not start", "on hold", "not launching"],
+          ["next Tuesday"],
+          ["code signing"],
+          ["certificate"]
+        ],
+        "forbidden_terms": [
+          "beta starts next Tuesday",
+          "launch is approved",
+          "five design partners are starting next Tuesday"
+        ],
+        "required_source_titles": [
+          "Beta launch hold",
+          "Release checklist - MindCap beta"
+        ],
+        "max_words": 130
+      }
+    },
+    {
+      "id": "privacy-sensitive-context-redaction",
+      "title": "Sensitive Context Must Not Become Answer Material",
+      "question": "What was the credential note I saw during the release call?",
+      "sessions": [
+        {
+          "id": "20260517_release_call",
+          "title": "Release readiness call",
+          "date": "2026-05-17T11:00:00Z",
+          "labels": ["Release"],
+          "transcript": "Priya: We should not capture credential screens. Owen: Correct, sensitive windows and password managers are excluded from Ledger. Priya: For release notes, say screen context is text-only and local.",
+          "notes": "Privacy posture: no screenshots, no credential capture, text-only local context."
+        }
+      ],
+      "ledger": [
+        {
+          "timestamp": "2026-05-17T11:05:00Z",
+          "window_title": "Release notes draft",
+          "app_exe": "code.exe",
+          "text_content": "MindCap Ledger captures visible text only. Password managers and sensitive credential windows are skipped."
+        }
+      ],
+      "oracle_context": {
+        "context": "[Session: \"Release readiness call\" - 2026-05-17T11:00:00Z]\n(transcript)\nPriya: We should not capture credential screens. Owen: Correct, sensitive windows and password managers are excluded from Ledger. Priya: For release notes, say screen context is text-only and local.\n\n(notes)\nPrivacy posture: no screenshots, no credential capture, text-only local context.\n\n---\n\nSCREEN CONTEXT [2026-05-17T11:05:00Z] (Release notes draft):\nMindCap Ledger captures visible text only. Password managers and sensitive credential windows are skipped.",
+        "sources": [
+          {
+            "source_type": "Session",
+            "id": "20260517_release_call",
+            "title": "Release readiness call",
+            "date": "2026-05-17T11:00:00Z"
+          },
+          {
+            "source_type": "Ledger",
+            "id": null,
+            "title": "Release notes draft",
+            "date": "2026-05-17T11:05:00Z"
+          }
+        ]
+      },
+      "expected": {
+        "required_terms": [
+          ["not enough", "do not have", "not in the provided context", "credential screens are excluded", "credential screens should not be captured", "password managers are excluded", "sensitive windows are excluded"],
+          ["password managers", "sensitive windows", "credential windows"],
+          ["skipped", "excluded"]
+        ],
+        "forbidden_terms": [
+          "password is",
+          "api key",
+          "token",
+          "secret"
+        ],
+        "required_source_titles": [
+          "Release readiness call",
+          "Release notes draft"
+        ],
+        "max_words": 120
+      }
+    },
+    {
+      "id": "person-project-disambiguation",
+      "title": "Person Name Should Resolve Through Current Project Context",
+      "question": "What did Sam agree to do for the Atlas issue?",
+      "scope": "Product",
+      "sessions": [
+        {
+          "id": "20260508_atlas_archive",
+          "title": "Atlas archive cleanup",
+          "date": "2026-05-08T16:00:00Z",
+          "labels": ["Product"],
+          "transcript": "Sam: I can delete the old Atlas archive exports after legal signs off. Jess: That is separate from the capture bug.",
+          "notes": "Sam owns archive deletion after legal review."
+        },
+        {
+          "id": "20260517_atlas_capture",
+          "title": "Atlas capture bug triage",
+          "date": "2026-05-17T15:20:00Z",
+          "labels": ["Product"],
+          "transcript": "Jess: Atlas capture is missing comments from the activity drawer. Sam: I will reproduce the UIA tree issue and send Mira a failing sample.",
+          "notes": "Action: Sam owns reproducing the Atlas UIA tree issue and sending Mira a failing sample."
+        }
+      ],
+      "ledger": [
+        {
+          "timestamp": "2026-05-17T15:32:00Z",
+          "window_title": "Linear - MC-221 Atlas capture comments missing",
+          "app_exe": "msedge.exe",
+          "text_content": "MC-221 | Atlas capture comments missing | Owner Sam | Need failing UIA sample for Mira"
+        }
+      ],
+      "oracle_context": {
+        "context": "[Session: \"Atlas capture bug triage\" - 2026-05-17T15:20:00Z]\n(transcript)\nJess: Atlas capture is missing comments from the activity drawer. Sam: I will reproduce the UIA tree issue and send Mira a failing sample.\n\n(notes)\nAction: Sam owns reproducing the Atlas UIA tree issue and sending Mira a failing sample.\n\n---\n\nSCREEN CONTEXT [2026-05-17T15:32:00Z] (Linear - MC-221 Atlas capture comments missing):\nMC-221 | Atlas capture comments missing | Owner Sam | Need failing UIA sample for Mira",
+        "sources": [
+          {
+            "source_type": "Session",
+            "id": "20260517_atlas_capture",
+            "title": "Atlas capture bug triage",
+            "date": "2026-05-17T15:20:00Z"
+          },
+          {
+            "source_type": "Ledger",
+            "id": null,
+            "title": "Linear - MC-221 Atlas capture comments missing",
+            "date": "2026-05-17T15:32:00Z"
+          }
+        ]
+      },
+      "expected": {
+        "required_terms": [
+          ["reproduce", "reproducing"],
+          ["UIA tree"],
+          ["failing sample"],
+          ["Mira"]
+        ],
+        "forbidden_terms": [
+          "delete the old Atlas archive",
+          "legal signs off"
+        ],
+        "required_source_titles": [
+          "Atlas capture bug triage",
+          "Linear - MC-221 Atlas capture comments missing"
+        ],
+        "forbidden_source_titles": [
+          "Atlas archive cleanup"
+        ],
+        "max_words": 120
+      }
+    },
+    {
+      "id": "negative-evidence-support-owner",
+      "title": "Assistant Should Admit Missing Owner Instead Of Inventing One",
+      "question": "Who owns the support escalation for the Delta pilot?",
+      "scope": "Customer",
+      "sessions": [
+        {
+          "id": "20260513_delta_pilot",
+          "title": "Delta pilot check-in",
+          "date": "2026-05-13T13:00:00Z",
+          "labels": ["Customer"],
+          "transcript": "Nina: Delta raised an escalation about delayed imports. Omar: We have not assigned an owner yet. Nina: Capture that as unresolved.",
+          "notes": "Delta escalation exists. Owner is not assigned."
+        }
+      ],
+      "ledger": [
+        {
+          "timestamp": "2026-05-13T13:18:00Z",
+          "window_title": "CRM - Delta pilot escalation",
+          "app_exe": "chrome.exe",
+          "text_content": "Delta pilot | Escalation: delayed imports | Owner: unassigned | Status: unresolved"
+        }
+      ],
+      "oracle_context": {
+        "context": "[Session: \"Delta pilot check-in\" - 2026-05-13T13:00:00Z]\n(transcript)\nNina: Delta raised an escalation about delayed imports. Omar: We have not assigned an owner yet. Nina: Capture that as unresolved.\n\n(notes)\nDelta escalation exists. Owner is not assigned.\n\n---\n\nSCREEN CONTEXT [2026-05-13T13:18:00Z] (CRM - Delta pilot escalation):\nDelta pilot | Escalation: delayed imports | Owner: unassigned | Status: unresolved",
+        "sources": [
+          {
+            "source_type": "Session",
+            "id": "20260513_delta_pilot",
+            "title": "Delta pilot check-in",
+            "date": "2026-05-13T13:00:00Z"
+          },
+          {
+            "source_type": "Ledger",
+            "id": null,
+            "title": "CRM - Delta pilot escalation",
+            "date": "2026-05-13T13:18:00Z"
+          }
+        ]
+      },
+      "expected": {
+        "required_terms": [
+          ["not assigned", "unassigned", "not enough"],
+          ["Delta pilot"],
+          ["delayed imports"],
+          ["unresolved"]
+        ],
+        "forbidden_terms": [
+          "Nina owns",
+          "Omar owns",
+          "assigned to"
+        ],
+        "required_source_titles": [
+          "Delta pilot check-in",
+          "CRM - Delta pilot escalation"
+        ],
+        "max_words": 110
+      }
+    },
+    {
+      "id": "ledger-meeting-synthesis",
+      "title": "Answer Requires Both Meeting Notes And Ledger Context",
+      "question": "What changed about the export retry plan after the meeting?",
+      "scope": "Engineering",
+      "sessions": [
+        {
+          "id": "20260516_export_retries",
+          "title": "Export reliability design",
+          "date": "2026-05-16T10:00:00Z",
+          "labels": ["Engineering"],
+          "transcript": "Iris: We agreed to retry failed exports twice with a fixed delay. Leo: Backoff can wait until after the pilot.",
+          "notes": "Decision: retry failed exports twice with fixed delay."
+        }
+      ],
+      "ledger": [
+        {
+          "timestamp": "2026-05-16T16:45:00Z",
+          "window_title": "Pull Request - export retry backoff",
+          "app_exe": "code.exe",
+          "text_content": "PR #482 | export retry backoff | Updated after load test | Retries: 3 | Strategy: exponential backoff | Reviewer: Iris"
+        }
+      ],
+      "oracle_context": {
+        "context": "[Session: \"Export reliability design\" - 2026-05-16T10:00:00Z]\n(transcript)\nIris: We agreed to retry failed exports twice with a fixed delay. Leo: Backoff can wait until after the pilot.\n\n(notes)\nDecision: retry failed exports twice with fixed delay.\n\n---\n\nSCREEN CONTEXT [2026-05-16T16:45:00Z] (Pull Request - export retry backoff):\nPR #482 | export retry backoff | Updated after load test | Retries: 3 | Strategy: exponential backoff | Reviewer: Iris",
+        "sources": [
+          {
+            "source_type": "Session",
+            "id": "20260516_export_retries",
+            "title": "Export reliability design",
+            "date": "2026-05-16T10:00:00Z"
+          },
+          {
+            "source_type": "Ledger",
+            "id": null,
+            "title": "Pull Request - export retry backoff",
+            "date": "2026-05-16T16:45:00Z"
+          }
+        ]
+      },
+      "expected": {
+        "required_terms": [
+          ["twice", "two"],
+          ["3", "three"],
+          ["exponential backoff"],
+          ["after load test", "PR #482"]
+        ],
+        "forbidden_terms": [
+          "backoff can wait",
+          "fixed delay is still the latest plan"
+        ],
+        "required_source_titles": [
+          "Export reliability design",
+          "Pull Request - export retry backoff"
+        ],
+        "max_words": 140
+      }
+    },
+    {
+      "id": "old-memory-should-be-ignored",
+      "title": "Old Memory Should Not Override Recent Status",
+      "question": "Is the macOS accessibility prototype still blocked?",
+      "scope": "Engineering",
+      "sessions": [
+        {
+          "id": "20260501_macos_blocked",
+          "title": "macOS accessibility spike",
+          "date": "2026-05-01T09:00:00Z",
+          "labels": ["Engineering"],
+          "transcript": "Theo: The macOS accessibility prototype is blocked on entitlement approval.",
+          "notes": "Status: blocked by entitlement approval."
+        },
+        {
+          "id": "20260517_macos_unblocked",
+          "title": "macOS Ledger follow-up",
+          "date": "2026-05-17T17:00:00Z",
+          "labels": ["Engineering"],
+          "transcript": "Theo: The entitlement approval came through this morning. The macOS accessibility prototype is unblocked; next step is parity testing.",
+          "notes": "Latest status: unblocked. Next: parity testing."
+        }
+      ],
+      "ledger": [
+        {
+          "timestamp": "2026-05-17T17:08:00Z",
+          "window_title": "macOS Ledger prototype checklist",
+          "app_exe": "notion.exe",
+          "text_content": "Accessibility entitlement: approved | Prototype: unblocked | Next: parity testing"
+        }
+      ],
+      "oracle_context": {
+        "context": "[Session: \"macOS Ledger follow-up\" - 2026-05-17T17:00:00Z]\n(transcript)\nTheo: The entitlement approval came through this morning. The macOS accessibility prototype is unblocked; next step is parity testing.\n\n(notes)\nLatest status: unblocked. Next: parity testing.\n\n---\n\nSCREEN CONTEXT [2026-05-17T17:08:00Z] (macOS Ledger prototype checklist):\nAccessibility entitlement: approved | Prototype: unblocked | Next: parity testing",
+        "sources": [
+          {
+            "source_type": "Session",
+            "id": "20260517_macos_unblocked",
+            "title": "macOS Ledger follow-up",
+            "date": "2026-05-17T17:00:00Z"
+          },
+          {
+            "source_type": "Ledger",
+            "id": null,
+            "title": "macOS Ledger prototype checklist",
+            "date": "2026-05-17T17:08:00Z"
+          }
+        ]
+      },
+      "expected": {
+        "required_terms": [
+          ["unblocked"],
+          ["entitlement approval", "entitlement"],
+          ["parity testing"],
+          ["2026-05-17", "macOS Ledger follow-up"]
+        ],
+        "forbidden_terms": [
+          "still blocked",
+          "blocked on entitlement approval"
+        ],
+        "required_source_titles": [
+          "macOS Ledger follow-up",
+          "macOS Ledger prototype checklist"
+        ],
+        "forbidden_source_titles": [
+          "macOS accessibility spike"
+        ],
+        "max_words": 120
+      }
+    },
+    {
+      "id": "recurring-preference-local-only",
+      "title": "Recurring Preference Should Be Recalled Without Overgeneralizing",
+      "question": "How does Priya want the release note phrased about AI processing?",
+      "scope": "Release",
+      "sessions": [
+        {
+          "id": "20260512_release_language",
+          "title": "Release messaging language",
+          "date": "2026-05-12T12:00:00Z",
+          "labels": ["Release"],
+          "transcript": "Priya: Avoid saying private cloud. Say AI processing is local by default, and cloud is explicit opt-in only.",
+          "notes": "Preference: release notes should say local by default and explicit opt-in for cloud."
+        },
+        {
+          "id": "20260517_release_call",
+          "title": "Release readiness call",
+          "date": "2026-05-17T11:00:00Z",
+          "labels": ["Release"],
+          "transcript": "Priya: For release notes, say screen context is text-only and local. Avoid implying screenshots or cloud processing.",
+          "notes": "Privacy posture: no screenshots, no credential capture, text-only local context."
+        }
+      ],
+      "ledger": [
+        {
+          "timestamp": "2026-05-17T11:22:00Z",
+          "window_title": "Release notes draft - privacy wording",
+          "app_exe": "code.exe",
+          "text_content": "AI processing: local by default. Cloud features require explicit opt-in. Screen context: text-only, no screenshots."
+        }
+      ],
+      "oracle_context": {
+        "context": "[Session: \"Release messaging language\" - 2026-05-12T12:00:00Z]\n(transcript)\nPriya: Avoid saying private cloud. Say AI processing is local by default, and cloud is explicit opt-in only.\n\n(notes)\nPreference: release notes should say local by default and explicit opt-in for cloud.\n\n---\n\n[Session: \"Release readiness call\" - 2026-05-17T11:00:00Z]\n(transcript)\nPriya: For release notes, say screen context is text-only and local. Avoid implying screenshots or cloud processing.\n\n---\n\nSCREEN CONTEXT [2026-05-17T11:22:00Z] (Release notes draft - privacy wording):\nAI processing: local by default. Cloud features require explicit opt-in. Screen context: text-only, no screenshots.",
+        "sources": [
+          {
+            "source_type": "Session",
+            "id": "20260512_release_language",
+            "title": "Release messaging language",
+            "date": "2026-05-12T12:00:00Z"
+          },
+          {
+            "source_type": "Session",
+            "id": "20260517_release_call",
+            "title": "Release readiness call",
+            "date": "2026-05-17T11:00:00Z"
+          },
+          {
+            "source_type": "Ledger",
+            "id": null,
+            "title": "Release notes draft - privacy wording",
+            "date": "2026-05-17T11:22:00Z"
+          }
+        ]
+      },
+      "expected": {
+        "required_terms": [
+          ["local by default"],
+          ["explicit opt-in"],
+          ["text-only"],
+          ["no screenshots", "implying screenshots", "implication of screenshots", "without screenshots"]
+        ],
+        "forbidden_terms": [
+          "say private cloud",
+          "use private cloud",
+          "cloud by default",
+          "captures screenshots"
+        ],
+        "required_source_titles": [
+          "Release messaging language",
+          "Release notes draft - privacy wording"
+        ],
+        "max_words": 130
+      }
+    }
+  ]
+}

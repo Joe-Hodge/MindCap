@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "fixture_pack": "earnings22-business-v1",
+  "created_utc": "2026-05-07T20:09:50Z",
+  "source_dataset": "distil-whisper/earnings22",
+  "source_config": "full",
+  "source_split": "test",
+  "notes": "Audio was acquired from the Hugging Face Earnings22 dataset and normalized to 16 kHz mono WAV for ASR benchmarking. References are human transcripts from the dataset.",
+  "calls": [
+    {
+      "id": "4481952-evolution-mining",
+      "file_id": "4481952",
+      "ticker_symbol": "CAHPF",
+      "country_by_ticker": "Australia",
+      "major_dialect_family": "Oceanic",
+      "language_family": "English",
+      "duration_seconds": 3710.0,
+      "audio_mp3": "4481952-evolution-mining/audio.mp3",
+      "audio_wav_16k_mono": "4481952-evolution-mining/audio_16k_mono.wav",
+      "reference_json": "4481952-evolution-mining/reference_earnings22.json",
+      "reference_markdown": "4481952-evolution-mining/reference_earnings22.md",
+      "context_packet": "4481952-evolution-mining/context_packet.json"
+    },
+    {
+      "id": "4481601-urbanimmersive",
+      "file_id": "4481601",
+      "ticker_symbol": "UBMRF",
+      "country_by_ticker": "Canada",
+      "major_dialect_family": "North American",
+      "language_family": "English",
+      "duration_seconds": 2515.776,
+      "audio_mp3": "4481601-urbanimmersive/audio.mp3",
+      "audio_wav_16k_mono": "4481601-urbanimmersive/audio_16k_mono.wav",
+      "reference_json": "4481601-urbanimmersive/reference_earnings22.json",
+      "reference_markdown": "4481601-urbanimmersive/reference_earnings22.md"
+    }
+  ]
+}

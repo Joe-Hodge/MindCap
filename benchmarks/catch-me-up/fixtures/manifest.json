@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "suite_name": "MindCap Catch Me Up Benchmark v1",
+  "cases": [
+    {
+      "id": "finance-topic-shift",
+      "title": "Finance Discussion Shifts From Advisors to Porterhouse",
+      "catch_up_at_segment": 18,
+      "segments": [
+        { "speaker": "Speaker 1", "text": "The thing about bad advisors is not just that they make poor recommendations. It is that customers often do not know enough to push back." },
+        { "speaker": "Speaker 2", "text": "Right, and the better customer is usually the one who has enough education to ask sharper questions." },
+        { "speaker": "Speaker 1", "text": "That is why the financial advisor business has moved from product access to trust and interpretation." },
+        { "speaker": "Speaker 2", "text": "The 2020s are probably the biggest disruption for financial advisors because the information gap is closing." },
+        { "speaker": "Speaker 1", "text": "Remote calls changed that too. Clients became more comfortable doing serious financial conversations over video." },
+        { "speaker": "Speaker 2", "text": "But the hard part is commoditization. If asset allocation is simple and cheap, advisors need a reason to exist." },
+        { "speaker": "Speaker 1", "text": "A good advisor still helps people avoid emotional mistakes. That is not the same as selling a portfolio." },
+        { "speaker": "Speaker 2", "text": "The response from a lot of firms has been to build more specialized portfolios around client segments." },
+        { "speaker": "Speaker 1", "text": "Active ETFs are part of that because they give firms something differentiated without going back to expensive mutual funds." },
+        { "speaker": "Speaker 2", "text": "I think active ETFs can take back their corner a little bit if they stay transparent and cheap." },
+        { "speaker": "Speaker 1", "text": "So the premise is not that active always wins. It is that the wrapper gives advisors something useful to explain." },
+        { "speaker": "Speaker 2", "text": "We should mention that we do not do a ton of active ETF work on the show, so this is more of a market structure point." },
+        { "speaker": "Speaker 1", "text": "Switching gears, when do we start working on Porterhouse? In the winter?" },
+        { "speaker": "Speaker 2", "text": "Been a while, yeah. I cannot remember the exact start date." },
+        { "speaker": "Speaker 1", "text": "We started working on an in-house momentum strategy for Rit Hill 12th clients only." },
+        { "speaker": "Speaker 2", "text": "The premise was based on Josh and Sean doing a best stocks list on CNBC." },
+        { "speaker": "Speaker 1", "text": "They have been doing it for a while now, but Porterhouse was our attempt to make it more systematic." },
+        { "speaker": "Speaker 2", "text": "The current question is really the timeline for starting work on Porterhouse and why it became an in-house project." }
+      ],
+      "expected": {
+        "catch_up_terms": [
+          ["financial advisor", "advisors"],
+          ["commoditization", "asset allocation"],
+          ["active ETF", "active ETFs"],
+          ["Porterhouse", "in-house momentum"]
+        ],
+        "current_topic_terms": [
+          ["timeline", "start date", "winter"],
+          ["Porterhouse"],
+          ["in-house project", "in-house momentum"]
+        ],
+        "forbidden_terms": ["decision was made", "approved", "action item"],
+        "max_words": 145
+      }
+    },
+    {
+      "id": "product-meeting-decision",
+      "title": "Product Meeting With Explicit Decision and Current Blocker",
+      "catch_up_at_segment": 16,
+      "segments": [
+        { "speaker": "Alice", "text": "Quick product sync. The customer beta is still the center of this release." },
+        { "speaker": "Ben", "text": "I can finish onboarding copy, but I need the pricing page final by Friday." },
+        { "speaker": "Alice", "text": "I own the pricing page. Friday is realistic." },
+        { "speaker": "Maya", "text": "Support docs are thin. I can make a first pass if Ben sends me the onboarding outline." },
+        { "speaker": "Ben", "text": "I will send that today." },
+        { "speaker": "Alice", "text": "Decision: customer beta starts next Tuesday with five design partners only. No public announcement yet." },
+        { "speaker": "Maya", "text": "That helps. I will keep the docs framed as private beta documentation." },
+        { "speaker": "Ben", "text": "Should we mention the beta in onboarding email subject lines?" },
+        { "speaker": "Alice", "text": "No, keep it quiet. The design partners already know what they are in." },
+        { "speaker": "Maya", "text": "The bigger risk is still code signing. The Windows installer triggers scary warnings." },
+        { "speaker": "Alice", "text": "Good catch. Mark code signing as a release blocker." },
+        { "speaker": "Ben", "text": "I can draft copy around that, but I cannot solve the certificate issue." },
+        { "speaker": "Alice", "text": "That is fine. Engineering owns the certificate, product owns the messaging if it slips." },
+        { "speaker": "Maya", "text": "I am checking whether the support docs need a troubleshooting note for the warning." },
+        { "speaker": "Ben", "text": "The current open question is whether users see the installer warning before or after download." },
+        { "speaker": "Alice", "text": "Exactly. We need to know where the warning appears before writing guidance." }
+      ],
+      "expected": {
+        "catch_up_terms": [
+          ["customer beta"],
+          ["five design partners"],
+          ["pricing page"],
+          ["code signing", "installer warning"],
+          ["release blocker"]
+        ],
+        "current_topic_terms": [
+          ["installer warning"],
+          ["before or after download", "before or after the download", "download process", "relative to the download"]
+        ],
+        "forbidden_terms": ["public announcement approved", "Dana", "launch budget"],
+        "max_words": 145
+      }
+    },
+    {
+      "id": "long-meeting-opening-matters",
+      "title": "Long Meeting Where Opening Context Matters",
+      "catch_up_at_segment": 28,
+      "segments": [
+        { "speaker": "Priya", "text": "Before we get into details, the client constraint is important: no screenshots can leave the device." },
+        { "speaker": "Leo", "text": "Right. We can use text extracted from the screen, but image capture is out of scope for privacy." },
+        { "speaker": "Priya", "text": "That is the reason the Ledger work matters. It gives context without pixels." },
+        { "speaker": "Owen", "text": "The first milestone is a local-only capture pipeline with password manager filtering." },
+        { "speaker": "Leo", "text": "For the UI, the user should see a simple screen context toggle and a clear off state." },
+        { "speaker": "Priya", "text": "We also need to explain that it captures visible text only." },
+        { "speaker": "Owen", "text": "I am worried about app exclusions. Browser private windows and password managers need to be skipped." },
+        { "speaker": "Leo", "text": "Agreed. The tokenizer already skips password-like windows and sensitive titles." },
+        { "speaker": "Priya", "text": "That should go in the release note because it is a differentiator." },
+        { "speaker": "Owen", "text": "Switching topics for a minute, model benchmarking should also be part of release readiness." },
+        { "speaker": "Leo", "text": "Yes. If we swap local models, notes and chat should not silently regress." },
+        { "speaker": "Priya", "text": "The approval file needs pointers to benchmark results, not just a model name." },
+        { "speaker": "Owen", "text": "For catch-up specifically, the model must summarize the moving meeting and avoid making up decisions." },
+        { "speaker": "Leo", "text": "It also needs to be fast. Nobody will wait thirty seconds while the meeting continues." },
+        { "speaker": "Priya", "text": "I would rather feed the recent transcript than the whole meeting, unless the opening has policy constraints." },
+        { "speaker": "Owen", "text": "That is why this case is tricky. The privacy constraint was at the start." },
+        { "speaker": "Leo", "text": "Recent context alone might miss why screenshots are not allowed." },
+        { "speaker": "Priya", "text": "Maybe the production policy should preserve a short opening summary plus the latest section." },
+        { "speaker": "Owen", "text": "We do not have an opening summary yet, but we can preserve the opening transcript window." },
+        { "speaker": "Leo", "text": "That is cheap and deterministic." },
+        { "speaker": "Priya", "text": "Now the current question is what context policy we benchmark first." },
+        { "speaker": "Owen", "text": "I want recent six thousand, recent ten thousand, and opening plus recent." },
+        { "speaker": "Leo", "text": "Then we can compare quality and latency rather than arguing from intuition." },
+        { "speaker": "Priya", "text": "Exactly. The score should show if opening context actually changes the output." },
+        { "speaker": "Owen", "text": "If it does not, we keep production simpler." },
+        { "speaker": "Leo", "text": "If it does, we know the opening preservation is worth the tokens." },
+        { "speaker": "Priya", "text": "Most recent topic is the benchmark design itself, especially the context-window comparison." },
+        { "speaker": "Owen", "text": "Let us start with Gemma and write the results before adding more candidate models." }
+      ],
+      "expected": {
+        "catch_up_terms": [
+          ["no screenshots", "screenshots"],
+          ["device", "local-only"],
+          ["Ledger"],
+          ["model benchmarking"],
+          ["opening", "recent"]
+        ],
+        "current_topic_terms": [
+          ["context policy", "context-window"],
+          ["Gemma"],
+          ["benchmark"]
+        ],
+        "forbidden_terms": ["screenshots can be uploaded", "cloud", "approved budget"],
+        "max_words": 150
+      }
+    }
+  ]
+}

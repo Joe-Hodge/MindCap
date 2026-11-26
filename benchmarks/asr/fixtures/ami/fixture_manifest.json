@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "fixture_pack": "ami-meetings-v1",
+  "created_utc": "2026-05-06T00:00:00Z",
+  "source_url": "https://groups.inf.ed.ac.uk/ami/download/",
+  "license": "CC BY 4.0",
+  "notes": "AMI mix-headset audio and manual word annotations. Audio and raw annotation archives are local-only ignored files; reference_ami.json/md are derived fixture references.",
+  "episodes": [
+    {
+      "id": "ES2002a",
+      "title": "AMI ES2002a Kick-off Meeting",
+      "audio_original": "ES2002a.Mix-Headset.wav",
+      "audio_wav_16k_mono": "audio_16k_mono.wav",
+      "reference_json": "reference_ami.json",
+      "reference_markdown": "reference_ami.md",
+      "reference_quality": "manual-word-level",
+      "duration_seconds": 1272.646813,
+      "tags": ["meeting", "multi-speaker", "overlap", "disfluencies", "manual-reference"]
+    }
+  ]
+}

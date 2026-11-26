@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "project": "Northstar Release",
+  "people": [
+    {
+      "id": "demo-person-maya-chen",
+      "name": "Maya Chen",
+      "notes": "Owns the Northstar onboarding copy.",
+      "firstSeenOffsetDays": -6,
+      "lastSeenOffsetDays": 0
+    },
+    {
+      "id": "demo-person-daniel-ortiz",
+      "name": "Daniel Ortiz",
+      "notes": "Owns the Windows signing check.",
+      "firstSeenOffsetDays": -6,
+      "lastSeenOffsetDays": 0
+    },
+    {
+      "id": "demo-person-priya-nair",
+      "name": "Priya Nair",
+      "notes": "Will recruit eight Northstar beta customers.",
+      "firstSeenOffsetDays": -6,
+      "lastSeenOffsetDays": 0
+    }
+  ],
+  "sessions": [
+    {
+      "id": "demo-northstar-kickoff",
+      "title": "Northstar Release Kickoff",
+      "dateOffsetDays": -6,
+      "meetingType": "planning",
+      "durationSecs": 1860,
+      "labels": ["Northstar", "Planning"],
+      "attendees": ["Maya Chen", "Daniel Ortiz", "Priya Nair"],
+      "transcript": "Maya Chen: The Northstar beta opens on 18 August.\nDaniel Ortiz: I own the Windows signing check and will report back before the readiness review.\nPriya Nair: I will recruit eight beta customers.\nMaya Chen: I own the onboarding copy, and we will review readiness on Friday at 15:30.\nDaniel Ortiz: The open blocker is SmartScreen reputation, not transcript quality.",
+      "notes": "# Northstar Release Kickoff\n\n## Executive Summary\nNorthstar is preparing for a beta opening on 18 August. The team agreed clear owners for onboarding copy, Windows signing, and beta recruitment.\n\n## Decisions\n- Beta opens on 18 August.\n- Friday readiness review is at 15:30.\n- The open blocker is SmartScreen reputation, not transcript quality.\n\n## Action Items\n- Maya Chen — finish onboarding copy.\n- Daniel Ortiz — complete the Windows signing check.\n- Priya Nair — recruit eight beta customers."
+    },
+    {
+      "id": "demo-customer-research",
+      "title": "Northstar Customer Research",
+      "dateOffsetDays": -4,
+      "meetingType": "research",
+      "durationSecs": 1440,
+      "labels": ["Research", "Customer"],
+      "attendees": ["Maya Chen", "Priya Nair"],
+      "transcript": "Priya Nair: The research group wants a shorter first-run path.\nMaya Chen: I will reflect that in the onboarding copy.\nPriya Nair: We still need eight beta customers before the Northstar beta opens on 18 August.\nMaya Chen: The Friday readiness review remains at 15:30.",
+      "notes": "# Northstar Customer Research\n\n## Research Summary\nCustomer feedback supports a shorter first-run path and clearer onboarding language.\n\n## Findings\n- The Northstar beta opens on 18 August.\n- Priya Nair will recruit eight beta customers.\n- Maya Chen owns the onboarding copy update.\n- The Friday readiness review is at 15:30."
+    },
+    {
+      "id": "demo-release-readiness",
+      "title": "Northstar Release Readiness",
+      "dateOffsetDays": -2,
+      "meetingType": "delivery",
+      "durationSecs": 2100,
+      "labels": ["Northstar", "Delivery"],
+      "attendees": ["Maya Chen", "Daniel Ortiz", "Priya Nair"],
+      "transcript": "Daniel Ortiz: The Windows signing check is nearly complete.\nMaya Chen: Onboarding copy is ready for final review.\nPriya Nair: Eight beta customers are confirmed for the Northstar opening on 18 August.\nDaniel Ortiz: The only open blocker is SmartScreen reputation. Transcript quality is already cleared.\nMaya Chen: We will hold the readiness review on Friday at 15:30.",
+      "notes": "# Northstar Release Readiness\n\n## Readiness Summary\nThe release is on track for the 18 August beta opening. The remaining risk is SmartScreen reputation, not transcript quality.\n\n## Owners\n- Maya Chen — approve the onboarding copy.\n- Daniel Ortiz — finish the Windows signing check.\n- Priya Nair — recruit eight beta customers.\n\n## Review\nFriday at 15:30.\n\n## Open Blocker\nSmartScreen reputation remains open while transcript quality is cleared."
+    },
+    {
+      "id": "demo-weekly-review",
+      "title": "Northstar Weekly Review",
+      "dateOffsetDays": 0,
+      "meetingType": "weekly",
+      "durationSecs": 1020,
+      "labels": ["Northstar", "Weekly"],
+      "attendees": ["Maya Chen", "Daniel Ortiz"],
+      "transcript": "Maya Chen: The Northstar beta still opens on 18 August.\nDaniel Ortiz: The Friday readiness review is at 15:30, and SmartScreen reputation is the open blocker.\nMaya Chen: Onboarding copy is ready for the final pass."
+    }
+  ],
+  "actionItems": [
+    {
+      "id": "demo-action-maya-onboarding",
+      "sessionId": "demo-release-readiness",
+      "assignee": "Maya Chen",
+      "text": "Approve the Northstar onboarding copy.",
+      "status": "open",
+      "dueOffsetDays": -1
+    },
+    {
+      "id": "demo-action-daniel-signing",
+      "sessionId": "demo-release-readiness",
+      "assignee": "Daniel Ortiz",
+      "text": "Finish the Windows signing check and report the SmartScreen reputation status.",
+      "status": "open",
+      "dueOffsetDays": 1
+    },
+    {
+      "id": "demo-action-priya-beta",
+      "sessionId": "demo-release-readiness",
+      "assignee": "Priya Nair",
+      "text": "Recruit eight beta customers for the 18 August Northstar opening.",
+      "status": "done",
+      "dueOffsetDays": 0
+    }
+  ],
+  "captures": [
+    {
+      "id": "demo-capture-release-plan",
+      "dateOffsetDays": 0,
+      "time": "09:10:00Z",
+      "appExe": "mindcap-demo-fixture",
+      "windowTitle": "Northstar Release Plan",
+      "textContent": "Northstar Release Plan | Beta opens 18 August | Owner Maya Chen | Windows signing Daniel Ortiz | Eight beta customers Priya Nair | Friday readiness review 15:30 | Blocker SmartScreen reputation",
+      "sessionId": "demo-weekly-review"
+    },
+    {
+      "id": "demo-capture-onboarding",
+      "dateOffsetDays": 0,
+      "time": "10:25:00Z",
+      "appExe": "mindcap-demo-fixture",
+      "windowTitle": "Northstar Onboarding Copy",
+      "textContent": "Northstar onboarding copy | Maya Chen | First-run path | Beta opening 18 August",
+      "sessionId": "demo-weekly-review"
+    },
+    {
+      "id": "demo-capture-signing",
+      "dateOffsetDays": -1,
+      "time": "14:05:00Z",
+      "appExe": "mindcap-demo-fixture",
+      "windowTitle": "Windows Signing Checklist",
+      "textContent": "Windows signing checklist | Daniel Ortiz | SmartScreen reputation blocker | Friday review 15:30",
+      "sessionId": "demo-release-readiness"
+    },
+    {
+      "id": "demo-capture-research",
+      "dateOffsetDays": -3,
+      "time": "11:40:00Z",
+      "appExe": "mindcap-demo-fixture",
+      "windowTitle": "Northstar Customer Research",
+      "textContent": "Customer research | Eight beta customers | Priya Nair | Shorter first-run path",
+      "sessionId": "demo-customer-research"
+    }
+  ],
+  "contextEvents": [
+    {
+      "id": "demo-event-release-plan",
+      "dateOffsetDays": 0,
+      "time": "09:10:00Z",
+      "eventType": "document_viewed",
+      "sessionId": "demo-weekly-review",
+      "appExe": "mindcap-demo-fixture",
+      "windowTitle": "Northstar Release Plan",
+      "summary": "Northstar beta opens on 18 August; owners are Maya Chen, Daniel Ortiz, and Priya Nair; SmartScreen reputation is the open blocker.",
+      "entities": ["Northstar Release", "18 August", "SmartScreen reputation", "Maya Chen", "Daniel Ortiz", "Priya Nair"]
+    },
+    {
+      "id": "demo-event-onboarding",
+      "dateOffsetDays": 0,
+      "time": "10:25:00Z",
+      "eventType": "document_viewed",
+      "sessionId": "demo-weekly-review",
+      "appExe": "mindcap-demo-fixture",
+      "windowTitle": "Northstar Onboarding Copy",
+      "summary": "Maya Chen owns the Northstar onboarding copy for the 18 August beta.",
+      "entities": ["Northstar Release", "Maya Chen", "18 August"]
+    },
+    {
+      "id": "demo-event-signing",
+      "dateOffsetDays": -1,
+      "time": "14:05:00Z",
+      "eventType": "ticket_viewed",
+      "sessionId": "demo-release-readiness",
+      "appExe": "mindcap-demo-fixture",
+      "windowTitle": "Windows Signing Checklist",
+      "summary": "Daniel Ortiz owns the Windows signing check; SmartScreen reputation remains the open blocker.",
+      "entities": ["Daniel Ortiz", "Windows signing", "SmartScreen reputation"]
+    },
+    {
+      "id": "demo-event-research",
+      "dateOffsetDays": -3,
+      "time": "11:40:00Z",
+      "eventType": "document_viewed",
+      "sessionId": "demo-customer-research",
+      "appExe": "mindcap-demo-fixture",
+      "windowTitle": "Northstar Customer Research",
+      "summary": "Priya Nair will recruit eight beta customers and customers requested a shorter first-run path.",
+      "entities": ["Priya Nair", "eight beta customers", "Northstar Release"]
+    }
+  ]
+}

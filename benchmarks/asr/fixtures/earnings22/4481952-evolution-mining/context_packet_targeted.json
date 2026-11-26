@@ -1,0 +1,51 @@
+{
+  "id": "earnings22-4481952-evolution-mining-context-targeted",
+  "description": "Small high-value context packet for targeted ASR prompting. Excludes common terms and speculative unspoken probes; keeps rare names, assets, and acronyms that a local context engine could confidently know before recording.",
+  "terms": [
+    {
+      "text": "Ernest Henry",
+      "kind": "asset",
+      "aliases": ["Earnest Henry"]
+    },
+    {
+      "text": "Cowal",
+      "kind": "asset",
+      "aliases": ["Cal", "Cowell"]
+    },
+    {
+      "text": "Mungari",
+      "kind": "asset",
+      "aliases": []
+    },
+    {
+      "text": "Mount Carlton",
+      "kind": "asset",
+      "aliases": ["Mount Carbon"]
+    },
+    {
+      "text": "Glencore",
+      "kind": "organization",
+      "aliases": []
+    },
+    {
+      "text": "Bob Fulker",
+      "kind": "person",
+      "aliases": ["Bob Fulcher"]
+    },
+    {
+      "text": "Glenn Masterman",
+      "kind": "person",
+      "aliases": ["Glen Masterman"]
+    },
+    {
+      "text": "AISC",
+      "kind": "metric",
+      "aliases": ["all in sustaining cost"]
+    },
+    {
+      "text": "GDXJ",
+      "kind": "market",
+      "aliases": ["GDXJ junior index"]
+    }
+  ]
+}

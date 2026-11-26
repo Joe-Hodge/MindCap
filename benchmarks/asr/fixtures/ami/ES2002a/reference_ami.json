@@ -1,0 +1,2960 @@
+{
+  "input_path": "benchmarks/asr/fixtures/ami/ES2002a/audio_16k_mono.wav",
+  "model": "ami/manual-word-reference",
+  "duration_seconds": 1272.64,
+  "elapsed_ms": 0,
+  "real_time_factor": 0.0,
+  "segment_count": 590,
+  "segments": [
+    {
+      "start": 50.42,
+      "end": 50.99,
+      "text": "B: Okay."
+    },
+    {
+      "start": 53.56,
+      "end": 53.96,
+      "text": "B: Right."
+    },
+    {
+      "start": 55.98,
+      "end": 67.55,
+      "text": "B: Um well this is the kick-off meeting for our our project. Um and um this is just what were gonna be doing over the next twenty five minutes"
+    },
+    {
+      "start": 67.21,
+      "end": 67.45,
+      "text": "D: Mm-hmm."
+    },
+    {
+      "start": 67.55,
+      "end": 74.91,
+      "text": "B: . Um so first of all, just to kind of make sure that we all know each other, Im Laura and Im the project manager. Do"
+    },
+    {
+      "start": 74.89,
+      "end": 75.24,
+      "text": "D: Great"
+    },
+    {
+      "start": 74.91,
+      "end": 76.1,
+      "text": "B: you"
+    },
+    {
+      "start": 75.24,
+      "end": 75.24,
+      "text": "D: ."
+    },
+    {
+      "start": 76.1,
+      "end": 77.29,
+      "text": "B: want to introduce yourself again?"
+    },
+    {
+      "start": 77.44,
+      "end": 80.87,
+      "text": "A: Hi, Im David and Im supposed to be an industrial designer"
+    },
+    {
+      "start": 80.81,
+      "end": 81.26,
+      "text": "B: Okay"
+    },
+    {
+      "start": 80.87,
+      "end": 80.87,
+      "text": "A: ."
+    },
+    {
+      "start": 81.26,
+      "end": 81.26,
+      "text": "B: ."
+    },
+    {
+      "start": 82.08,
+      "end": 84.46,
+      "text": "D: And Im Andrew and Im uh our marketing"
+    },
+    {
+      "start": 85.99,
+      "end": 87.17,
+      "text": "C: Um"
+    },
+    {
+      "start": 86.07,
+      "end": 86.5,
+      "text": "D: expert."
+    },
+    {
+      "start": 87.17,
+      "end": 88.71,
+      "text": "C: Im Craig and Im User Interface."
+    },
+    {
+      "start": 89.3,
+      "end": 101.76,
+      "text": "B: Great. Okay. Um so were designing a new remote control and um Oh I have to record whos here actually. So thats David, Andrew and Craig, isnt it?"
+    },
+    {
+      "start": 104.89,
+      "end": 106.58,
+      "text": "B: And you all arrived on time."
+    },
+    {
+      "start": 108.96,
+      "end": 132.03,
+      "text": "B: Um yeah so des uh design a new remote control. Um, as you can see its supposed to be original, trendy and user friendly. Um so thats kind of our our brief, as it were. Um and so there are three different stages to the design. Um Im not really sure what what you guys have already received um in your emails. What did you get?"
+    },
+    {
+      "start": 132.57,
+      "end": 135.18,
+      "text": "A: Um, I just got the project announcement about"
+    },
+    {
+      "start": 135.08,
+      "end": 135.44,
+      "text": "B: Mm-hmm"
+    },
+    {
+      "start": 135.18,
+      "end": 136.17,
+      "text": "A: what the project"
+    },
+    {
+      "start": 135.44,
+      "end": 135.44,
+      "text": "B: ."
+    },
+    {
+      "start": 136.17,
+      "end": 137.37,
+      "text": "A: is. Designing"
+    },
+    {
+      "start": 137.12,
+      "end": 137.39,
+      "text": "D: Mm-hmm"
+    },
+    {
+      "start": 137.37,
+      "end": 137.42,
+      "text": "A: a"
+    },
+    {
+      "start": 137.39,
+      "end": 137.39,
+      "text": "D: ."
+    },
+    {
+      "start": 137.42,
+      "end": 139.15,
+      "text": "A: remote control. Thats about it"
+    },
+    {
+      "start": 138.96,
+      "end": 139.51,
+      "text": "D: Mm-hmm"
+    },
+    {
+      "start": 139.15,
+      "end": 139.73,
+      "text": "A: , didnt"
+    },
+    {
+      "start": 139.51,
+      "end": 139.75,
+      "text": "D: . Yeah"
+    },
+    {
+      "start": 139.73,
+      "end": 139.84,
+      "text": "A: get"
+    },
+    {
+      "start": 139.75,
+      "end": 140.07,
+      "text": "D: , thats"
+    },
+    {
+      "start": 139.84,
+      "end": 140.1,
+      "text": "A: anything"
+    },
+    {
+      "start": 140.07,
+      "end": 140.36,
+      "text": "D: thats"
+    },
+    {
+      "start": 140.1,
+      "end": 140.77,
+      "text": "A: else"
+    },
+    {
+      "start": 140.1,
+      "end": 140.46,
+      "text": "B: Is that what"
+    },
+    {
+      "start": 140.36,
+      "end": 140.56,
+      "text": "D: it"
+    },
+    {
+      "start": 140.46,
+      "end": 140.83,
+      "text": "B: everybody"
+    },
+    {
+      "start": 140.47,
+      "end": 140.83,
+      "text": "C: Yeah"
+    },
+    {
+      "start": 140.56,
+      "end": 140.56,
+      "text": "D: ."
+    },
+    {
+      "start": 140.77,
+      "end": 140.87,
+      "text": "A: . Did"
+    },
+    {
+      "start": 140.83,
+      "end": 141.53,
+      "text": "B: got"
+    },
+    {
+      "start": 140.83,
+      "end": 140.83,
+      "text": "C: ."
+    },
+    {
+      "start": 140.87,
+      "end": 141.98,
+      "text": "A: you get the same thing"
+    },
+    {
+      "start": 141.53,
+      "end": 142.66,
+      "text": "B: ? Okay"
+    },
+    {
+      "start": 141.8,
+      "end": 141.95,
+      "text": "D: Yeah."
+    },
+    {
+      "start": 141.98,
+      "end": 141.98,
+      "text": "A: ?"
+    },
+    {
+      "start": 142.66,
+      "end": 166.72,
+      "text": "B: . Um. So were gonna have like individual work and then a meeting about it. And repeat that process three times. Um and at this point we get try out the whiteboard over there. Um. So uh you get to draw your favourite animal and sum up your favourite characteristics of it. So who would like to go"
+    },
+    {
+      "start": 166.67,
+      "end": 166.82,
+      "text": "D: I"
+    },
+    {
+      "start": 166.72,
+      "end": 167.31,
+      "text": "B: first"
+    },
+    {
+      "start": 166.82,
+      "end": 167.36,
+      "text": "D: will go"
+    },
+    {
+      "start": 167.31,
+      "end": 167.31,
+      "text": "B: ?"
+    },
+    {
+      "start": 167.36,
+      "end": 167.81,
+      "text": "D: . Thats fine."
+    },
+    {
+      "start": 167.84,
+      "end": 168.84,
+      "text": "B: Very good."
+    },
+    {
+      "start": 174.2,
+      "end": 176.69,
+      "text": "D: Alright. So"
+    },
+    {
+      "start": 181.39,
+      "end": 182.34,
+      "text": "D: This one here, right?"
+    },
+    {
+      "start": 183.26,
+      "end": 184.24,
+      "text": "B: Mm-hmm"
+    },
+    {
+      "start": 183.93,
+      "end": 185.34,
+      "text": "D: Okay"
+    },
+    {
+      "start": 184.24,
+      "end": 184.24,
+      "text": "B: ."
+    },
+    {
+      "start": 185.34,
+      "end": 188.35,
+      "text": "D: . Very nice. Alright. My favourite animal"
+    },
+    {
+      "start": 190.01,
+      "end": 191.68,
+      "text": "D: is like"
+    },
+    {
+      "start": 203.45,
+      "end": 204.24,
+      "text": "D: A beagle."
+    },
+    {
+      "start": 211.97,
+      "end": 216.46,
+      "text": "D: Um charac favourite characteristics of it? Is that right"
+    },
+    {
+      "start": 215.95,
+      "end": 216.6,
+      "text": "B: Yeah"
+    },
+    {
+      "start": 216.46,
+      "end": 216.87,
+      "text": "D: ? Uh"
+    },
+    {
+      "start": 216.6,
+      "end": 216.77,
+      "text": "B: . Yeah."
+    },
+    {
+      "start": 216.87,
+      "end": 242.41,
+      "text": "D: , right, well basically um high priority for any animal for me is that they be willing to take a lot of physical affection from their family. And, yeah that they have lots of personality and uh be fit and in robust good health. So this is blue. Blue beagle. My familys beagle."
+    },
+    {
+      "start": 243.4,
+      "end": 245.7,
+      "text": "B: Right. Lovely."
+    },
+    {
+      "start": 255.07,
+      "end": 257.26,
+      "text": "C: Well, my favourite animal would be a monkey."
+    },
+    {
+      "start": 268.0,
+      "end": 273.99,
+      "text": "C: Then theyre small cute and furry, and uh when planet of the apes becomes real, Im gonna be up there with them."
+    },
+    {
+      "start": 275.67,
+      "end": 276.02,
+      "text": "B: Right"
+    },
+    {
+      "start": 275.83,
+      "end": 276.15,
+      "text": "A: Cool"
+    },
+    {
+      "start": 276.02,
+      "end": 276.02,
+      "text": "B: ."
+    },
+    {
+      "start": 276.15,
+      "end": 276.15,
+      "text": "A: ."
+    },
+    {
+      "start": 280.75,
+      "end": 282.65,
+      "text": "A: Theres too much gear."
+    },
+    {
+      "start": 285.96,
+      "end": 293.37,
+      "text": "B: You can take as long over this as you like, because we havent got an awful lot to discuss. Ok oh we do we do. Dont feel like youre in a rush, anyway"
+    },
+    {
+      "start": 293.26,
+      "end": 294.25,
+      "text": "A: Okay"
+    },
+    {
+      "start": 293.37,
+      "end": 293.37,
+      "text": "B: ."
+    },
+    {
+      "start": 294.25,
+      "end": 294.25,
+      "text": "A: ."
+    },
+    {
+      "start": 296.02,
+      "end": 298.03,
+      "text": "D: I coulda told you a whole lot more about beagles"
+    },
+    {
+      "start": 297.94,
+      "end": 298.7,
+      "text": "B: Ach"
+    },
+    {
+      "start": 298.03,
+      "end": 298.88,
+      "text": "D: . Boy, let me tell"
+    },
+    {
+      "start": 298.7,
+      "end": 298.97,
+      "text": "B: why not"
+    },
+    {
+      "start": 298.88,
+      "end": 300.92,
+      "text": "D: you"
+    },
+    {
+      "start": 298.97,
+      "end": 300.43,
+      "text": "B: We might have to get you up again then."
+    },
+    {
+      "start": 300.92,
+      "end": 300.92,
+      "text": "D: ."
+    },
+    {
+      "start": 301.14,
+      "end": 303.58,
+      "text": "B: I dont know what mine is. Im gonna have to think on the spot now."
+    },
+    {
+      "start": 307.06,
+      "end": 307.9,
+      "text": "D: Impressionist."
+    },
+    {
+      "start": 309.38,
+      "end": 310.85,
+      "text": "A: Cant draw."
+    },
+    {
+      "start": 312.05,
+      "end": 312.14,
+      "text": "B: Is"
+    },
+    {
+      "start": 312.06,
+      "end": 312.84,
+      "text": "A: Um"
+    },
+    {
+      "start": 312.14,
+      "end": 315.13,
+      "text": "B: that a whale"
+    },
+    {
+      "start": 312.84,
+      "end": 313.52,
+      "text": "A: . Yeah."
+    },
+    {
+      "start": 315.13,
+      "end": 315.13,
+      "text": "B: ?"
+    },
+    {
+      "start": 318.58,
+      "end": 328.15,
+      "text": "A: Um, well anyway, I dont know, its just the first animal I can think off the top of my head. Um. Yes. Big reason is cause Im allergic to most animals. Allergic"
+    },
+    {
+      "start": 327.91,
+      "end": 328.53,
+      "text": "B: Ah"
+    },
+    {
+      "start": 328.15,
+      "end": 328.76,
+      "text": "A: to animal fur"
+    },
+    {
+      "start": 328.53,
+      "end": 328.53,
+      "text": "B: ."
+    },
+    {
+      "start": 328.76,
+      "end": 338.76,
+      "text": "A: , so um fish was a natural choice. Um, yeah, and I kind of like whales. They come in and go eat everything in sight. And theyre quite"
+    },
+    {
+      "start": 338.48,
+      "end": 339.05,
+      "text": "D: Alright"
+    },
+    {
+      "start": 338.76,
+      "end": 339.27,
+      "text": "A: harmless"
+    },
+    {
+      "start": 339.05,
+      "end": 339.05,
+      "text": "D: ."
+    },
+    {
+      "start": 339.27,
+      "end": 341.52,
+      "text": "A: and mild and interesting."
+    },
+    {
+      "start": 341.85,
+      "end": 342.2,
+      "text": "D: Mm."
+    },
+    {
+      "start": 342.42,
+      "end": 346.85,
+      "text": "B: Okay. God, I still dont know what Im gonna write about. Um."
+    },
+    {
+      "start": 349.66,
+      "end": 350.84,
+      "text": "D: Superb sketch, by the way."
+    },
+    {
+      "start": 353.86,
+      "end": 355.11,
+      "text": "A: Tails a bit big, I think"
+    },
+    {
+      "start": 354.91,
+      "end": 355.17,
+      "text": "B: I"
+    },
+    {
+      "start": 355.11,
+      "end": 355.11,
+      "text": "A: ."
+    },
+    {
+      "start": 355.17,
+      "end": 360.21,
+      "text": "B: was gonna choose a dog as well. But Ill just draw a different kind of dog"
+    },
+    {
+      "start": 359.62,
+      "end": 359.9,
+      "text": "D: Yep."
+    },
+    {
+      "start": 360.21,
+      "end": 364.92,
+      "text": "B: . M my favourite animal is my own dog at home. Um"
+    },
+    {
+      "start": 367.01,
+      "end": 368.63,
+      "text": "B: That doesnt really look like him, actually."
+    },
+    {
+      "start": 373.3,
+      "end": 374.72,
+      "text": "B: He looks more like a pig, actually."
+    },
+    {
+      "start": 375.84,
+      "end": 376.27,
+      "text": "B: Ah well."
+    },
+    {
+      "start": 378.46,
+      "end": 379.99,
+      "text": "D: I see a dog in there"
+    },
+    {
+      "start": 379.52,
+      "end": 380.06,
+      "text": "B: Do you"
+    },
+    {
+      "start": 379.99,
+      "end": 380.14,
+      "text": "D: . Yep"
+    },
+    {
+      "start": 380.06,
+      "end": 380.19,
+      "text": "B: ? Oh"
+    },
+    {
+      "start": 380.14,
+      "end": 380.14,
+      "text": "D: ."
+    },
+    {
+      "start": 380.19,
+      "end": 380.97,
+      "text": "B: thats very good of you."
+    },
+    {
+      "start": 382.82,
+      "end": 383.68,
+      "text": "D: Now I see a rooster."
+    },
+    {
+      "start": 388.27,
+      "end": 389.07,
+      "text": "B: Uh."
+    },
+    {
+      "start": 393.42,
+      "end": 394.21,
+      "text": "D: What kind is it?"
+    },
+    {
+      "start": 394.87,
+      "end": 413.77,
+      "text": "B: Um hes a mixture of uh various things. Um and what do I like about him, um Thats just to suggest that his tail wags. Um hes very friendly and cheery and always pleased to see you, and very kind of affectionate and um"
+    },
+    {
+      "start": 415.0,
+      "end": 422.22,
+      "text": "B: uh and hes quite quite wee as well so you know he can doesnt take up too much space. Um"
+    },
+    {
+      "start": 425.56,
+      "end": 431.32,
+      "text": "B: and uh And he does a funny thing where he chases his tail as well, which is quite amusing"
+    },
+    {
+      "start": 431.27,
+      "end": 431.38,
+      "text": "D: Is"
+    },
+    {
+      "start": 431.32,
+      "end": 431.6,
+      "text": "B: , so"
+    },
+    {
+      "start": 431.38,
+      "end": 433.44,
+      "text": "D: he aware that th its his own cha tail hes chasing?"
+    },
+    {
+      "start": 433.83,
+      "end": 440.9,
+      "text": "B: It is. I think it is. He only does it after hes had his dinner and um hell just all of a sudden just get up and start chasing his tail"
+    },
+    {
+      "start": 440.33,
+      "end": 440.47,
+      "text": "D: Hmm."
+    },
+    {
+      "start": 440.9,
+      "end": 441.92,
+      "text": "B: round the living room."
+    },
+    {
+      "start": 442.02,
+      "end": 443.21,
+      "text": "A: Its an after dinner dog then."
+    },
+    {
+      "start": 443.59,
+      "end": 444.34,
+      "text": "B: Yeah, so"
+    },
+    {
+      "start": 444.05,
+      "end": 444.41,
+      "text": "D: Probably when"
+    },
+    {
+      "start": 444.34,
+      "end": 445.26,
+      "text": "B: uh"
+    },
+    {
+      "start": 444.41,
+      "end": 447.35,
+      "text": "D: he was little he got lots of attention for doing it and"
+    },
+    {
+      "start": 447.15,
+      "end": 447.47,
+      "text": "B: Yeah"
+    },
+    {
+      "start": 447.35,
+      "end": 447.54,
+      "text": "D: has"
+    },
+    {
+      "start": 447.47,
+      "end": 448.08,
+      "text": "B: , maybe"
+    },
+    {
+      "start": 447.54,
+      "end": 448.71,
+      "text": "D: forever been conditioned"
+    },
+    {
+      "start": 448.08,
+      "end": 448.08,
+      "text": "B: ."
+    },
+    {
+      "start": 448.71,
+      "end": 448.71,
+      "text": "D: ."
+    },
+    {
+      "start": 449.0,
+      "end": 453.61,
+      "text": "B: Maybe. Right, um where did you find this? Just down here? Yeah."
+    },
+    {
+      "start": 455.51,
+      "end": 456.76,
+      "text": "B: Okay."
+    },
+    {
+      "start": 458.92,
+      "end": 462.97,
+      "text": "B: Um what are we doing next? Uh um."
+    },
+    {
+      "start": 465.51,
+      "end": 470.66,
+      "text": "B: Okay, uh we now need to discuss the project finance. Um"
+    },
+    {
+      "start": 472.41,
+      "end": 488.64,
+      "text": "B: so according to the brief um were gonna be selling this remote control for twenty five Euro, um and were aiming to make fifty million Euro. Um so were gonna be selling this on an international scale. And uh we dont"
+    },
+    {
+      "start": 488.56,
+      "end": 488.91,
+      "text": "D: Kay"
+    },
+    {
+      "start": 488.64,
+      "end": 488.93,
+      "text": "B: want it to"
+    },
+    {
+      "start": 488.91,
+      "end": 488.91,
+      "text": "D: ."
+    },
+    {
+      "start": 488.93,
+      "end": 495.0,
+      "text": "B: cost any more than uh twelve fifty Euros, so fifty percent of the selling price."
+    },
+    {
+      "start": 496.02,
+      "end": 497.6,
+      "text": "D: Um, can we just go over that again?"
+    },
+    {
+      "start": 497.99,
+      "end": 498.46,
+      "text": "B: Sure."
+    },
+    {
+      "start": 499.16,
+      "end": 504.1,
+      "text": "D: Uh, so bas at twel Alright, yeah. Okay."
+    },
+    {
+      "start": 505.28,
+      "end": 508.76,
+      "text": "D: So cost like production cost is"
+    },
+    {
+      "start": 508.17,
+      "end": 508.92,
+      "text": "B: All together"
+    },
+    {
+      "start": 508.76,
+      "end": 509.0,
+      "text": "D: twelve"
+    },
+    {
+      "start": 508.92,
+      "end": 508.92,
+      "text": "B: ."
+    },
+    {
+      "start": 509.0,
+      "end": 514.0,
+      "text": "D: fifty, but selling price is is that wholesale or retail? Like on the shelf."
+    },
+    {
+      "start": 515.16,
+      "end": 518.35,
+      "text": "B: Um I dunno. I imagine Thats a good"
+    },
+    {
+      "start": 518.31,
+      "end": 518.59,
+      "text": "D: Our"
+    },
+    {
+      "start": 518.35,
+      "end": 518.91,
+      "text": "B: question"
+    },
+    {
+      "start": 518.59,
+      "end": 519.09,
+      "text": "D: sale"
+    },
+    {
+      "start": 518.91,
+      "end": 518.91,
+      "text": "B: ."
+    },
+    {
+      "start": 519.09,
+      "end": 520.65,
+      "text": "D: our sale anyway"
+    },
+    {
+      "start": 519.67,
+      "end": 520.81,
+      "text": "B: I imagine it probably is our"
+    },
+    {
+      "start": 520.65,
+      "end": 521.09,
+      "text": "D: . Yeah"
+    },
+    {
+      "start": 520.81,
+      "end": 521.13,
+      "text": "B: sale"
+    },
+    {
+      "start": 521.09,
+      "end": 522.24,
+      "text": "D: , okay"
+    },
+    {
+      "start": 521.13,
+      "end": 522.28,
+      "text": "B: actually because its probably"
+    },
+    {
+      "start": 522.24,
+      "end": 522.57,
+      "text": "D: okay"
+    },
+    {
+      "start": 522.28,
+      "end": 522.6,
+      "text": "B: up to"
+    },
+    {
+      "start": 522.57,
+      "end": 522.57,
+      "text": "D: ."
+    },
+    {
+      "start": 522.6,
+      "end": 522.91,
+      "text": "B: the"
+    },
+    {
+      "start": 524.21,
+      "end": 526.94,
+      "text": "B: the um the retailer to uh"
+    },
+    {
+      "start": 526.79,
+      "end": 527.05,
+      "text": "D: Okay"
+    },
+    {
+      "start": 526.94,
+      "end": 527.21,
+      "text": "B: sell"
+    },
+    {
+      "start": 527.05,
+      "end": 527.05,
+      "text": "D: ."
+    },
+    {
+      "start": 527.21,
+      "end": 529.56,
+      "text": "B: it for whatever price they want"
+    },
+    {
+      "start": 528.9,
+      "end": 529.14,
+      "text": "D: Mm-hmm."
+    },
+    {
+      "start": 529.56,
+      "end": 530.2,
+      "text": "B: . Um."
+    },
+    {
+      "start": 531.58,
+      "end": 531.81,
+      "text": "D: Alright."
+    },
+    {
+      "start": 531.83,
+      "end": 538.19,
+      "text": "B: But I I dont know, I mean do you think the fact that its going to be sold internationally will have a bearing on how we design it at all?"
+    },
+    {
+      "start": 538.77,
+      "end": 539.13,
+      "text": "D: Yes."
+    },
+    {
+      "start": 539.31,
+      "end": 541.17,
+      "text": "B: Think it will"
+    },
+    {
+      "start": 540.69,
+      "end": 540.94,
+      "text": "D: Mm-hmm."
+    },
+    {
+      "start": 541.17,
+      "end": 542.15,
+      "text": "B: ? Um."
+    },
+    {
+      "start": 543.86,
+      "end": 544.12,
+      "text": "D: Mm-hmm."
+    },
+    {
+      "start": 545.43,
+      "end": 546.06,
+      "text": "B: Hmm."
+    },
+    {
+      "start": 548.28,
+      "end": 554.28,
+      "text": "D: Well right away Im wondering if theres um th th uh, like with D_V_D_ players, if there are zones"
+    },
+    {
+      "start": 553.78,
+      "end": 554.46,
+      "text": "B: Oh yeah"
+    },
+    {
+      "start": 554.28,
+      "end": 555.01,
+      "text": "D: . Um"
+    },
+    {
+      "start": 554.46,
+      "end": 555.06,
+      "text": "B: , regions and"
+    },
+    {
+      "start": 555.01,
+      "end": 555.52,
+      "text": "D: f"
+    },
+    {
+      "start": 555.06,
+      "end": 556.62,
+      "text": "B: stuff, yeah"
+    },
+    {
+      "start": 555.52,
+      "end": 557.41,
+      "text": "D: frequencies or something"
+    },
+    {
+      "start": 556.62,
+      "end": 557.56,
+      "text": "B: . Yeah"
+    },
+    {
+      "start": 557.41,
+      "end": 558.44,
+      "text": "D: um"
+    },
+    {
+      "start": 557.56,
+      "end": 558.06,
+      "text": "B: . Okay."
+    },
+    {
+      "start": 558.44,
+      "end": 565.35,
+      "text": "D: as well as uh characters, um different uh keypad styles and s symbols"
+    },
+    {
+      "start": 565.05,
+      "end": 565.32,
+      "text": "A: Hmm"
+    },
+    {
+      "start": 565.13,
+      "end": 565.93,
+      "text": "B: Yeah"
+    },
+    {
+      "start": 565.32,
+      "end": 565.32,
+      "text": "A: ."
+    },
+    {
+      "start": 565.35,
+      "end": 565.35,
+      "text": "D: ."
+    },
+    {
+      "start": 565.93,
+      "end": 566.23,
+      "text": "B: . Well for"
+    },
+    {
+      "start": 566.17,
+      "end": 566.7,
+      "text": "D: Um"
+    },
+    {
+      "start": 566.23,
+      "end": 566.84,
+      "text": "B: a remote control"
+    },
+    {
+      "start": 566.7,
+      "end": 566.7,
+      "text": "D: ."
+    },
+    {
+      "start": 566.84,
+      "end": 568.63,
+      "text": "B: , do you think that will be I suppose"
+    },
+    {
+      "start": 568.46,
+      "end": 568.66,
+      "text": "D: I dont"
+    },
+    {
+      "start": 568.63,
+      "end": 568.81,
+      "text": "B: its"
+    },
+    {
+      "start": 568.66,
+      "end": 568.83,
+      "text": "D: know"
+    },
+    {
+      "start": 568.81,
+      "end": 569.16,
+      "text": "B: depends"
+    },
+    {
+      "start": 568.83,
+      "end": 568.83,
+      "text": "D: ."
+    },
+    {
+      "start": 569.16,
+      "end": 571.01,
+      "text": "B: on how complicated our remote control is."
+    },
+    {
+      "start": 571.22,
+      "end": 571.58,
+      "text": "D: Yeah."
+    },
+    {
+      "start": 571.74,
+      "end": 580.21,
+      "text": "A: It does make sense from maybe the design point of view cause you have more complicated characters like European languages, then you need more buttons."
+    },
+    {
+      "start": 580.42,
+      "end": 581.33,
+      "text": "B: Yeah"
+    },
+    {
+      "start": 580.66,
+      "end": 580.94,
+      "text": "D: Yeah."
+    },
+    {
+      "start": 581.3,
+      "end": 581.96,
+      "text": "A: So"
+    },
+    {
+      "start": 581.33,
+      "end": 583.04,
+      "text": "B: , yeah"
+    },
+    {
+      "start": 581.96,
+      "end": 582.52,
+      "text": "A: , possibly"
+    },
+    {
+      "start": 582.33,
+      "end": 583.5,
+      "text": "D: Yeah"
+    },
+    {
+      "start": 582.52,
+      "end": 582.52,
+      "text": "A: ."
+    },
+    {
+      "start": 583.04,
+      "end": 583.9,
+      "text": "B: . Okay"
+    },
+    {
+      "start": 583.5,
+      "end": 584.13,
+      "text": "D: . And then a"
+    },
+    {
+      "start": 583.9,
+      "end": 583.9,
+      "text": "B: ."
+    },
+    {
+      "start": 584.13,
+      "end": 588.82,
+      "text": "D: and then al the other thing international is on top of the price. Im thinking"
+    },
+    {
+      "start": 591.0,
+      "end": 596.78,
+      "text": "D: the price might might appeal to a certain market in one region, whereas in another itll be different, so"
+    },
+    {
+      "start": 597.79,
+      "end": 598.37,
+      "text": "B: What, just like"
+    },
+    {
+      "start": 598.26,
+      "end": 598.45,
+      "text": "D: Just"
+    },
+    {
+      "start": 598.37,
+      "end": 598.48,
+      "text": "B: in"
+    },
+    {
+      "start": 598.45,
+      "end": 598.51,
+      "text": "D: a"
+    },
+    {
+      "start": 598.48,
+      "end": 598.85,
+      "text": "B: terms"
+    },
+    {
+      "start": 598.51,
+      "end": 599.01,
+      "text": "D: chara just"
+    },
+    {
+      "start": 598.85,
+      "end": 599.18,
+      "text": "B: of like"
+    },
+    {
+      "start": 599.01,
+      "end": 599.73,
+      "text": "D: a characteristic"
+    },
+    {
+      "start": 599.18,
+      "end": 599.74,
+      "text": "B: the wealth of the"
+    },
+    {
+      "start": 599.73,
+      "end": 599.88,
+      "text": "D: of"
+    },
+    {
+      "start": 599.74,
+      "end": 600.43,
+      "text": "B: country"
+    },
+    {
+      "start": 599.88,
+      "end": 600.01,
+      "text": "D: the"
+    },
+    {
+      "start": 600.43,
+      "end": 601.18,
+      "text": "B: ? Like how"
+    },
+    {
+      "start": 601.09,
+      "end": 601.65,
+      "text": "D: Just"
+    },
+    {
+      "start": 601.18,
+      "end": 603.05,
+      "text": "B: much money people have to spend on things"
+    },
+    {
+      "start": 602.87,
+      "end": 603.27,
+      "text": "D: Or just"
+    },
+    {
+      "start": 603.05,
+      "end": 603.43,
+      "text": "B: like"
+    },
+    {
+      "start": 603.27,
+      "end": 604.08,
+      "text": "D: like"
+    },
+    {
+      "start": 603.43,
+      "end": 603.43,
+      "text": "B: ?"
+    },
+    {
+      "start": 604.08,
+      "end": 615.98,
+      "text": "D: , basic product podi positioning, the twenty five Euro remote control might be a big hit in London, might not be such a big hit in Greece, who knows"
+    },
+    {
+      "start": 615.74,
+      "end": 616.01,
+      "text": "B: Aye, I"
+    },
+    {
+      "start": 615.98,
+      "end": 616.26,
+      "text": "D: , something"
+    },
+    {
+      "start": 616.01,
+      "end": 616.3,
+      "text": "B: see what"
+    },
+    {
+      "start": 616.26,
+      "end": 616.39,
+      "text": "D: like"
+    },
+    {
+      "start": 616.3,
+      "end": 616.41,
+      "text": "B: you"
+    },
+    {
+      "start": 616.39,
+      "end": 616.77,
+      "text": "D: that"
+    },
+    {
+      "start": 616.41,
+      "end": 616.91,
+      "text": "B: mean"
+    },
+    {
+      "start": 616.77,
+      "end": 616.94,
+      "text": "D: , yeah"
+    },
+    {
+      "start": 616.91,
+      "end": 617.28,
+      "text": "B: , yeah"
+    },
+    {
+      "start": 616.94,
+      "end": 616.94,
+      "text": "D: ."
+    },
+    {
+      "start": 617.28,
+      "end": 617.28,
+      "text": "B: ."
+    },
+    {
+      "start": 619.01,
+      "end": 620.64,
+      "text": "B: Marketing. Good marketing"
+    },
+    {
+      "start": 620.48,
+      "end": 620.64,
+      "text": "D: Yep"
+    },
+    {
+      "start": 620.64,
+      "end": 621.09,
+      "text": "B: thoughts"
+    },
+    {
+      "start": 620.64,
+      "end": 620.64,
+      "text": "D: ."
+    },
+    {
+      "start": 621.09,
+      "end": 624.87,
+      "text": "B: . Oh gosh, I should be writing all this down. Um."
+    },
+    {
+      "start": 655.45,
+      "end": 660.71,
+      "text": "D: Right away Im making some kind of assumptions about what what information were given here"
+    },
+    {
+      "start": 660.7,
+      "end": 661.22,
+      "text": "B: Mm"
+    },
+    {
+      "start": 660.71,
+      "end": 662.11,
+      "text": "D: , thinking"
+    },
+    {
+      "start": 661.22,
+      "end": 661.22,
+      "text": "B: ."
+    },
+    {
+      "start": 662.11,
+      "end": 665.64,
+      "text": "D: , kay trendy probably means something other than just basic"
+    },
+    {
+      "start": 665.36,
+      "end": 665.84,
+      "text": "B: Yeah"
+    },
+    {
+      "start": 665.64,
+      "end": 665.95,
+      "text": "D: , something"
+    },
+    {
+      "start": 665.84,
+      "end": 665.84,
+      "text": "B: ."
+    },
+    {
+      "start": 665.95,
+      "end": 669.16,
+      "text": "D: other than just standard. Um"
+    },
+    {
+      "start": 670.31,
+      "end": 677.31,
+      "text": "D: so Im wondering right away, is selling twenty five Euros, is that sort of the thi is this gonna to be like the premium product kinda"
+    },
+    {
+      "start": 677.15,
+      "end": 677.5,
+      "text": "B: Yeah"
+    },
+    {
+      "start": 677.31,
+      "end": 677.5,
+      "text": "D: thing"
+    },
+    {
+      "start": 677.5,
+      "end": 677.66,
+      "text": "B: , yeah"
+    },
+    {
+      "start": 677.5,
+      "end": 677.53,
+      "text": "D: or"
+    },
+    {
+      "start": 677.66,
+      "end": 680.53,
+      "text": "B: . Like how much does, you know, a remote control cost"
+    },
+    {
+      "start": 680.52,
+      "end": 680.81,
+      "text": "D: Uh-huh"
+    },
+    {
+      "start": 680.53,
+      "end": 680.53,
+      "text": "B: ."
+    },
+    {
+      "start": 680.81,
+      "end": 680.81,
+      "text": "D: ."
+    },
+    {
+      "start": 681.66,
+      "end": 683.81,
+      "text": "B: Well twenty five Euro, I mean thats um"
+    },
+    {
+      "start": 684.9,
+      "end": 687.81,
+      "text": "B: thats about like eighteen pounds or something, isnt it"
+    },
+    {
+      "start": 687.72,
+      "end": 688.11,
+      "text": "D: Mm-hmm"
+    },
+    {
+      "start": 687.81,
+      "end": 688.31,
+      "text": "B: ? Or no, is"
+    },
+    {
+      "start": 688.11,
+      "end": 688.11,
+      "text": "D: ."
+    },
+    {
+      "start": 688.31,
+      "end": 690.16,
+      "text": "B: it as much as that? Sixteen"
+    },
+    {
+      "start": 689.77,
+      "end": 689.98,
+      "text": "D: Yep."
+    },
+    {
+      "start": 690.16,
+      "end": 691.58,
+      "text": "B: seventeen eighteen pounds"
+    },
+    {
+      "start": 691.16,
+      "end": 691.82,
+      "text": "D: Yeah, Id say so"
+    },
+    {
+      "start": 691.58,
+      "end": 691.58,
+      "text": "B: ."
+    },
+    {
+      "start": 691.82,
+      "end": 691.97,
+      "text": "D: , yeah."
+    },
+    {
+      "start": 692.42,
+      "end": 696.52,
+      "text": "B: Um, I dunno, Ive never bought a remote control, so I dont"
+    },
+    {
+      "start": 696.23,
+      "end": 696.58,
+      "text": "D: No"
+    },
+    {
+      "start": 696.52,
+      "end": 696.66,
+      "text": "B: know"
+    },
+    {
+      "start": 696.58,
+      "end": 696.58,
+      "text": "D: ."
+    },
+    {
+      "start": 696.66,
+      "end": 697.99,
+      "text": "B: how how good a remote"
+    },
+    {
+      "start": 697.98,
+      "end": 699.19,
+      "text": "D: Yeah"
+    },
+    {
+      "start": 697.99,
+      "end": 699.52,
+      "text": "B: control that would get you"
+    },
+    {
+      "start": 699.19,
+      "end": 702.01,
+      "text": "D: , yeah"
+    },
+    {
+      "start": 699.52,
+      "end": 700.41,
+      "text": "B: . Um."
+    },
+    {
+      "start": 702.01,
+      "end": 702.01,
+      "text": "D: ."
+    },
+    {
+      "start": 702.02,
+      "end": 704.11,
+      "text": "B: But yeah, I suppose it has to look kind of cool"
+    },
+    {
+      "start": 704.03,
+      "end": 704.41,
+      "text": "D: Mm-hmm"
+    },
+    {
+      "start": 704.11,
+      "end": 704.49,
+      "text": "B: and"
+    },
+    {
+      "start": 704.41,
+      "end": 704.41,
+      "text": "D: ."
+    },
+    {
+      "start": 704.49,
+      "end": 705.01,
+      "text": "B: gimmicky."
+    },
+    {
+      "start": 707.1,
+      "end": 710.07,
+      "text": "B: Um right, okay."
+    },
+    {
+      "start": 711.43,
+      "end": 721.44,
+      "text": "B: Let me just scoot on ahead here. Okay. Um well d Does anybody have anything to add to uh to the finance issue at all?"
+    },
+    {
+      "start": 722.77,
+      "end": 722.89,
+      "text": "D: Do"
+    },
+    {
+      "start": 722.81,
+      "end": 723.0,
+      "text": "B: Thin"
+    },
+    {
+      "start": 722.89,
+      "end": 727.01,
+      "text": "D: we have any other background information on like how that compares to other"
+    },
+    {
+      "start": 727.65,
+      "end": 728.54,
+      "text": "B: No, actually. That"
+    },
+    {
+      "start": 728.35,
+      "end": 728.78,
+      "text": "D: other"
+    },
+    {
+      "start": 728.54,
+      "end": 730.97,
+      "text": "B: would be useful, though, wouldnt it, if you knew like"
+    },
+    {
+      "start": 730.73,
+      "end": 731.07,
+      "text": "D: Yeah"
+    },
+    {
+      "start": 730.97,
+      "end": 731.2,
+      "text": "B: what"
+    },
+    {
+      "start": 731.07,
+      "end": 731.07,
+      "text": "D: ."
+    },
+    {
+      "start": 731.2,
+      "end": 732.62,
+      "text": "B: your money would get you"
+    },
+    {
+      "start": 732.32,
+      "end": 732.54,
+      "text": "A: Hmm."
+    },
+    {
+      "start": 732.62,
+      "end": 732.87,
+      "text": "B: now."
+    },
+    {
+      "start": 734.73,
+      "end": 735.08,
+      "text": "D: Mm-hmm."
+    },
+    {
+      "start": 735.11,
+      "end": 735.7,
+      "text": "B: Mm-hmm."
+    },
+    {
+      "start": 753.67,
+      "end": 767.74,
+      "text": "D: Yeah, interesting thing about discussing um production of a remote control for me is that l as you point out, I just dont think of remote controls as somethin something people consciously assess in their purchasing habits"
+    },
+    {
+      "start": 767.69,
+      "end": 768.01,
+      "text": "B: Yeah"
+    },
+    {
+      "start": 767.74,
+      "end": 768.52,
+      "text": "D: . Its just"
+    },
+    {
+      "start": 768.01,
+      "end": 768.25,
+      "text": "B: , yeah."
+    },
+    {
+      "start": 768.52,
+      "end": 772.49,
+      "text": "D: like getting shoelaces with shoes or something"
+    },
+    {
+      "start": 772.01,
+      "end": 772.14,
+      "text": "B: Oh."
+    },
+    {
+      "start": 772.49,
+      "end": 772.82,
+      "text": "D: . It just"
+    },
+    {
+      "start": 772.8,
+      "end": 773.06,
+      "text": "B: Five"
+    },
+    {
+      "start": 772.82,
+      "end": 773.1,
+      "text": "D: comes"
+    },
+    {
+      "start": 773.06,
+      "end": 773.33,
+      "text": "B: minutes"
+    },
+    {
+      "start": 773.1,
+      "end": 773.41,
+      "text": "D: along"
+    },
+    {
+      "start": 773.33,
+      "end": 773.45,
+      "text": "B: to"
+    },
+    {
+      "start": 773.41,
+      "end": 773.41,
+      "text": "D: ."
+    },
+    {
+      "start": 773.45,
+      "end": 776.97,
+      "text": "B: end of meeting. Oh, okay. Were a bit behind"
+    },
+    {
+      "start": 776.12,
+      "end": 777.67,
+      "text": "D: Do you know what I mean"
+    },
+    {
+      "start": 776.97,
+      "end": 776.97,
+      "text": "B: ."
+    },
+    {
+      "start": 777.32,
+      "end": 777.89,
+      "text": "C: Yeah"
+    },
+    {
+      "start": 777.67,
+      "end": 777.81,
+      "text": "D: ? Like"
+    },
+    {
+      "start": 777.7,
+      "end": 778.02,
+      "text": "A: Yeah"
+    },
+    {
+      "start": 777.81,
+      "end": 778.05,
+      "text": "D: so"
+    },
+    {
+      "start": 777.89,
+      "end": 777.89,
+      "text": "C: ."
+    },
+    {
+      "start": 778.02,
+      "end": 778.02,
+      "text": "A: ."
+    },
+    {
+      "start": 778.05,
+      "end": 792.6,
+      "text": "D: sort of like how do you I I mean one one way of looking at it would be, well the people producing television sets, maybe they have to buy remote controls. Or another way is maybe people who have T_V_ sets are really fed up with their remote control and they really want"
+    },
+    {
+      "start": 792.52,
+      "end": 792.62,
+      "text": "C: I"
+    },
+    {
+      "start": 792.6,
+      "end": 792.69,
+      "text": "D: a"
+    },
+    {
+      "start": 792.62,
+      "end": 792.73,
+      "text": "C: know"
+    },
+    {
+      "start": 792.69,
+      "end": 792.94,
+      "text": "D: better"
+    },
+    {
+      "start": 792.73,
+      "end": 793.22,
+      "text": "C: um"
+    },
+    {
+      "start": 792.94,
+      "end": 793.63,
+      "text": "D: one or something."
+    },
+    {
+      "start": 794.52,
+      "end": 794.58,
+      "text": "C: My"
+    },
+    {
+      "start": 794.53,
+      "end": 794.97,
+      "text": "D: But"
+    },
+    {
+      "start": 794.58,
+      "end": 800.11,
+      "text": "C: parents went out and bought um remote controls because um they got fed up of having four or five different remote controls for each things"
+    },
+    {
+      "start": 799.88,
+      "end": 800.71,
+      "text": "D: Right"
+    },
+    {
+      "start": 800.11,
+      "end": 801.38,
+      "text": "C: the house"
+    },
+    {
+      "start": 800.71,
+      "end": 801.75,
+      "text": "D: . Right"
+    },
+    {
+      "start": 801.38,
+      "end": 801.79,
+      "text": "C: . So um"
+    },
+    {
+      "start": 801.75,
+      "end": 802.04,
+      "text": "D: . Okay"
+    },
+    {
+      "start": 801.79,
+      "end": 802.1,
+      "text": "C: for them"
+    },
+    {
+      "start": 802.04,
+      "end": 802.2,
+      "text": "D: so"
+    },
+    {
+      "start": 802.1,
+      "end": 804.33,
+      "text": "C: it was just how many devices control."
+    },
+    {
+      "start": 804.47,
+      "end": 807.03,
+      "text": "D: Right, so in function one of the priorities might be"
+    },
+    {
+      "start": 806.46,
+      "end": 806.98,
+      "text": "B: Yeah."
+    },
+    {
+      "start": 807.03,
+      "end": 810.39,
+      "text": "D: to combine as many uses"
+    },
+    {
+      "start": 811.51,
+      "end": 815.56,
+      "text": "B: Right, so do you think that should be like a main design aim of our remote control d you know"
+    },
+    {
+      "start": 814.98,
+      "end": 815.81,
+      "text": "D: I think so"
+    },
+    {
+      "start": 815.56,
+      "end": 815.94,
+      "text": "B: , do your"
+    },
+    {
+      "start": 815.81,
+      "end": 816.77,
+      "text": "D: . Yeah"
+    },
+    {
+      "start": 815.94,
+      "end": 816.84,
+      "text": "B: your satellite and"
+    },
+    {
+      "start": 816.77,
+      "end": 817.04,
+      "text": "D: , yeah"
+    },
+    {
+      "start": 816.84,
+      "end": 817.66,
+      "text": "B: your"
+    },
+    {
+      "start": 817.04,
+      "end": 817.04,
+      "text": "D: ."
+    },
+    {
+      "start": 817.66,
+      "end": 818.58,
+      "text": "B: regular telly and"
+    },
+    {
+      "start": 818.45,
+      "end": 818.67,
+      "text": "D: Yeah"
+    },
+    {
+      "start": 818.58,
+      "end": 818.7,
+      "text": "B: your"
+    },
+    {
+      "start": 818.67,
+      "end": 818.67,
+      "text": "D: ."
+    },
+    {
+      "start": 818.7,
+      "end": 820.83,
+      "text": "B: V_C_R_ and everything"
+    },
+    {
+      "start": 819.79,
+      "end": 821.05,
+      "text": "D: Well like um"
+    },
+    {
+      "start": 820.83,
+      "end": 820.83,
+      "text": "B: ?"
+    },
+    {
+      "start": 821.05,
+      "end": 833.28,
+      "text": "D: , maybe what we could use is a sort of like a example of a successful other piece technology is palm palm pilots. Theyre gone from being just like little sort of scribble boards to cameras, M_P_ three players"
+    },
+    {
+      "start": 832.76,
+      "end": 833.2,
+      "text": "B: Mm-hmm."
+    },
+    {
+      "start": 833.28,
+      "end": 834.09,
+      "text": "D: , telephones,"
+    },
+    {
+      "start": 835.22,
+      "end": 840.31,
+      "text": "D: everything, agenda. So, like, I wonder if we might add something new to the to the remote control"
+    },
+    {
+      "start": 840.25,
+      "end": 840.69,
+      "text": "B: Yeah"
+    },
+    {
+      "start": 840.31,
+      "end": 840.91,
+      "text": "D: market, such"
+    },
+    {
+      "start": 840.69,
+      "end": 840.69,
+      "text": "B: ."
+    },
+    {
+      "start": 840.91,
+      "end": 844.06,
+      "text": "D: as the lighting in your house, or um"
+    },
+    {
+      "start": 843.99,
+      "end": 849.17,
+      "text": "B: Or even like, you know, notes about um what you wanna watch. Like you might put in there oh I want"
+    },
+    {
+      "start": 849.08,
+      "end": 849.78,
+      "text": "D: Yeah"
+    },
+    {
+      "start": 849.17,
+      "end": 849.93,
+      "text": "B: to watch such and such"
+    },
+    {
+      "start": 849.78,
+      "end": 851.06,
+      "text": "D: , yeah"
+    },
+    {
+      "start": 849.93,
+      "end": 851.55,
+      "text": "B: and look a Oh thats a good idea"
+    },
+    {
+      "start": 851.06,
+      "end": 851.42,
+      "text": "D: . An"
+    },
+    {
+      "start": 851.55,
+      "end": 853.03,
+      "text": "B: . So extra functionalities"
+    },
+    {
+      "start": 852.79,
+      "end": 853.54,
+      "text": "D: Yeah"
+    },
+    {
+      "start": 853.03,
+      "end": 853.03,
+      "text": "B: ."
+    },
+    {
+      "start": 853.54,
+      "end": 866.91,
+      "text": "D: . Like, p personally for me, at home Ive Ive combined the um the audio video of my television set and my D_V_D_ player and my C_D_ player. So they w all work actually function together but I have different remote controls for each of them"
+    },
+    {
+      "start": 866.59,
+      "end": 867.24,
+      "text": "B: Mm-hmm"
+    },
+    {
+      "start": 866.91,
+      "end": 867.4,
+      "text": "D: . So its"
+    },
+    {
+      "start": 867.24,
+      "end": 867.24,
+      "text": "B: ."
+    },
+    {
+      "start": 867.4,
+      "end": 870.27,
+      "text": "D: sort of ironic that that then theyre in there"
+    },
+    {
+      "start": 872.03,
+      "end": 872.56,
+      "text": "D: um"
+    },
+    {
+      "start": 874.02,
+      "end": 877.11,
+      "text": "D: you know, the sound and everything its just one system. But each ones"
+    },
+    {
+      "start": 876.88,
+      "end": 877.46,
+      "text": "B: Hmm"
+    },
+    {
+      "start": 877.11,
+      "end": 877.53,
+      "text": "D: got its own"
+    },
+    {
+      "start": 877.46,
+      "end": 877.46,
+      "text": "B: ."
+    },
+    {
+      "start": 877.53,
+      "end": 877.77,
+      "text": "D: little"
+    },
+    {
+      "start": 878.95,
+      "end": 879.22,
+      "text": "D: part."
+    },
+    {
+      "start": 883.05,
+      "end": 902.62,
+      "text": "B: Um okay, uh Id wel were gonna have to wrap up pretty quickly in the next couple of minutes. Um Ill just check weve nothing else. Okay. Um so anything else anybody wants to add about what they dont like about remote controls theyve used, what they would really like to be part of this new one at all?"
+    },
+    {
+      "start": 903.08,
+      "end": 903.98,
+      "text": "A: And you keep losing them."
+    },
+    {
+      "start": 904.6,
+      "end": 904.95,
+      "text": "B: You keep"
+    },
+    {
+      "start": 904.75,
+      "end": 905.26,
+      "text": "D: Mm"
+    },
+    {
+      "start": 904.95,
+      "end": 905.3,
+      "text": "B: losing"
+    },
+    {
+      "start": 905.26,
+      "end": 905.26,
+      "text": "D: ."
+    },
+    {
+      "start": 905.3,
+      "end": 906.08,
+      "text": "B: them. Okay."
+    },
+    {
+      "start": 906.45,
+      "end": 907.57,
+      "text": "A: Finding them is really"
+    },
+    {
+      "start": 907.47,
+      "end": 908.84,
+      "text": "D: Mm"
+    },
+    {
+      "start": 907.57,
+      "end": 909.23,
+      "text": "A: a pain, you know. I"
+    },
+    {
+      "start": 908.84,
+      "end": 909.26,
+      "text": "D: . Mm"
+    },
+    {
+      "start": 909.23,
+      "end": 909.48,
+      "text": "A: mean"
+    },
+    {
+      "start": 909.26,
+      "end": 909.26,
+      "text": "D: ."
+    },
+    {
+      "start": 909.48,
+      "end": 911.33,
+      "text": "A: its usually quite small, or when you want"
+    },
+    {
+      "start": 911.1,
+      "end": 911.79,
+      "text": "D: Mm-hmm"
+    },
+    {
+      "start": 911.33,
+      "end": 912.03,
+      "text": "A: it right, it slipped"
+    },
+    {
+      "start": 911.79,
+      "end": 912.1,
+      "text": "D: . Mm-hmm"
+    },
+    {
+      "start": 912.03,
+      "end": 912.26,
+      "text": "A: behind"
+    },
+    {
+      "start": 912.1,
+      "end": 912.1,
+      "text": "D: ."
+    },
+    {
+      "start": 912.26,
+      "end": 913.4,
+      "text": "A: the couch or its"
+    },
+    {
+      "start": 913.17,
+      "end": 914.71,
+      "text": "B: Yeah"
+    },
+    {
+      "start": 913.22,
+      "end": 913.58,
+      "text": "D: Yeah"
+    },
+    {
+      "start": 913.4,
+      "end": 913.6,
+      "text": "A: kicked"
+    },
+    {
+      "start": 913.58,
+      "end": 913.58,
+      "text": "D: ."
+    },
+    {
+      "start": 913.6,
+      "end": 914.44,
+      "text": "A: under the table."
+    },
+    {
+      "start": 914.71,
+      "end": 915.17,
+      "text": "B: . W"
+    },
+    {
+      "start": 914.77,
+      "end": 915.13,
+      "text": "D: Yeah."
+    },
+    {
+      "start": 915.17,
+      "end": 915.45,
+      "text": "B: You get"
+    },
+    {
+      "start": 915.45,
+      "end": 915.63,
+      "text": "A: You"
+    },
+    {
+      "start": 915.45,
+      "end": 915.65,
+      "text": "B: those"
+    },
+    {
+      "start": 915.63,
+      "end": 916.11,
+      "text": "A: know"
+    },
+    {
+      "start": 915.65,
+      "end": 916.12,
+      "text": "B: ones where you"
+    },
+    {
+      "start": 916.11,
+      "end": 916.11,
+      "text": "A: ."
+    },
+    {
+      "start": 916.12,
+      "end": 916.63,
+      "text": "B: can"
+    },
+    {
+      "start": 916.12,
+      "end": 916.71,
+      "text": "D: Thats just really"
+    },
+    {
+      "start": 916.63,
+      "end": 916.8,
+      "text": "B: , if"
+    },
+    {
+      "start": 916.71,
+      "end": 916.83,
+      "text": "D: good"
+    },
+    {
+      "start": 916.8,
+      "end": 916.9,
+      "text": "B: you"
+    },
+    {
+      "start": 916.83,
+      "end": 916.97,
+      "text": "D: id"
+    },
+    {
+      "start": 916.9,
+      "end": 920.04,
+      "text": "B: like, whistle or make a really high pitched noise they beep"
+    },
+    {
+      "start": 919.28,
+      "end": 919.69,
+      "text": "D: Yep."
+    },
+    {
+      "start": 920.04,
+      "end": 922.53,
+      "text": "B: . There I mean is that something wed want to include, do you think?"
+    },
+    {
+      "start": 924.35,
+      "end": 925.74,
+      "text": "D: Uh"
+    },
+    {
+      "start": 925.37,
+      "end": 926.64,
+      "text": "B: Dunno"
+    },
+    {
+      "start": 925.74,
+      "end": 927.64,
+      "text": "D: , sure"
+    },
+    {
+      "start": 926.64,
+      "end": 927.4,
+      "text": "B: . Okay maybe."
+    },
+    {
+      "start": 927.64,
+      "end": 937.36,
+      "text": "D: . I remember when the first remote control my my family had was on a cable. Actually had a cable between it and the T_V_ and big like buttons that sort of like, like on a blender or something"
+    },
+    {
+      "start": 937.0,
+      "end": 937.62,
+      "text": "B: My goodness"
+    },
+    {
+      "start": 937.36,
+      "end": 937.77,
+      "text": "D: . And"
+    },
+    {
+      "start": 937.62,
+      "end": 937.62,
+      "text": "B: ."
+    },
+    {
+      "start": 937.77,
+      "end": 946.4,
+      "text": "D: um, you know, when I think about what they are now, its better, but actually its still kind of, I dunno, like a massive junky thing on the table"
+    },
+    {
+      "start": 946.26,
+      "end": 946.56,
+      "text": "B: Still"
+    },
+    {
+      "start": 946.4,
+      "end": 946.61,
+      "text": "D: . Maybe"
+    },
+    {
+      "start": 946.56,
+      "end": 946.8,
+      "text": "B: feels"
+    },
+    {
+      "start": 946.61,
+      "end": 946.94,
+      "text": "D: we could"
+    },
+    {
+      "start": 946.8,
+      "end": 947.01,
+      "text": "B: quite"
+    },
+    {
+      "start": 946.94,
+      "end": 947.24,
+      "text": "D: think"
+    },
+    {
+      "start": 947.01,
+      "end": 948.04,
+      "text": "B: primitive"
+    },
+    {
+      "start": 947.24,
+      "end": 948.61,
+      "text": "D: about how"
+    },
+    {
+      "start": 948.04,
+      "end": 948.04,
+      "text": "B: ."
+    },
+    {
+      "start": 948.61,
+      "end": 951.49,
+      "text": "D: , could be more, you know, streamlined"
+    },
+    {
+      "start": 951.41,
+      "end": 951.58,
+      "text": "B: Maybe"
+    },
+    {
+      "start": 951.49,
+      "end": 952.63,
+      "text": "D: . S"
+    },
+    {
+      "start": 951.58,
+      "end": 952.78,
+      "text": "B: like a touch screen or something?"
+    },
+    {
+      "start": 953.06,
+      "end": 954.2,
+      "text": "D: Something like that, yeah"
+    },
+    {
+      "start": 954.09,
+      "end": 954.42,
+      "text": "B: Okay"
+    },
+    {
+      "start": 954.2,
+      "end": 954.63,
+      "text": "D: . Or whatever"
+    },
+    {
+      "start": 954.42,
+      "end": 954.42,
+      "text": "B: ."
+    },
+    {
+      "start": 954.63,
+      "end": 956.35,
+      "text": "D: would be technologically reasonable."
+    },
+    {
+      "start": 956.36,
+      "end": 957.57,
+      "text": "B: Uh-huh, okay. Well"
+    },
+    {
+      "start": 957.54,
+      "end": 957.64,
+      "text": "D: Cause"
+    },
+    {
+      "start": 957.57,
+      "end": 957.81,
+      "text": "B: I guess"
+    },
+    {
+      "start": 957.64,
+      "end": 957.91,
+      "text": "D: it could"
+    },
+    {
+      "start": 957.81,
+      "end": 958.0,
+      "text": "B: thats"
+    },
+    {
+      "start": 957.91,
+      "end": 958.07,
+      "text": "D: b"
+    },
+    {
+      "start": 958.0,
+      "end": 958.12,
+      "text": "B: up"
+    },
+    {
+      "start": 958.07,
+      "end": 958.16,
+      "text": "D: it"
+    },
+    {
+      "start": 958.12,
+      "end": 958.25,
+      "text": "B: to"
+    },
+    {
+      "start": 958.16,
+      "end": 958.46,
+      "text": "D: could"
+    },
+    {
+      "start": 958.25,
+      "end": 958.83,
+      "text": "B: our industrial"
+    },
+    {
+      "start": 958.46,
+      "end": 958.9,
+      "text": "D: it could be"
+    },
+    {
+      "start": 958.83,
+      "end": 959.3,
+      "text": "B: designer"
+    },
+    {
+      "start": 958.9,
+      "end": 959.35,
+      "text": "D: that f it"
+    },
+    {
+      "start": 959.3,
+      "end": 959.3,
+      "text": "B: ."
+    },
+    {
+      "start": 959.35,
+      "end": 962.49,
+      "text": "D: could be that functionally that doesnt make it any better, but that just the appeal"
+    },
+    {
+      "start": 962.22,
+      "end": 962.56,
+      "text": "B: It looks"
+    },
+    {
+      "start": 962.49,
+      "end": 962.95,
+      "text": "D: of"
+    },
+    {
+      "start": 962.56,
+      "end": 963.35,
+      "text": "B: better"
+    },
+    {
+      "start": 962.95,
+      "end": 963.35,
+      "text": "D: of not"
+    },
+    {
+      "start": 963.35,
+      "end": 963.35,
+      "text": "B: ."
+    },
+    {
+      "start": 963.35,
+      "end": 969.56,
+      "text": "D: having You know, these days theres a r pe things in peoples homes are becoming more and more like chic, you know"
+    },
+    {
+      "start": 969.0,
+      "end": 969.47,
+      "text": "B: Yeah."
+    },
+    {
+      "start": 969.56,
+      "end": 972.48,
+      "text": "D: . Um, nicer materials and"
+    },
+    {
+      "start": 971.85,
+      "end": 972.39,
+      "text": "B: Okay."
+    },
+    {
+      "start": 972.48,
+      "end": 972.96,
+      "text": "D: might be"
+    },
+    {
+      "start": 975.24,
+      "end": 975.63,
+      "text": "B: Okay"
+    },
+    {
+      "start": 975.57,
+      "end": 975.68,
+      "text": "D: be"
+    },
+    {
+      "start": 975.63,
+      "end": 975.63,
+      "text": "B: ."
+    },
+    {
+      "start": 975.68,
+      "end": 976.83,
+      "text": "D: worth exploring anyway"
+    },
+    {
+      "start": 976.66,
+      "end": 976.73,
+      "text": "C: Uh."
+    },
+    {
+      "start": 976.83,
+      "end": 976.83,
+      "text": "D: ."
+    },
+    {
+      "start": 977.17,
+      "end": 994.14,
+      "text": "B: Right, well um so just to wrap up, the next meetings gonna be in thirty minutes. So thats about um about ten to twelve by my watch. Um so inbetween now and then, um as the industrial designer, youre gonna be working on you know the actual working"
+    },
+    {
+      "start": 993.88,
+      "end": 994.02,
+      "text": "A: Yep."
+    },
+    {
+      "start": 994.14,
+      "end": 1008.75,
+      "text": "B: design of it so y you know what youre doing there. Um for user interface, technical functions, I guess thats you know like what weve been talking about, what itll actually do. Um and uh marketing executive,"
+    },
+    {
+      "start": 1010.02,
+      "end": 1019.31,
+      "text": "B: youll be just thinking about what it actually what, you know, what requirements it has to has to fulfil and youll all get instructions emailed to you, I guess."
+    },
+    {
+      "start": 1019.67,
+      "end": 1020.01,
+      "text": "D: Okay."
+    },
+    {
+      "start": 1021.55,
+      "end": 1022.56,
+      "text": "B: Um."
+    },
+    {
+      "start": 1028.05,
+      "end": 1031.66,
+      "text": "B: Yeah, so its th the functional design stage is next, I guess."
+    },
+    {
+      "start": 1034.47,
+      "end": 1035.27,
+      "text": "B: And uh"
+    },
+    {
+      "start": 1036.47,
+      "end": 1037.69,
+      "text": "B: and thats the end of the meeting."
+    },
+    {
+      "start": 1039.12,
+      "end": 1039.82,
+      "text": "B: So I got"
+    },
+    {
+      "start": 1039.8,
+      "end": 1040.97,
+      "text": "D: Um"
+    },
+    {
+      "start": 1039.82,
+      "end": 1041.02,
+      "text": "B: that little message a lot"
+    },
+    {
+      "start": 1040.97,
+      "end": 1040.97,
+      "text": "D: ."
+    },
+    {
+      "start": 1041.02,
+      "end": 1042.57,
+      "text": "B: sooner than I thought I would, so"
+    },
+    {
+      "start": 1047.17,
+      "end": 1050.09,
+      "text": "D: Before we wrap up, just to make sure were all on the same page here"
+    },
+    {
+      "start": 1049.54,
+      "end": 1050.04,
+      "text": "B: Mm-hmm."
+    },
+    {
+      "start": 1050.09,
+      "end": 1056.51,
+      "text": "D: , um, do we We were given sort of an example of a coffee machine or something"
+    },
+    {
+      "start": 1056.3,
+      "end": 1056.6,
+      "text": "B: Uh-huh"
+    },
+    {
+      "start": 1056.51,
+      "end": 1057.14,
+      "text": "D: , right"
+    },
+    {
+      "start": 1056.6,
+      "end": 1057.68,
+      "text": "B: , yeah"
+    },
+    {
+      "start": 1056.93,
+      "end": 1057.09,
+      "text": "A: Mm-hmm."
+    },
+    {
+      "start": 1057.14,
+      "end": 1057.41,
+      "text": "D: ? Well,"
+    },
+    {
+      "start": 1057.68,
+      "end": 1057.68,
+      "text": "B: ."
+    },
+    {
+      "start": 1058.61,
+      "end": 1059.15,
+      "text": "D: um"
+    },
+    {
+      "start": 1060.99,
+      "end": 1068.9,
+      "text": "D: are we at ma right now on the assumption that our television remote control may have features which go beyond the television? Or are we keeping"
+    },
+    {
+      "start": 1068.76,
+      "end": 1068.8,
+      "text": "B: Th"
+    },
+    {
+      "start": 1068.9,
+      "end": 1073.79,
+      "text": "D: sort of like a a design commitment to television features"
+    },
+    {
+      "start": 1073.56,
+      "end": 1073.97,
+      "text": "B: Okay"
+    },
+    {
+      "start": 1073.79,
+      "end": 1074.1,
+      "text": "D: ? I"
+    },
+    {
+      "start": 1073.97,
+      "end": 1074.39,
+      "text": "B: , well"
+    },
+    {
+      "start": 1074.1,
+      "end": 1074.44,
+      "text": "D: I dont know"
+    },
+    {
+      "start": 1074.39,
+      "end": 1074.64,
+      "text": "B: just"
+    },
+    {
+      "start": 1074.44,
+      "end": 1074.44,
+      "text": "D: ."
+    },
+    {
+      "start": 1074.64,
+      "end": 1076.64,
+      "text": "B: very quickly cause this were supposed to finish now"
+    },
+    {
+      "start": 1076.56,
+      "end": 1077.45,
+      "text": "D: Yep"
+    },
+    {
+      "start": 1076.64,
+      "end": 1078.24,
+      "text": "B: . Um I guess"
+    },
+    {
+      "start": 1077.45,
+      "end": 1078.06,
+      "text": "D: . Yeah, sure."
+    },
+    {
+      "start": 1078.24,
+      "end": 1082.39,
+      "text": "B: thats up to us, I mean you probably want some kind of unique selling point of it"
+    },
+    {
+      "start": 1081.99,
+      "end": 1082.38,
+      "text": "D: Okay."
+    },
+    {
+      "start": 1082.39,
+      "end": 1084.47,
+      "text": "B: , so um"
+    },
+    {
+      "start": 1084.36,
+      "end": 1084.49,
+      "text": "A: I"
+    },
+    {
+      "start": 1084.47,
+      "end": 1084.57,
+      "text": "B: , you"
+    },
+    {
+      "start": 1084.49,
+      "end": 1084.64,
+      "text": "A: think"
+    },
+    {
+      "start": 1084.57,
+      "end": 1084.8,
+      "text": "B: know"
+    },
+    {
+      "start": 1084.64,
+      "end": 1086.91,
+      "text": "A: one factor would be production cost."
+    },
+    {
+      "start": 1086.96,
+      "end": 1087.76,
+      "text": "D: Okay, yeah"
+    },
+    {
+      "start": 1087.57,
+      "end": 1087.86,
+      "text": "A: Because"
+    },
+    {
+      "start": 1087.59,
+      "end": 1088.2,
+      "text": "B: Yeah"
+    },
+    {
+      "start": 1087.76,
+      "end": 1087.76,
+      "text": "D: ."
+    },
+    {
+      "start": 1087.86,
+      "end": 1088.45,
+      "text": "A: theres a cap"
+    },
+    {
+      "start": 1088.2,
+      "end": 1088.2,
+      "text": "B: ."
+    },
+    {
+      "start": 1088.45,
+      "end": 1090.69,
+      "text": "A: there, so um"
+    },
+    {
+      "start": 1089.89,
+      "end": 1090.23,
+      "text": "D: Okay."
+    },
+    {
+      "start": 1090.69,
+      "end": 1094.65,
+      "text": "A: depends on how much you can cram into that price"
+    },
+    {
+      "start": 1093.82,
+      "end": 1094.41,
+      "text": "B: Mm-hmm"
+    },
+    {
+      "start": 1093.83,
+      "end": 1094.13,
+      "text": "D: Okay."
+    },
+    {
+      "start": 1094.41,
+      "end": 1094.41,
+      "text": "B: ."
+    },
+    {
+      "start": 1094.65,
+      "end": 1094.9,
+      "text": "A: . Um."
+    },
+    {
+      "start": 1095.78,
+      "end": 1096.16,
+      "text": "B: Yeah"
+    },
+    {
+      "start": 1096.03,
+      "end": 1096.45,
+      "text": "A: I think"
+    },
+    {
+      "start": 1096.16,
+      "end": 1096.16,
+      "text": "B: ."
+    },
+    {
+      "start": 1096.45,
+      "end": 1098.43,
+      "text": "A: that thats the main factor."
+    },
+    {
+      "start": 1098.51,
+      "end": 1099.43,
+      "text": "B: Okay"
+    },
+    {
+      "start": 1098.52,
+      "end": 1098.85,
+      "text": "D: Okay."
+    },
+    {
+      "start": 1099.43,
+      "end": 1102.48,
+      "text": "B: . Right, okay, well thats thats the end of the meeting, then"
+    },
+    {
+      "start": 1102.4,
+      "end": 1102.86,
+      "text": "D: Alright"
+    },
+    {
+      "start": 1102.48,
+      "end": 1103.2,
+      "text": "B: . Um"
+    },
+    {
+      "start": 1102.86,
+      "end": 1102.86,
+      "text": "D: ."
+    },
+    {
+      "start": 1103.2,
+      "end": 1103.2,
+      "text": "B: ."
+    },
+    {
+      "start": 1104.58,
+      "end": 1109.39,
+      "text": "B: So, uh thank you all for coming"
+    },
+    {
+      "start": 1109.23,
+      "end": 1109.45,
+      "text": "A: Cool"
+    },
+    {
+      "start": 1109.39,
+      "end": 1109.39,
+      "text": "B: ."
+    },
+    {
+      "start": 1109.45,
+      "end": 1109.45,
+      "text": "A: ."
+    }
+  ]
+}

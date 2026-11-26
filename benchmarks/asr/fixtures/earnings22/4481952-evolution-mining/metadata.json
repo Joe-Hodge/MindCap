@@ -1,0 +1,14 @@
+{
+  "file_id": "4481952",
+  "ticker_symbol": "CAHPF",
+  "country_by_ticker": "Australia",
+  "un_defined": "Oceania",
+  "major_dialect_family": "Oceanic",
+  "language_family": "English",
+  "file_length": "3710",
+  "sampling_rate": "24000",
+  "dataset": "distil-whisper/earnings22",
+  "config": "full",
+  "split": "test",
+  "created_utc": "2026-05-07T20:09:50.749668Z"
+}

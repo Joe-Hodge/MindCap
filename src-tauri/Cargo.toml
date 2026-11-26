@@ -1,0 +1,109 @@
+[package]
+name = "mindcap"
+version = "0.1.0"
+description = "Private AI Meeting Notes — local transcription and summarisation"
+authors = ["Joe Hodge"]
+edition = "2021"
+default-run = "mindcap"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[lib]
+# The `_lib` suffix may seem redundant but it is necessary
+# to make the lib name unique and wouldn't conflict with the bin name.
+# This seems to be only an issue on Windows, see https://github.com/rust-lang/cargo/issues/8519
+name = "mindcap_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2.0.0", features = ["tray-icon", "image-png"] }
+tauri-plugin-shell = "2.0.0"
+tauri-plugin-dialog = "2.0.0"
+tauri-plugin-global-shortcut = "2.0.0"
+tauri-plugin-notification = "2.0.0"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tokio = { version = "1.36", features = ["full", "macros"] }
+cpal = "0.15.2"             # Audio Capture (WASAPI/CoreAudio)
+
+hound = "3.5.1"             # WAV file writing
+chrono = "0.4.35"           # Date/Time formatting
+anyhow = "1.0"              # Universal error handling
+dirs = "5.0"                # Platform-specific directory paths
+log = "0.4"                 # Logging
+fern = "0.7"                # File logging
+fs2 = "0.4"                 # File space checking
+which = "6.0"               # Command discovery
+ort = "2.0.0-rc.12"          # ONNX Runtime bindings (speaker embedding)
+ndarray = "0.17"             # Tensor manipulation (matches ort)
+kaldi-native-fbank = "0.1.0" # Kaldi-compatible Fbank feature extraction
+sysinfo = "0.30"            # Hardware analysis
+reqwest = { version = "0.12", features = ["json", "stream", "multipart"] } # HTTP Client for downloading chunks and inference
+arboard = "3.4"             # Clipboard management for dictation
+enigo = "0.2"               # Keystroke simulation for passing dictated text
+futures-util = "0.3"        # Stream extensions
+rand = "0.8"                # Editor.js block ID generation
+base64 = "0.22.0"           # Base64 encoding tools
+tauri-plugin-single-instance = "2.4.1"
+axum = "0.8.8"
+uuid = { version = "1.23.0", features = ["v4"] }
+uiautomation = "0.24"
+llama-cpp-2 = { version = "0.1", optional = true }
+encoding_rs = "0.8"
+rusqlite = { version = "0.33", features = ["bundled", "vtab"] }
+sqlite-vec = "0.1.9"
+tokenizers = "0.22.2"
+bytemuck = { version = "1", features = ["derive"] }
+quick-xml = "0.38"
+libloading = "0.8"
+
+
+[target.'cfg(not(windows))'.dependencies]
+sherpa-onnx = { git = "https://github.com/k2-fsa/sherpa-onnx", tag = "v1.12.36" }
+
+[target.'cfg(windows)'.dependencies]
+# The upstream Windows static archive uses /MT. MindCap uses the dynamic MSVC runtime.
+sherpa-onnx = { git = "https://github.com/k2-fsa/sherpa-onnx", tag = "v1.12.36", default-features = false, features = ["shared"] }
+wmi = "0.13"                # Windows Management Instrumentation (GPU detection)
+windows-sys = { version = "0.59", features = [
+    "Win32_System_Diagnostics_ToolHelp",
+    "Win32_Foundation",
+    "Win32_System_Threading",
+    "Win32_Security",
+    "Win32_System_StationsAndDesktops",
+    "Win32_UI_WindowsAndMessaging",
+] }
+winreg = "0.52"             # Registry API access
+
+[dev-dependencies]
+tempfile = "3.27.0"
+
+[features]
+default = ["local-llm-cuda"]
+local-llm = ["dep:llama-cpp-2"]
+local-llm-cuda = ["local-llm", "llama-cpp-2/cuda"]
+# Multimodal (mtmd) support: image/audio input via an mmproj projector file.
+# Spike-only for now — see docs/reports/mtmd-spike (Phase 3).
+local-llm-multimodal = ["local-llm", "llama-cpp-2/mtmd"]
+lite = []
+
+[[bin]]
+name = "mtmd_spike"
+path = "src/bin/mtmd_spike.rs"
+required-features = ["local-llm-multimodal"]
+
+[profile.dev]
+opt-level = 3
+
+# Aggressive optimizations for dependencies even in debug mode.
+[profile.dev.package."*"]
+opt-level = 3
+
+[profile.release]
+lto = true
+codegen-units = 1
+opt-level = 3
